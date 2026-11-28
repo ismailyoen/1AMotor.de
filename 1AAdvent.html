@@ -3,321 +3,698 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1AAdvent – 24 Motortipps bis Weihnachten | 1AMotor.de</title>
-<meta name="description" content="Der 1AAdvent-Kalender von 1AMotor.de: Jeden Tag ein neues Türchen mit einem Motortipp für den Winter.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<script type="importmap">
-{ "imports": {
-  "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
-  "three/addons/": "https://unpkg.com/three@0.184.0/examples/jsm/"
-} }
-</script>
-<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed');</script>
+<title>1AAdvent – Der Werkstatt-Adventskalender | 1A Motor</title>
+<meta name="description" content="24 Schubladen bis Weihnachten: Motoren mit Geschichte, Werkstatt-Tipps für den Winter, Quizfragen und passende Angebote – der Adventskalender von 1A Motor.">
+<link rel="canonical" href="https://1amotor.de/1AAdvent">
+<meta property="og:title" content="1AAdvent – Der Werkstatt-Adventskalender">
+<meta property="og:description" content="Jeden Tag eine neue Schublade: Motoren, Tipps und Quiz bis Weihnachten.">
+<meta property="og:url" content="https://1amotor.de/1AAdvent">
+<meta property="og:image" content="https://1amotor.de/hero-bg.png">
+<meta name="theme-color" content="#16181c">
 <style>
+  :root{
+    --wein:#7a1f2b; --wein-hell:#9b2a39; --wein-tief:#4e121b;
+    --gold:#e8b44c; --gold-hell:#ffd27a;
+    --nacht:#16181c; --wand:#1d2026;
+    --text:#1b1d21; --grau:#5d636d; --linie:#e7e8eb;
+    --gruen:#2f7d4f; --rot:#b3261e;
+    --schrift:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
   *{box-sizing:border-box}
-  html.embed,html.embed body{background:transparent}
-  html.embed #bg,html.embed #bgShade{display:none}
-  html.embed .top,html.embed .hint{text-shadow:0 1px 8px rgba(0,0,0,.6)}
-  #closeEmbed{display:none;pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(13,27,42,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer}
-  #closeEmbed:hover{background:rgba(13,27,42,.85)}
-  html.embed #closeEmbed{display:grid;place-items:center}
-  .top-right{display:flex;gap:12px;align-items:center}
-  html,body{margin:0;height:100%;overflow:hidden;background:#15110d;color:#f1ebe1;font-family:Lora,Georgia,serif}
-  a{color:#d7ad6a}a:hover{color:#ecc98f}
-  #bg{position:fixed;inset:-20px;background:url('hintergrund-lager.png') center 60%/cover no-repeat;filter:blur(5px) brightness(.78) saturate(.9)}
-  #bgShade{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(10,12,16,.55) 0%,rgba(10,12,16,0) 22%,rgba(10,12,16,0) 75%,rgba(10,12,16,.45) 100%)}
-  #scene{position:fixed;inset:0}
-  #scene canvas{display:block;outline:none}
-  .top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 28px;pointer-events:none}
-  .brand h1{margin:0;font:500 clamp(28px,4vw,40px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em}
-  .brand p{margin:6px 0 0;font-size:14px;color:#c9bca9}
-  .progress{font:500 15px/1.2 "Cormorant Garamond",serif;letter-spacing:.06em;color:#d9cbb6;border:1px solid rgba(215,173,106,.45);padding:7px 12px;border-radius:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .hint{position:fixed;left:0;right:0;bottom:20px;text-align:center;font-size:13px;color:#a99a86;pointer-events:none;padding:0 16px}
-  #loading{position:fixed;inset:0;display:grid;place-items:center;font:500 22px "Cormorant Garamond",serif;color:#c9bca9;letter-spacing:.08em;transition:opacity .6s}
-  .toast{position:fixed;left:50%;bottom:56px;transform:translate(-50%,10px);background:#f4efe6;color:#201f1d;padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:calc(100% - 32px);text-align:center}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-  .backdrop{position:fixed;inset:0;background:rgba(10,7,5,.55);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
-  .backdrop.open{opacity:1;pointer-events:auto}
-  .card{position:relative;width:min(460px,100%);background:#f4efe6;color:#201f1d;border-radius:4px;padding:34px 34px 28px;box-shadow:0 24px 70px rgba(0,0,0,.5);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-  .backdrop.open .card{transform:none}
-  .card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(182,130,53,.5);border-radius:2px;pointer-events:none}
-  .kicker{font:600 13px/1 "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;color:#7f5a24;font-variant-numeric:tabular-nums}
-  .card h2{margin:12px 0 14px;font:500 32px/1.1 "Cormorant Garamond",Georgia,serif;text-wrap:balance}
-  .card p{margin:0;font-size:16px;line-height:1.6;text-wrap:pretty}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font:500 15px Lora,serif;cursor:pointer;text-decoration:none;border:1px solid #b68235;background:transparent;color:#201f1d;transition:background .15s}
-  .btn:hover{background:rgba(182,130,53,.12);color:#201f1d}
-  .btn:active{background:rgba(182,130,53,.22)}
-  .btn.ghost{border-color:transparent;color:#5b5348}
-  .btn:focus-visible,.close:focus-visible{outline:2px solid #b68235;outline-offset:2px}
-  .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;background:transparent;font-size:24px;line-height:1;color:#5b5348;cursor:pointer;border-radius:4px}
-  .close:hover{background:rgba(182,130,53,.12)}
-  @media (max-width:600px){.top{padding:16px}.card{padding:28px 22px 22px}.card h2{font-size:27px}}
+  html,body{margin:0;overflow-x:hidden}
+  body{
+    font-family:var(--schrift); color:#f3f1ee; background:var(--nacht);
+    min-height:100vh; overflow-x:hidden;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 0%, rgba(255,214,140,.16), transparent 70%),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.055) 1.2px, transparent 1.6px) 0 0/22px 22px,
+      linear-gradient(180deg,#1d2026 0%,#14161a 100%);
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Kopfzeile ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em;font-size:1.15rem}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--wein);display:grid;place-items:center;font-size:.85rem;font-weight:900;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .top-link{font-size:.92rem;color:#d8d4ce;text-decoration:none;border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;transition:border-color .15s,background .15s}
+  .top-link:hover{border-color:var(--gold);background:rgba(232,180,76,.08)}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;padding-top:26px;padding-bottom:30px}
+  .kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.025em}
+  .lead{max-width:560px;margin:0 auto;color:#cfcac3;font-size:1.06rem;line-height:1.55}
+  .status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-weight:600;font-size:.95rem}
+  .status-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(232,180,76,.6);animation:puls 2s infinite}
+
+  /* ---------- Werkstattwagen ---------- */
+  .wagen{position:relative;max-width:900px;margin:10px auto 0;padding-bottom:46px}
+  .lampe{position:absolute;left:50%;top:-70px;width:min(520px,100%);height:220px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,rgba(255,220,160,.22),transparent 70%);pointer-events:none}
+  .schrank{
+    position:relative;border-radius:20px;padding:18px 18px 22px;
+    background:linear-gradient(180deg,#922634 0%,#7a1f2b 45%,#5f1621 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255,255,255,.22),
+      inset 0 -8px 0 rgba(0,0,0,.28),
+      inset 6px 0 0 rgba(255,255,255,.04),
+      0 50px 90px rgba(0,0,0,.6);
+  }
+  .schrank::before{ /* Deckel */
+    content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:24px;border-radius:12px;
+    background:linear-gradient(180deg,#a83242,#7a1f2b);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 10px rgba(0,0,0,.35);
+  }
+  .typenschild{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:6px 4px 16px;padding:10px 16px;border-radius:8px;
+    background:linear-gradient(180deg,#e9ebee,#b9bec5);color:#2a2d33;
+    box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(0,0,0,.35);
+    font-weight:800;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;
+  }
+  .typenschild .niete{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8a9099);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+  .typenschild span.mitte{flex:1;text-align:center}
+
+  .raster{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .lade{
+    position:relative;appearance:none;border:0;cursor:pointer;font:inherit;color:inherit;
+    aspect-ratio:1.3/1;border-radius:9px;padding:0;
+    background:linear-gradient(180deg,#a02c3b 0%,#83212f 55%,#6c1a26 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -3px 0 rgba(0,0,0,.28),
+      0 3px 0 rgba(0,0,0,.38),
+      0 6px 10px rgba(0,0,0,.22);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12%;
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .lade:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .lade:not(.zu):hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .schildchen{
+    min-width:44%;padding:4px 8px;border-radius:5px;text-align:center;
+    background:linear-gradient(180deg,#f1f2f4,#bfc4cb);color:#23262b;
+    box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.45);
+    font-weight:900;font-size:clamp(.95rem,2.2vw,1.35rem);font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  }
+  .griff{
+    width:62%;height:9px;border-radius:6px;
+    background:linear-gradient(180deg,#fafbfc 0%,#c4c9d0 45%,#8c939c 100%);
+    box-shadow:0 2px 0 rgba(0,0,0,.4), inset 0 1px 0 #fff;
+  }
+  .schloss{position:absolute;right:8px;top:7px;width:13px;height:13px;opacity:.55}
+  .lade.zu{cursor:not-allowed;filter:saturate(.75) brightness(.82)}
+  .lade.zu .schildchen{color:#4b4f57}
+  .lade.heute{animation:heute-glow 2.2s ease-in-out infinite}
+  .lade.heute .schildchen{background:linear-gradient(180deg,var(--gold-hell),var(--gold));color:#3a2604}
+  .lade.offen{
+    transform:translateY(5px);
+    background:linear-gradient(180deg,#6c1a26,#83212f 30%,#a02c3b);
+    box-shadow:inset 0 6px 10px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.4);
+  }
+  .lade.offen .schildchen::after{content:" ✓";color:var(--gruen)}
+  .lade.zieht{animation:aufziehen .45s cubic-bezier(.2,.8,.2,1.2)}
+  .lade.wackelt{animation:wackeln .4s}
+
+  .rollen{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:0 60px}
+  .rolle{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#555b64 0 22%,#1a1c20 24% 100%);box-shadow:0 6px 10px rgba(0,0,0,.5)}
+  .boden{max-width:900px;height:16px;margin:-6px auto 0;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%)}
+
+  /* ---------- Hinweise unter dem Wagen ---------- */
+  .legende{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:26px 0 8px;color:#bdb7af;font-size:.88rem}
+  .legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+  /* ---------- Dialog ---------- */
+  dialog{
+    border:0;padding:0;border-radius:20px;width:min(580px,calc(100vw - 28px));max-height:calc(100vh - 40px);
+    color:var(--text);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  dialog::backdrop{background:rgba(10,11,14,.72);backdrop-filter:blur(3px)}
+  dialog[open]{animation:auf .32s cubic-bezier(.2,.8,.2,1)}
+  .dlg-kopf{position:relative;padding:22px 24px 18px;border-bottom:1px solid var(--linie);display:flex;align-items:center;gap:16px}
+  .dlg-nr{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:1.55rem;color:#fff;background:linear-gradient(180deg,#9b2a39,#6c1a26);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .chip{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:6px}
+  .chip.motor{background:#f6e7e9;color:var(--wein)}
+  .chip.tipp{background:#e7f2ec;color:var(--gruen)}
+  .chip.quiz{background:#fff2d9;color:#8a5a00}
+  .chip.ebay{background:#eceff4;color:#3d4450}
+  .chip.wissen{background:#e8eefb;color:#2f4f9a}
+  .chip.fest{background:#fbe9e6;color:#a3301f}
+  .chip.geschenk{background:#efe7fb;color:#5b2f9a}
+  .dlg-titel{margin:0;font-size:1.32rem;line-height:1.25;letter-spacing:-.01em}
+  .zu-knopf{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:#f2f3f5;cursor:pointer;font-size:1.2rem;color:#444;display:grid;place-items:center}
+  .zu-knopf:hover{background:#e6e7ea}
+  .dlg-inhalt{padding:20px 24px 24px;overflow:auto;max-height:calc(100vh - 170px);line-height:1.6;font-size:1rem}
+  .dlg-inhalt p{margin:0 0 12px}
+  .dlg-inhalt ul{margin:0 0 12px;padding-left:20px}
+  .dlg-inhalt li{margin-bottom:6px}
+  .marktwert{margin:16px 0 4px;padding:14px 16px;border-radius:12px;background:#faf6f6;border:1px solid #efe1e3}
+  .marktwert .mw-label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grau)}
+  .marktwert .mw-preis{font-size:1.5rem;font-weight:800;color:var(--wein);margin:2px 0}
+  .marktwert .mw-hinweis{font-size:.88rem;color:var(--grau)}
+  .knopf{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:11px 18px;border-radius:10px;background:var(--wein);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;transition:background .15s}
+  .knopf:hover{background:var(--wein-hell)}
+
+  .quiz-frage{font-weight:700;margin-bottom:12px}
+  .quiz-optionen{display:grid;gap:8px}
+  .quiz-opt{appearance:none;font:inherit;text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid var(--linie);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+  .quiz-opt:hover:not([disabled]){border-color:var(--wein)}
+  .quiz-opt.richtig{border-color:var(--gruen);background:#eaf5ee}
+  .quiz-opt.falsch{border-color:var(--rot);background:#fcecea}
+  .quiz-opt[disabled]{cursor:default}
+  .quiz-erkl{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f6f7f9;display:none}
+  .quiz-erkl.zeigen{display:block}
+
+  .ebay-raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+  .ebay-karte{display:flex;flex-direction:column;border:1px solid var(--linie);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--text);transition:border-color .15s}
+  .ebay-karte:hover{border-color:var(--wein)}
+  .ebay-bild{aspect-ratio:4/3;background:#f2f3f5}
+  .ebay-bild img{width:100%;height:100%;object-fit:cover;display:block}
+  .ebay-txt{padding:8px 9px 10px;font-size:.8rem;line-height:1.3;display:flex;flex-direction:column;gap:5px;flex:1}
+  .ebay-titel{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ebay-preis{font-weight:800;color:var(--wein);font-size:.95rem;margin-top:auto}
+  .anzeige{display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;border:1px solid #d6d6d6;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .kleingedruckt{font-size:.78rem;color:var(--grau);margin-top:8px}
+  .laedt{height:120px;border-radius:10px;background:linear-gradient(90deg,#f0f1f3,#f8f8f9,#f0f1f3);background-size:200% 100%;animation:sk 1.2s infinite}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;padding:12px 18px;border-radius:12px;background:#fff;color:var(--text);font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:opacity .25s,transform .25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+  .toast.zeigen{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Schnee ---------- */
+  .schnee{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .flocke{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.55;animation:fallen linear infinite}
+  main,header,footer{position:relative;z-index:1}
+
+  /* ---------- Fuß ---------- */
+  footer{margin-top:50px;padding-top:26px;padding-bottom:40px;border-top:1px solid rgba(255,255,255,.08);color:#9e988f;font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{text-decoration:none}
+  footer a:hover{color:#fff}
+
+  /* ---------- Animationen ---------- */
+  @keyframes puls{0%{box-shadow:0 0 0 0 rgba(232,180,76,.6)}70%{box-shadow:0 0 0 10px rgba(232,180,76,0)}100%{box-shadow:0 0 0 0 rgba(232,180,76,0)}}
+  @keyframes heute-glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.38),0 0 0 0 rgba(232,180,76,0)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.28),0 3px 0 rgba(0,0,0,.38),0 0 22px 4px rgba(232,180,76,.45)}}
+  @keyframes aufziehen{0%{transform:translateY(0)}55%{transform:translateY(9px) scale(1.06)}100%{transform:translateY(5px)}}
+  @keyframes wackeln{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  @keyframes auf{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes sk{to{background-position:-200% 0}}
+  @keyframes fallen{to{transform:translateY(110vh) translateX(var(--drift,20px))}}
+
+  @media (max-width:720px){
+    .raster{grid-template-columns:repeat(4,1fr);gap:8px}
+    .schrank{padding:14px 12px 18px}
+    .typenschild{font-size:.66rem;letter-spacing:.1em;padding:8px 10px}
+    .rollen{padding:0 30px}
+    .ebay-raster{grid-template-columns:repeat(2,1fr)}
+    .schloss{width:10px;height:10px;right:5px;top:5px}
+    .lade .schildchen{min-width:52%;padding:3px 6px}
+    .status{font-size:.86rem;padding:9px 14px}
+    .lead{font-size:1rem}
+    .ebay-raster a:nth-child(3){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .schnee{display:none}
+  }
 </style>
 </head>
 <body>
-<div id="bg"></div><div id="bgShade"></div>
-<div id="scene"></div>
-<div id="loading">Kalender wird aufgebaut …</div>
-<header class="top">
-  <div class="brand"><h1>1AAdvent</h1><p>24 Motortipps bis Weihnachten · 1AMotor.de</p></div>
-  <div class="top-right"><div class="progress" id="progress">0 / 24 geöffnet</div><button id="closeEmbed" aria-label="Adventskalender schließen">×</button></div>
+
+<div class="schnee" id="schnee" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="logo" href="/"><span class="logo-mark">1A</span> 1A Motor</a>
+  <a class="top-link" href="/motorenwelt">Zur Motorenwelt →</a>
 </header>
-<div class="hint">Türchen anklicken · Ziehen zum Drehen · Scrollen zum Zoomen</div>
-<div class="toast" id="toast"></div>
-<div class="backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="tipTitle">
-  <div class="card">
-    <button class="close" id="closeX" aria-label="Schließen">×</button>
-    <div class="kicker" id="tipKicker">Türchen 1 · Motortipp</div>
-    <h2 id="tipTitle"></h2>
-    <p id="tipText"></p>
-    <div class="actions">
-      <a class="btn" id="tipCta" href="https://1amotor.de" target="_top">Mehr auf 1AMotor.de →</a>
-      <button class="btn ghost" id="closeBtn">Schließen</button>
+
+<main>
+  <section class="wrap hero">
+    <span class="kicker">1AAdvent 2026</span>
+    <h1>Der Werkstatt-Adventskalender</h1>
+    <p class="lead">24 Schubladen bis Weihnachten: Motoren mit Geschichte, Werkstatt-Tipps für den Winter, Quizfragen und passende Angebote. Jeden Tag geht eine neue auf.</p>
+    <div class="status" role="status"><span class="status-dot"></span><span id="status-text">…</span></div>
+  </section>
+
+  <section class="wrap" aria-label="Adventskalender mit 24 Schubladen">
+    <div class="wagen">
+      <div class="lampe"></div>
+      <div class="schrank">
+        <div class="typenschild"><span class="niete"></span><span class="mitte">1A Motor · Werkstatt · Advent</span><span class="niete"></span></div>
+        <div class="raster" id="raster"></div>
+      </div>
+      <div class="rollen"><span class="rolle"></span><span class="rolle"></span></div>
     </div>
+    <div class="boden"></div>
+
+    <div class="legende">
+      <span><i style="background:var(--gold)"></i>Heute dran</span>
+      <span><i style="background:#83212f"></i>Kann geöffnet werden</span>
+      <span><i style="background:#5a2a31"></i>Noch verschlossen</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 1A Motor</span>
+    <nav>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/agb">AGB</a>
+      <a href="/kontakt">Kontakt</a>
+    </nav>
   </div>
-</div>
+</footer>
 
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+<dialog id="dlg" aria-labelledby="dlg-titel">
+  <div class="dlg-kopf">
+    <div class="dlg-nr" id="dlg-nr">1</div>
+    <div>
+      <span class="chip" id="dlg-chip"></span>
+      <h2 class="dlg-titel" id="dlg-titel"></h2>
+    </div>
+    <button class="zu-knopf" id="dlg-zu" aria-label="Schließen">×</button>
+  </div>
+  <div class="dlg-inhalt" id="dlg-inhalt"></div>
+</dialog>
 
-/* ===== Einstellungen ===== */
-const CONFIG = {
-  lockByDate: true,       // Türchen n öffnet sich ab dem n. Dezember (Ortszeit des Besuchers)
-  year: 2026,
-  ctaUrl: 'https://1amotor.de',
-  storageKey: '1aadvent-geoeffnet'
-};
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-const TIPS = {
-  1:{t:'Winterreifen mit Alpine-Symbol',x:'Seit dem 1. Oktober 2024 gelten in Deutschland nur noch Reifen mit Alpine-Symbol (Bergpiktogramm mit Schneeflocke) als wintertauglich. Reine M+S-Reifen reichen nicht mehr. Wer bei Glätte ohne passende Reifen fährt, riskiert Bußgeld und einen Punkt in Flensburg.'},
-  2:{t:'Profiltiefe prüfen',x:'Gesetzlich sind 1,6 mm Mindestprofil vorgeschrieben, für den Winter empfehlen Experten mindestens 4 mm. Schnelltest: eine 1-Euro-Münze ins Profil stecken. Verschwindet der goldene Rand, sind es etwa 3 mm.'},
-  3:{t:'Reifendruck bei Kälte',x:'Kälte senkt den Reifendruck, grob um 0,1 bar pro 10 °C. Prüfe den Druck im Winter alle zwei Wochen an kalten Reifen. Die richtigen Werte stehen meist im Tankdeckel oder an der B-Säule.'},
-  4:{t:'Batterie testen lassen',x:'Bei Minusgraden sinkt die Leistung der Batterie deutlich. Ist sie älter als fünf Jahre oder springt der Motor zögerlich an, lass sie in der Werkstatt testen, bevor sie an einem kalten Morgen streikt.'},
-  5:{t:'Frostschutz ins Wischwasser',x:'Mische rechtzeitig Winter-Scheibenreiniger bei, damit Düsen und Leitungen nicht einfrieren. Halte dich an das Mischverhältnis auf der Flasche.'},
-  6:{t:'Kühlmittel kontrollieren',x:'Das Kühlmittel sollte bis mindestens −25 °C frostsicher sein. Mit einem Frostschutzprüfer aus dem Zubehörhandel kannst du das selbst messen. Den Behälter nur bei kaltem Motor öffnen.'},
-  7:{t:'Türdichtungen pflegen',x:'Damit Türen nicht festfrieren, die Gummidichtungen mit Glyzerin, Silikonspray oder einem Pflegestift behandeln. Das hält sie außerdem geschmeidig.'},
-  8:{t:'Kein heißes Wasser auf die Scheibe',x:'Heißes Wasser kann die Frontscheibe durch die Spannung springen lassen. Besser sind ein Eiskratzer aus Kunststoff, Enteiserspray und über Nacht eine Abdeckfolie.'},
-  9:{t:'Rundum freie Sicht',x:'Vor der Fahrt müssen alle Scheiben, Spiegel, Lichter und das Kennzeichen frei von Eis und Schnee sein. Ein kleines Guckloch reicht nicht und kann ein Verwarnungsgeld kosten.'},
-  10:{t:'Schnee vom Dach räumen',x:'Auch das Dach gehört freigeräumt. Rutscht der Schnee beim Bremsen auf die Frontscheibe oder fliegt auf das Auto dahinter, gefährdet das dich und andere.'},
-  11:{t:'Motor nicht warmlaufen lassen',x:'Unnötiges Laufenlassen des Motors im Stand ist laut StVO verboten. Der Motor wird am schnellsten warm, wenn du direkt losfährst und anfangs niedrige Drehzahlen fährst.'},
-  12:{t:'Licht-Check',x:'Kontrolliere in der dunklen Jahreszeit regelmäßig Abblendlicht, Bremsleuchten, Blinker und Nebelschlussleuchte. Am einfachsten geht das zu zweit oder mit der Spiegelung in einer Schaufensterscheibe.'},
-  13:{t:'Wischerblätter tauschen',x:'Schmieren oder rattern die Scheibenwischer, ist es Zeit für neue Blätter. Bei Frost die Wischer nicht an der festgefrorenen Scheibe einschalten, das beschädigt Gummi und Motor.'},
-  14:{t:'Beschlagene Scheiben',x:'Die Klimaanlage entfeuchtet die Luft auch im Winter. Gebläse auf die Frontscheibe richten, Umluft ausschalten und nasse Fußmatten regelmäßig trocknen.'},
-  15:{t:'Abstand verdoppeln',x:'Auf glatter Fahrbahn wird der Bremsweg um ein Vielfaches länger. Verdopple den Abstand zum Vordermann und vermeide abrupte Lenk- und Bremsmanöver.'},
-  16:{t:'Notbremsung mit ABS',x:'Bei einer Notbremsung mit ABS: voll aufs Bremspedal treten, gedrückt halten und gleichzeitig um das Hindernis lenken. Das Pulsieren im Pedal ist normal.'},
-  17:{t:'Brücken frieren zuerst',x:'Brücken, Waldstücke und schattige Kurven vereisen als Erstes. Bei Temperaturen um den Gefrierpunkt dort besonders vorsichtig fahren, Glatteis ist oft kaum zu sehen.'},
-  18:{t:'Handbremse bei strengem Frost',x:'Bei strengem Frost kann eine mechanische Handbremse festfrieren. Auf ebener Fläche stattdessen einen Gang einlegen, bei Automatik auf „P“ stellen.'},
-  19:{t:'Starthilfe in der richtigen Reihenfolge',x:'Rotes Kabel zuerst an Plus der leeren Batterie, dann an Plus der Spenderbatterie. Schwarzes Kabel an Minus der Spenderbatterie, dann an blankes Metall im Motorraum des Pannenautos, nicht an dessen Minuspol.'},
-  20:{t:'Streusalz abwaschen',x:'Streusalz greift Lack und Unterboden an. Gönne deinem Auto im Winter regelmäßig eine Wäsche mit Unterbodenwäsche, am besten bei Plusgraden.'},
-  21:{t:'Notfallausrüstung',x:'Warnweste, Warndreieck und Verbandkasten nach DIN 13164 sind Pflicht. Für den Winter zusätzlich sinnvoll: Decke, Handschuhe, Taschenlampe und Starthilfekabel.'},
-  22:{t:'Weihnachtsbaum sicher transportieren',x:'Den Baum im Kofferraum oder mit Spanngurten auf dem Dachträger sichern, Spitze nach hinten. Ragt er mehr als einen Meter über das Heck hinaus, ist eine hellrote Kennzeichnung Pflicht.'},
-  23:{t:'Check vor der Feiertagsfahrt',x:'Vor der langen Fahrt zur Familie Ölstand, Reifendruck, Licht und Wischwasser prüfen. Route mit Verkehrsmeldungen planen und etwa alle zwei Stunden eine Pause machen.'},
-  24:{t:'Frohe Weihnachten',x:'Das Team von 1AMotor.de wünscht dir frohe Weihnachten und eine sichere Fahrt durch die Feiertage. Danke, dass du vorbeigeschaut hast.'}
-};
-const ORDER = [17,3,22,9,11,24, 6,14,1,19,13,7, 20,8,15,2,5,12, 23,10,18,4,21,16];
+<script>
+(function(){
+  "use strict";
 
-/* ===== Holz-Texturen (prozedural) ===== */
-const hash=(x,y,s)=>{const h=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return h-Math.floor(h);};
-function vnoise(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
-  const a=hash(xi,yi,s),b=hash(xi+1,yi,s),c=hash(xi,yi+1,s),d=hash(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
-function fbm(x,y,s,o){let f=0,a=.5;for(let i=0;i<o;i++){f+=a*vnoise(x,y,s+i*13);x*=2;y*=2;a*=.5;}return f;}
-function wood(w,h,{seed,base,dark,rings,vertical}){
-  const col=document.createElement('canvas'),bmp=document.createElement('canvas');
-  col.width=bmp.width=w;col.height=bmp.height=h;
-  const c1=col.getContext('2d'),c2=bmp.getContext('2d'),i1=c1.createImageData(w,h),i2=c2.createImageData(w,h);
-  const L=vertical?h:w, S=vertical?w:h;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-    const along=(vertical?y:x)/L, across=(vertical?x:y)/S;
-    const warp=fbm(along*2.2,across*4,seed,3);
-    let g=.5+.5*Math.sin((across*rings+warp*2.6)*6.2832);g=g*g*g;
-    const fine=vnoise(along*35,across*S*.45,seed+5);
-    const blot=vnoise(along*3,across*3,seed+9);
-    const k=Math.min(1,g*.5+fine*.2+blot*.22);
-    const p=(y*w+x)*4;
-    for(let j=0;j<3;j++)i1.data[p+j]=base[j]+(dark[j]-base[j])*k;
-    const b=255*(.85-g*.35-fine*.3);i2.data[p]=i2.data[p+1]=i2.data[p+2]=b;
-    i1.data[p+3]=i2.data[p+3]=255;
+  var JAHR = 2026;
+  var SPEICHER = "1aadvent-2026-offen";
+
+  /* Reihenfolge der Schubladen im Wagen (gemischt wie bei einem echten Kalender) */
+  var REIHENFOLGE = [7,15,1,22,10,18,3,12,24,5,19,9,14,2,20,11,6,23,16,8,13,21,4,17];
+
+  var ART = {
+    motor:  "Motor des Tages",
+    tipp:   "Werkstatt-Tipp",
+    quiz:   "Motor-Quiz",
+    ebay:   "Fund des Tages",
+    wissen: "Motorwissen",
+    fest:   "Advent",
+    geschenk:"Geschenk-Tipp"
+  };
+
+  /* -------------------------------------------------------------- Inhalte */
+  var TAGE = {
+    1: { art:"fest", titel:"Willkommen in der Werkstatt!",
+         text:["Ab heute geht jeden Tag eine Schublade auf: Motoren mit Geschichte, Werkstatt-Tipps für den Winter, Quizfragen und passende Angebote.",
+               "Schau morgen wieder rein – die nächste Schublade klemmt schon ein bisschen."],
+         link:{href:"/motorenwelt", text:"Schon mal stöbern: Motorenwelt"} },
+
+    2: { art:"motor", titel:"BMW M30 – der „Big Six“",
+         text:["Mit dem M30 hat BMW einen der robustesten Reihensechszylinder seiner Geschichte gebaut. Ihn gab es von 2,5 bis 3,5 Litern – unter anderem im 5er E28 und E34, im 6er E24 und im 7er E23 und E32.",
+               "Laufruhig, standfest und bis heute bei Liebhabern gefragt."],
+         marktwert:{preis:"550 – 2.200 €", art:"gebraucht", hinweis:"Komplett- und Rumpfmotoren, je nach Hubraum und Zustand."},
+         link:{href:"/motorenwelt", text:"Mehr in der Motorenwelt"} },
+
+    3: { art:"tipp", titel:"Das richtige Motoröl für den Winter",
+         text:["Die Zahl vor dem „W“ (zum Beispiel 0W oder 5W) sagt, wie gut das Öl bei Kälte fließt. Je kleiner sie ist, desto schneller ist das Öl nach dem Kaltstart überall im Motor.",
+               "Entscheidend ist aber immer die Freigabe des Herstellers – sie steht im Serviceheft oder in der Betriebsanleitung.",
+               "Und: Viele kurze Fahrten im Winter hinterlassen Kondenswasser im Öl. Wer fast nur Kurzstrecke fährt, sollte Ölstand und Zustand öfter prüfen."],
+         text2:"Passend dazu: Der Ölspezialist Liqui Moly aus Ulm hat gerade eine eigene Aktionsseite auf eBay.",
+         partner:{href:"https://www.ebay.de/e/_motors/de-ads-brandfunding-liquimoly-seasonal-page?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Liqui Moly auf eBay"} },
+
+    4: { art:"geschenk", titel:"Kärcher gegen Streusalz",
+         text:["Streusalz am Unterboden fördert Rost. Nach einer Frostperiode lohnt es sich, Unterboden und Radkästen gründlich abzuspülen – am besten an einem Tag mit Plusgraden.",
+               "Mit dem Hochdruckreiniger genug Abstand halten, damit Dichtungen und Lack nichts abbekommen."],
+         partner:{href:"https://www.ebay.de/e/haus-garten/kaercher-markenwelt?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Kärcher-Markenwelt auf eBay"} },
+
+    5: { art:"quiz", titel:"Wer steckt im Mini?",
+         frage:"Welcher Motor steckt im Mini One und Cooper der ersten BMW-Generation (R50, 1,6 Liter)?",
+         optionen:["BMW N47","Tritec W10B16","Ford Duratec","Toyota 2GR"], richtig:1,
+         erklaerung:"Richtig ist der Tritec-Motor. Er entstand in einem Gemeinschaftsunternehmen von BMW und Chrysler und wurde in Brasilien gebaut. Gebraucht kostet er laut unserer Marktwert-Recherche etwa 350 bis 1.200 €." },
+
+    6: { art:"fest", titel:"Nikolaus-Besuch: motorenshop.eu",
+         text:["Seit November ist motorenshop.eu Partner von 1A Motor. Der Spezialist für Austauschmotoren, Getriebe und Steuergeräte hat fast 900 Motoren bei uns inseriert.",
+               "Du findest sie in der Rubrik Automotor – gekauft wird direkt beim Händler."],
+         link:{href:"/suche?category=Automotor", text:"Zu den Automotoren"} },
+
+    7: { art:"motor", titel:"Jaguar AJ-V8",
+         text:["Jaguars erster eigener V8 kam 1996 im XK8 auf den Markt. Später gab es ihn mit 3,2 bis 5,0 Litern, als Sauger und mit Kompressor – im XJ, S-Type und XF, bei Land Rover und in abgewandelter Form sogar bei Aston Martin."],
+         marktwert:{preis:"2.000 – 9.900 €", art:"gebraucht", hinweis:"Von 4,0 Kompressor bis 4,2 Kompressor mit wenig Kilometern."},
+         link:{href:"/motorenwelt", text:"Mehr in der Motorenwelt"} },
+
+    8: { art:"tipp", titel:"Startprobleme bei Frost vermeiden",
+         text:["Kälte trifft den Motorstart doppelt: Die Batterie liefert weniger Leistung, und das kalte Öl macht den Motor schwergängiger."],
+         liste:["Beim Starten Heizung, Licht und Radio ausschalten.",
+                "Nicht länger als etwa 10 Sekunden am Stück orgeln – zwischen zwei Versuchen kurz warten.",
+                "Eine Batterie, die schon im Herbst schwächelt, lieber vorher prüfen lassen."] },
+
+    9: { art:"geschenk", titel:"Für E-Auto-Fahrer: Wallboxen & Ladegeräte",
+         text:["Wer ein Elektroauto oder einen Plug-in-Hybrid fährt, freut sich über eine eigene Ladestation in der Garage. Im E-Mobility-Center von eBay findest du Wallboxen und mobile Ladegeräte."],
+         liste:["Eine Wallbox muss beim Netzbetreiber angemeldet werden.",
+                "Anschließen darf sie nur eine Elektrofachkraft."],
+         partner:{href:"https://www.ebay.de/e/_motors/e-mobility-center-ladegerate-wallboxen?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Wallboxen & Ladegeräte auf eBay"} },
+
+    10:{ art:"wissen", titel:"So findest du deinen Motorcode",
+         text:["Wer einen Ersatzmotor sucht, braucht den Motorcode – zum Beispiel „ALH“ beim VW 1.9 TDI.",
+               "Er ist meist direkt am Motorblock eingeschlagen, oft in der Nähe des Getriebeflanschs. Häufig steht er auch auf dem Fahrzeugdatenträger im Serviceheft.",
+               "Im Fahrzeugschein steht er nicht direkt – aber die Herstellerschlüsselnummer (Feld 2.1) und die Typschlüsselnummer (Feld 2.2) grenzen den Motor ein."],
+         link:{href:"/suche", text:"Mit dem Code passenden Motor suchen"} },
+
+    11:{ art:"motor", titel:"Rotax 912 – Motor für die Luft",
+         text:["Der Rotax 912 ist ein Vierzylinder-Boxermotor für Ultraleicht- und Kleinflugzeuge, gebaut seit 1989 von BRP-Rotax in Gunskirchen in Österreich. Je nach Version leistet er rund 80 bis 100 PS."],
+         marktwert:{preis:"2.000 – 9.000 €", art:"gebraucht", hinweis:"Hängt stark an den Reststunden bis zur Grundüberholung (TBO)."},
+         link:{href:"/motorenwelt", text:"Mehr in der Motorenwelt"} },
+
+    12:{ art:"tipp", titel:"Motorschaden: reparieren oder tauschen?",
+         liste:["<b>Reparatur</b> lohnt sich, wenn der Schaden eng begrenzt ist (zum Beispiel die Zylinderkopfdichtung) und der Rest des Motors gesund ist.",
+                "<b>Gebrauchtmotor</b> ist meist die günstigste Lösung – achte auf Laufleistung, Herkunftsfahrzeug und Gewährleistung.",
+                "<b>Austauschmotor</b> ist überholt und kommt oft mit Garantie, kostet aber mehr. Häufig gibst du deinen alten Motor zurück."],
+         text2:"Faustregel: Erst einen Kostenvoranschlag holen und mit dem Wert des Autos vergleichen.",
+         link:{href:"/suche?category=Austauschmotor", text:"Austauschmotoren ansehen"} },
+
+    13:{ art:"quiz", titel:"Öl-Quiz",
+         frage:"Wofür steht das „W“ bei einem Motoröl wie 5W-30?",
+         optionen:["Weight (Gewicht)","Wärme","Winter","Wasserfest"], richtig:2,
+         erklaerung:"Das W steht für Winter. Die Zahl davor beschreibt, wie gut das Öl bei Kälte fließt, die Zahl dahinter (hier 30) die Zähigkeit bei Betriebstemperatur." },
+
+    14:{ art:"geschenk", titel:"Ladezubehör fürs E-Auto",
+         text:["Ladekabel, Adapter und Kabeltaschen – kleine Geschenke, über die sich jeder E-Auto-Fahrer freut.",
+               "Tipp: Vorher nachschauen, welchen Stecker das Auto hat. In Europa ist Typ 2 der Standard."],
+         partner:{href:"https://www.ebay.de/e/_motors/e-mobility-center-ladezubehor?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Ladezubehör auf eBay"} },
+
+    15:{ art:"motor", titel:"Toyota 2GR – der Unverwüstliche",
+         text:["Der 3,5-Liter-V6 2GR-FE von Toyota gilt als besonders langlebig. Er steckt unter anderem im Camry, RAV4 und Sienna – und sogar im Sportwagen Lotus Evora."],
+         marktwert:{preis:"1.700 – 2.500 €", art:"gebraucht", hinweis:"Beispiel 2GR-FE 3.5 V6 (Camry, RAV4, Sienna)."},
+         link:{href:"/motorenwelt", text:"Mehr in der Motorenwelt"} },
+
+    16:{ art:"tipp", titel:"Frostschutz prüfen, bevor es knackt",
+         text:["Mit einem Frostschutzprüfer aus dem Zubehör siehst du in Sekunden, bis wie viel Grad dein Kühlmittel schützt. Ein Mischungsverhältnis von etwa 50:50 schützt in der Regel bis rund −35 °C."],
+         liste:["Nur bei kaltem Motor öffnen – heißes Kühlmittel steht unter Druck.",
+                "Kühlmittelsorten nicht wild mischen, sondern das nachfüllen, was der Hersteller freigibt."],
+         partner:{href:"https://www.ebay.de/e/_motors/liquid-base-price-issue-inventory?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Angebote rund ums Auto auf eBay"} },
+
+    17:{ art:"geschenk", titel:"Für Biker: Motorrad gut überwintern",
+         text:["Damit das Motorrad im Frühjahr sofort anspringt:"],
+         liste:["Volltanken – ein voller Tank rostet innen nicht so schnell.",
+                "Batterie ausbauen, kühl und trocken lagern und mit einem Erhaltungsladegerät fit halten.",
+                "Reifendruck etwas erhöhen oder das Motorrad aufbocken, damit die Reifen keine Standplatten bekommen."],
+         text2:"Und für Biker gibt es auf eBay gerade eine Gutschein-Aktion – die genauen Bedingungen und die Laufzeit stehen auf der Aktionsseite.",
+         partner:{href:"https://www.ebay.de/e/_aktionen/de-pna-landingpage-coupon-biker26-v2?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Zur Biker-Aktion auf eBay"} },
+
+    18:{ art:"geschenk", titel:"E-Bikes – Motor fürs Fahrrad",
+         text:["Auch ein E-Bike hat einen Motor. Klassische Pedelecs unterstützen beim Treten bis 25 km/h und brauchen weder Kennzeichen noch Führerschein.",
+               "Schnelle S-Pedelecs bis 45 km/h dagegen schon – vor dem Kauf also genau hinschauen."],
+         partner:{href:"https://www.ebay.de/e/_sport/e-bikes?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"E-Bikes auf eBay"} },
+
+    19:{ art:"motor", titel:"Chevrolet Small Block V8",
+         text:["Seit 1955 gebaut und mit über 100 Millionen Stück einer der meistgebauten Motoren überhaupt: der Small Block von Chevrolet. Der bekannteste ist der „350er“ mit 5,7 Litern."],
+         marktwert:{preis:"4.300 – 13.700 $", art:"neu (Crate-Motor, USA)", hinweis:"Neue 350er von Chevrolet Performance, ohne Versand und Zoll."},
+         link:{href:"/motorenwelt", text:"Mehr in der Motorenwelt"} },
+
+    20:{ art:"tipp", titel:"So verkaufst du deinen Motor schneller",
+         liste:["Fotos von allen Seiten bei Tageslicht – der Motorcode sollte gut lesbar sein.",
+                "Laufleistung und Herkunftsfahrzeug angeben.",
+                "Zustand ehrlich beschreiben: läuft er, wurde die Kompression geprüft, gibt es bekannte Mängel?",
+                "Realistischer Preis – die Marktwerte in der Motorenwelt helfen bei der Orientierung.",
+                "Schnell auf Anfragen antworten."],
+         link:{href:"/anzeige-erstellen", text:"Anzeige erstellen"} },
+
+    21:{ art:"quiz", titel:"Flugmotor-Quiz",
+         frage:"Wie viele Zylinder hat der Rotax 912 aus Schublade 11?",
+         optionen:["Zwei","Drei","Vier","Sechs"], richtig:2,
+         erklaerung:"Vier. Als Boxer liegen sich je zwei Zylinder gegenüber – das hält den Motor flach und laufruhig." },
+
+    22:{ art:"geschenk", titel:"E-Scooter für die Stadt",
+         text:["Kompakt, faltbar und schnell im Kofferraum verstaut: E-Scooter sind ein beliebtes Weihnachtsgeschenk.",
+               "Für den Straßenverkehr braucht ein E-Scooter eine Allgemeine Betriebserlaubnis (ABE) und eine Versicherungsplakette. Achte beim Kauf darauf, dass er sie hat."],
+         partner:{href:"https://www.ebay.de/e/_sport/e-scooter?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"E-Scooter auf eBay"} },
+
+    23:{ art:"geschenk", titel:"Last-Minute-Geschenk: Refurbished",
+         text:["Noch kein Geschenk? Refurbished heißt: gebraucht, geprüft und wieder aufbereitet. Das ist günstiger als neu und schont Ressourcen – vom Handy bis zum Werkzeug.",
+               "Achte beim Kauf auf die Angaben zu Zustand und Garantie."],
+         text2:"Auf eBay gibt es dazu gerade eine Gutschein-Aktion – die genauen Bedingungen und die Laufzeit stehen auf der Aktionsseite.",
+         partner:{href:"https://www.ebay.de/e/_aktionen/gutschein-refurbished?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", text:"Zur Refurbished-Aktion auf eBay"} },
+
+    24:{ art:"fest", titel:"Frohe Weihnachten aus der Werkstatt!",
+         text:["Alle 24 Schubladen sind offen – danke, dass du vorbeigeschaut hast.",
+               "Wir wünschen dir ruhige Feiertage, einen Motor, der bei jedem Frost anspringt, und einen guten Rutsch ins neue Jahr."],
+         link:{href:"/motorenwelt", text:"Weiterstöbern in der Motorenwelt"} }
+  };
+
+  /* -------------------------------------------------------------- Datum */
+  function heute(){
+    var p = new URLSearchParams(location.search);
+    var t = parseInt(p.get("tag"), 10);
+    if (t >= 1 && t <= 31) return { jahr:JAHR, monat:12, tag:t };
+    var teile = new Intl.DateTimeFormat("de-DE", { timeZone:"Europe/Berlin", year:"numeric", month:"numeric", day:"numeric" })
+      .formatToParts(new Date());
+    var d = {};
+    teile.forEach(function(x){ if (x.type !== "literal") d[x.type] = parseInt(x.value, 10); });
+    return { jahr:d.year, monat:d.month, tag:d.day };
   }
-  c1.putImageData(i1,0,0);c2.putImageData(i2,0,0);
-  return {col,bmp};
-}
 
-/* ===== Renderer & Szene ===== */
-const host=document.getElementById('scene');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
-host.appendChild(renderer.domElement);
+  var H = heute();
 
-const scene=new THREE.Scene();
-const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
-scene.environmentIntensity=.6;
+  function istFrei(n){
+    if (H.jahr > JAHR) return true;
+    if (H.jahr < JAHR || H.monat < 12) return false;
+    return H.tag >= n;
+  }
+  function heuteNr(){
+    return (H.jahr === JAHR && H.monat === 12 && H.tag <= 24) ? H.tag : 0;
+  }
 
-const camera=new THREE.PerspectiveCamera(30,1,.05,30);
-const target=new THREE.Vector3(0,.37,0);
-const controls=new OrbitControls(camera,renderer.domElement);
-Object.assign(controls,{enableDamping:true,dampingFactor:.08,enablePan:false,minAzimuthAngle:-.65,maxAzimuthAngle:.65,minPolarAngle:.95,maxPolarAngle:1.62,rotateSpeed:.6});
-controls.target.copy(target);
+  /* -------------------------------------------------------------- Speicher */
+  function geoeffnet(){
+    try { return JSON.parse(localStorage.getItem(SPEICHER) || "[]"); } catch(e){ return []; }
+  }
+  function merke(n){
+    try {
+      var l = geoeffnet();
+      if (l.indexOf(n) < 0) { l.push(n); localStorage.setItem(SPEICHER, JSON.stringify(l)); }
+    } catch(e){}
+  }
 
-const key=new THREE.DirectionalLight(0xfff3e6,2.4);
-key.position.set(-1.3,2.3,2.2);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-1,right:1,top:1,bottom:-1,near:.5,far:6});
-key.shadow.bias=-.0004;key.shadow.normalBias=.012;key.shadow.radius=3;
-scene.add(key);
-const fill=new THREE.DirectionalLight(0xdfe8ff,.7);fill.position.set(2,1,1.5);scene.add(fill);
-const rim=new THREE.DirectionalLight(0xffc98a,.6);rim.position.set(.5,1.5,-2);scene.add(rim);
+  /* -------------------------------------------------------------- Helfer */
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  var toastTimer;
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("zeigen");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("zeigen"); }, 2600);
+  }
 
-try{await Promise.race([document.fonts.load('600 120px "Cormorant Garamond"'),new Promise(r=>setTimeout(r,2000))]);}catch(e){}
+  /* -------------------------------------------------------------- Status */
+  function status(){
+    var s = document.getElementById("status-text");
+    var nr = heuteNr();
+    if (H.jahr > JAHR || (H.jahr === JAHR && H.monat === 12 && H.tag > 24)) {
+      s.textContent = "Alle 24 Schubladen sind offen – frohe Weihnachten!";
+    } else if (nr) {
+      s.textContent = "Heute ist Schublade " + nr + " dran";
+    } else {
+      var jetzt = Date.UTC(H.jahr, H.monat - 1, H.tag);
+      var start = Date.UTC(JAHR, 11, 1);
+      var tage = Math.round((start - jetzt) / 86400000);
+      s.textContent = tage === 1 ? "Morgen geht die erste Schublade auf"
+                                 : "Noch " + tage + " Tage – am 1. Dezember geht die erste Schublade auf";
+    }
+  }
 
-const oakH=wood(1024,512,{seed:3,base:[156,108,64],dark:[96,60,32],rings:22,vertical:false});
-const oakV=wood(512,1024,{seed:7,base:[162,114,68],dark:[100,63,34],rings:18,vertical:true});
-const doorW_=wood(768,768,{seed:11,base:[168,120,72],dark:[104,66,36],rings:14,vertical:true});
-const table=wood(1024,512,{seed:21,base:[70,44,26],dark:[38,23,13],rings:16,vertical:false});
+  /* -------------------------------------------------------------- Kalender bauen */
+  var SCHLOSS = '<svg class="schloss" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5A1.5 1.5 0 0 1 12.5 15h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm2 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>';
 
-const canvasTex=(c,srgb)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;return t;};
-const base={H:{c:canvasTex(oakH.col,1),b:canvasTex(oakH.bmp)},V:{c:canvasTex(oakV.col,1),b:canvasTex(oakV.bmp)}};
-function woodMat(kind,rx,ry,opts={}){
-  const m=(t)=>{const c=t.clone();c.repeat.set(rx,ry);c.offset.set(Math.random(),Math.random());c.needsUpdate=true;return c;};
-  return new THREE.MeshStandardMaterial({map:m(base[kind].c),bumpMap:m(base[kind].b),bumpScale:1.2,roughness:.6,...opts});
-}
+  function bauen(){
+    var raster = document.getElementById("raster");
+    var offen = geoeffnet();
+    var nr = heuteNr();
+    REIHENFOLGE.forEach(function(n){
+      var b = el("button", "lade");
+      b.type = "button";
+      b.dataset.nr = n;
+      var frei = istFrei(n);
+      if (!frei) { b.classList.add("zu"); b.insertAdjacentHTML("beforeend", SCHLOSS); }
+      if (n === nr) b.classList.add("heute");
+      if (frei && offen.indexOf(n) >= 0) b.classList.add("offen");
+      b.setAttribute("aria-label", "Schublade " + n + (frei ? "" : ", öffnet am " + n + ". Dezember"));
+      b.appendChild(el("span", "schildchen", String(n)));
+      b.appendChild(el("span", "griff"));
+      b.addEventListener("click", function(){ klick(b, n); });
+      raster.appendChild(b);
+    });
+  }
 
-/* ===== Kalender-Box ===== */
-const cols=6,rows=4,W=.92,s=.022,gridH=.62,hh=.085,H=gridH+hh,D=.22,backT=.012;
-const openW=(W-(cols+1)*s)/cols,openH=(gridH-(rows+1)*s)/rows;
-const box=new THREE.Group();box.position.y=.012;scene.add(box);
-const part=(geo,mat,x,y,z,parent=box)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m;};
+  function klick(b, n){
+    if (!istFrei(n)) {
+      b.classList.remove("wackelt"); void b.offsetWidth; b.classList.add("wackelt");
+      toast(heuteNr() || H.monat === 12 ? "Geduld! Schublade " + n + " öffnet am " + n + ". Dezember."
+                                         : "Ab 1. Dezember geht's los – Schublade " + n + " öffnet am " + n + ". Dezember.");
+      return;
+    }
+    var schonOffen = b.classList.contains("offen");
+    b.classList.add("offen");
+    merke(n);
+    if (schonOffen) { zeigen(n); return; }
+    b.classList.remove("zieht"); void b.offsetWidth; b.classList.add("zieht");
+    setTimeout(function(){ zeigen(n); }, 380);
+  }
 
-part(new THREE.BoxGeometry(s,H,D),woodMat('V',.25,1),-W/2+s/2,H/2,0);
-part(new THREE.BoxGeometry(s,H,D),woodMat('V',.25,1),W/2-s/2,H/2,0);
-part(new THREE.BoxGeometry(W-2*s,s,D),woodMat('H',1,.06),0,s/2,0);
-part(new THREE.BoxGeometry(W-2*s,s,D),woodMat('H',1,.25),0,H-s/2,0);
-part(new THREE.BoxGeometry(W-2*s,H-2*s,backT),woodMat('H',1,1,{color:0x7a6656,roughness:.8}),0,H/2,-D/2+backT/2);
-for(let c=1;c<cols;c++)part(new THREE.BoxGeometry(s,gridH-2*s,D-backT-.002),woodMat('V',.05,1,{color:0xd8cbbd}),-W/2+s/2+c*(openW+s),gridH/2,backT/2-.001);
-for(let r=1;r<=rows;r++)part(new THREE.BoxGeometry(W-2*s,s,D-backT),woodMat('H',1,.05),0,s/2+r*(openH+s),backT/2);
-// Füße
-[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>part(new THREE.BoxGeometry(.06,.012,.05),new THREE.MeshStandardMaterial({color:0x2a1a10,roughness:.7}),a*(W/2-.05),-.006,b*(D/2-.04)));
+  /* -------------------------------------------------------------- Dialog */
+  var dlg = document.getElementById("dlg");
+  document.getElementById("dlg-zu").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
 
-// Schild oben mit eingebranntem Schriftzug
-{
-  const fh=H-s-gridH, cw=1536, ch=Math.round(cw*fh/(W-2*s));
-  const mk=(src,ink)=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d');
-    x.drawImage(src,0,140,1024,1024*ch/cw,0,0,cw,ch);
-    x.textAlign='center';x.textBaseline='middle';x.font=`600 ${Math.round(ch*.62)}px "Cormorant Garamond",Georgia,serif`;x.letterSpacing='8px';
-    x.shadowColor=ink?'rgba(70,35,12,.6)':'transparent';x.shadowBlur=ink?7:0;x.fillStyle=ink?'rgba(46,24,10,.9)':'#202020';
-    x.fillText('1AAdvent',cw/2,ch*.54);return c;};
-  const front=new THREE.MeshStandardMaterial({map:canvasTex(mk(oakH.col,1),1),bumpMap:canvasTex(mk(oakH.bmp,0)),bumpScale:2,roughness:.58});
-  const side=woodMat('H',1,.1);
-  part(new THREE.BoxGeometry(W-2*s,fh,.016),[side,side,side,side,front,side],0,gridH+fh/2,D/2-.008);
-}
+  function absaetze(box, liste){
+    (liste || []).forEach(function(t){ box.appendChild(el("p", null, t)); });
+  }
 
-// Türchen
-const brass=new THREE.MeshStandardMaterial({color:0xb8894a,metalness:.85,roughness:.35});
-const paper=new THREE.MeshStandardMaterial({color:0xe6dac2,roughness:.92});
-const doorSide=woodMat('V',.1,1);
-const dW=openW-.003,dH=openH-.003,dT=.012;
-const doors=[];const pickables=[];
-function doorTextures(n){
-  const S=256,col=document.createElement('canvas'),bmp=document.createElement('canvas');col.width=col.height=bmp.width=bmp.height=S;
-  const sx=Math.random()*400,sy=Math.random()*400;
-  [[col,doorW_.col,1],[bmp,doorW_.bmp,0]].forEach(([cv,src,ink])=>{const x=cv.getContext('2d');x.drawImage(src,sx,sy,340,340,0,0,S,S);
-    x.strokeStyle=ink?'rgba(60,32,14,.45)':'#303030';x.lineWidth=ink?2:3;x.strokeRect(18,18,S-36,S-36);
-    x.textAlign='center';x.textBaseline='alphabetic';x.font='600 132px "Cormorant Garamond",Georgia,serif';
-    if(ink){x.shadowColor='rgba(80,38,12,.55)';x.shadowBlur=6;x.fillStyle='rgba(44,22,9,.92)';}else x.fillStyle='#1c1c1c';
-    x.fillText(String(n),S/2,S/2+44);});
-  return [canvasTex(col,1),canvasTex(bmp)];
-}
-ORDER.forEach((n,i)=>{
-  const r=Math.floor(i/cols),c=i%cols,rb=rows-1-r;
-  const cx=-W/2+s+openW/2+c*(openW+s), cy=s+openH/2+rb*(openH+s);
-  const pivot=new THREE.Group();pivot.position.set(cx-openW/2+.0015,cy,D/2-.002-dT/2);pivot.userData.day=n;box.add(pivot);
-  const [map,bump]=doorTextures(n);
-  const front=new THREE.MeshStandardMaterial({map,bumpMap:bump,bumpScale:2,roughness:.58,emissive:0x3a2410,emissiveIntensity:0});
-  part(new THREE.BoxGeometry(dW,dH,dT),[doorSide,doorSide,doorSide,doorSide,front,doorSide],dW/2,0,0,pivot);
-  part(new THREE.SphereGeometry(.0065,24,12),brass,dW-.017,0,dT/2+.005,pivot);
-  part(new THREE.CylinderGeometry(.0025,.0025,.006,12).rotateX(Math.PI/2),brass,dW-.017,0,dT/2+.002,pivot);
-  [-1,1].forEach(k=>part(new THREE.CylinderGeometry(.0028,.0028,.02,12),brass,.001,k*dH*.32,dT/2+.001,pivot));
-  const card=part(new THREE.BoxGeometry(openW*.58,openH*.42,.0015),paper,cx,cy-openH/2+openH*.24,-.01);card.rotation.x=-.2;
-  pivot.traverse(o=>o.userData.day=n);
-  doors.push({n,pivot,front,cur:0,target:0});pickables.push(pivot);
-});
+  function zeigen(n){
+    var d = TAGE[n];
+    document.getElementById("dlg-nr").textContent = n;
+    var chip = document.getElementById("dlg-chip");
+    chip.className = "chip " + d.art;
+    chip.textContent = ART[d.art];
+    document.getElementById("dlg-titel").textContent = d.titel;
 
-// Tisch
-const tm=new THREE.MeshStandardMaterial({map:canvasTex(table.col,1),bumpMap:canvasTex(table.bmp),bumpScale:1,roughness:.55});
-tm.map.repeat.set(2,4);tm.bumpMap.repeat.set(2,4);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.5}));floor.rotation.x=-Math.PI/2;floor.rotation.z=Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+    var box = document.getElementById("dlg-inhalt");
+    box.innerHTML = "";
+    absaetze(box, d.text);
 
-/* ===== Status ===== */
-let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem(CONFIG.storageKey)||'[]'));}catch(e){}
-const save=()=>{try{localStorage.setItem(CONFIG.storageKey,JSON.stringify([...opened]));}catch(e){}};
-const progressEl=document.getElementById('progress');
-const updateProgress=()=>progressEl.textContent=`${opened.size} / 24 geöffnet`;
-doors.forEach(d=>{if(opened.has(d.n)){d.cur=d.target=-1.8;d.pivot.rotation.y=d.cur;}});updateProgress();
+    if (d.liste) {
+      var ul = el("ul");
+      d.liste.forEach(function(t){ var li = el("li"); li.innerHTML = t; ul.appendChild(li); });
+      box.appendChild(ul);
+    }
+    if (d.text2) box.appendChild(el("p", null, d.text2));
 
-const isUnlocked=n=>{if(!CONFIG.lockByDate)return true;const now=new Date();return now>=new Date(CONFIG.year,11,n);};
+    if (d.marktwert) {
+      var mw = el("div", "marktwert");
+      mw.appendChild(el("div", "mw-label", "Marktwert · Recherche 1A Motor, Stand 11.11.2026"));
+      mw.appendChild(el("div", "mw-preis", d.marktwert.preis));
+      mw.appendChild(el("div", "mw-hinweis", d.marktwert.art + " – " + d.marktwert.hinweis));
+      box.appendChild(mw);
+    }
 
-/* ===== Popup ===== */
-const modal=document.getElementById('modal');
-function showTip(n){
-  const tip=TIPS[n];
-  document.getElementById('tipKicker').textContent=`Türchen ${n} · Motortipp`;
-  document.getElementById('tipTitle').textContent=tip.t;
-  document.getElementById('tipText').textContent=tip.x;
-  document.getElementById('tipCta').href=tip.url||CONFIG.ctaUrl;
-  modal.classList.add('open');document.getElementById('closeBtn').focus({preventScroll:true});
-}
-const closeTip=()=>modal.classList.remove('open');
-document.getElementById('closeBtn').onclick=closeTip;document.getElementById('closeX').onclick=closeTip;
-modal.addEventListener('click',e=>{if(e.target===modal)closeTip();});
-const closeEmbed=()=>{try{parent.postMessage('aa-advent-close','*');}catch(e){}};
-document.getElementById('closeEmbed').onclick=closeEmbed;
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(modal.classList.contains('open'))closeTip();else closeEmbed();});
-const toastEl=document.getElementById('toast');let toastT;
-function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2600);}
+    if (d.art === "quiz") quiz(box, d);
+    if (d.art === "ebay") ebay(box, d);
 
-/* ===== Interaktion ===== */
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let hover=null,down=null;
-function pick(e){const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
-  const hit=ray.intersectObjects(pickables,true)[0];return hit?doors.find(d=>d.n===hit.object.userData.day):null;}
-renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const d=pick(e);if(d!==hover){if(hover)hover.front.emissiveIntensity=0;hover=d;if(d)d.front.emissiveIntensity=.35;renderer.domElement.style.cursor=d?'pointer':'grab';}});
-renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
-renderer.domElement.addEventListener('pointerup',e=>{
-  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;down=null;
-  const d=pick(e);if(!d)return;
-  if(!isUnlocked(d.n)){toast(`Türchen ${d.n} öffnet sich am ${d.n}. Dezember.`);d.shake=1;return;}
-  const first=!opened.has(d.n);d.target=-1.8;opened.add(d.n);save();updateProgress();
-  setTimeout(()=>showTip(d.n),first?520:80);
-});
+    if (d.partner) {
+      var pa = el("a", "knopf", d.partner.text + " →");
+      pa.href = d.partner.href; pa.target = "_blank"; pa.rel = "sponsored nofollow noopener";
+      var zeile = el("div");
+      zeile.appendChild(pa);
+      zeile.appendChild(el("span", "anzeige", "Anzeige"));
+      box.appendChild(zeile);
+      box.appendChild(el("p", "kleingedruckt", "* Werbelink: Kaufst du über diesen Link, erhält 1A Motor eine Provision von eBay. Für dich ändert sich am Preis nichts."));
+    }
 
-function resize(){
-  const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;
-  const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-  const dist=Math.max(.6/(tan*camera.aspect),.52/tan);
-  camera.updateProjectionMatrix();
-  const dir=camera.position.clone().sub(target);if(dir.lengthSq()<1e-6)dir.set(.14,.16,1);
-  camera.position.copy(target).add(dir.normalize().multiplyScalar(dist));
-  controls.minDistance=dist*.55;controls.maxDistance=dist*1.25;
-}
-addEventListener('resize',resize);resize();
+    if (d.link) {
+      var a = el("a", "knopf", d.link.text + " →");
+      a.href = d.link.href;
+      box.appendChild(a);
+    }
 
-const clock=new THREE.Clock();
-renderer.setAnimationLoop(()=>{
-  const dt=Math.min(clock.getDelta(),.05);
-  doors.forEach(d=>{
-    d.cur+=(d.target-d.cur)*Math.min(1,dt*5);
-    let wob=0;if(d.shake>0){d.shake=Math.max(0,d.shake-dt*2.5);wob=Math.sin(d.shake*40)*.03*d.shake;}
-    d.pivot.rotation.y=d.cur+wob;
-  });
-  controls.update();renderer.render(scene,camera);
-});
-if(CONFIG.lockByDate&&new Date()<new Date(CONFIG.year,11,1))setTimeout(()=>toast('Der 1AAdvent startet am 1. Dezember 2026. Schau dann wieder vorbei.'),900);
-const ld=document.getElementById('loading');ld.style.opacity=0;setTimeout(()=>ld.remove(),700);
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
+    else dlg.setAttribute("open", "");
+    box.scrollTop = 0;
+  }
+
+  function quiz(box, d){
+    box.appendChild(el("div", "quiz-frage", d.frage));
+    var wrap = el("div", "quiz-optionen");
+    var erkl = el("div", "quiz-erkl");
+    d.optionen.forEach(function(o, i){
+      var b = el("button", "quiz-opt", o);
+      b.type = "button";
+      b.addEventListener("click", function(){
+        var alle = wrap.querySelectorAll("button");
+        alle.forEach(function(x, j){
+          x.disabled = true;
+          if (j === d.richtig) x.classList.add("richtig");
+        });
+        if (i !== d.richtig) b.classList.add("falsch");
+        erkl.textContent = (i === d.richtig ? "Richtig! " : "Knapp daneben. ") + d.erklaerung;
+        erkl.classList.add("zeigen");
+      });
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    box.appendChild(erkl);
+  }
+
+  function preis(a){
+    if (a.preis == null) return "Preis auf eBay";
+    try { return new Intl.NumberFormat("de-DE", { style:"currency", currency:a.waehrung || "EUR" }).format(a.preis); }
+    catch(e){ return a.preis + " " + (a.waehrung || "EUR"); }
+  }
+
+  function ebay(box, d){
+    var kopf = el("p");
+    kopf.innerHTML = "<b>Aktuelle Angebote</b>";
+    kopf.appendChild(el("span", "anzeige", "Anzeige"));
+    box.appendChild(kopf);
+    var platz = el("div", "laedt");
+    box.appendChild(platz);
+
+    function ersatz(){
+      platz.className = "";
+      platz.innerHTML = "";
+      platz.appendChild(el("p", null, "Die Angebote laden gerade nicht. Stöbere stattdessen in den Motoren auf 1A Motor."));
+      var a = el("a", "knopf", "Motoren durchsuchen →");
+      a.href = "/suche";
+      platz.appendChild(a);
+    }
+
+    fetch("/api/ebay/suche?q=" + encodeURIComponent(d.suche) + "&limit=3")
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(daten){
+        var liste = daten && daten.angebote;
+        if (!liste || !liste.length) return ersatz();
+        platz.className = "ebay-raster";
+        liste.slice(0, 3).forEach(function(x){
+          var k = el("a", "ebay-karte");
+          k.href = x.link; k.target = "_blank"; k.rel = "sponsored nofollow noopener";
+          var bild = el("div", "ebay-bild");
+          if (x.bild) { var img = el("img"); img.src = x.bild; img.alt = x.titel || ""; img.loading = "lazy"; bild.appendChild(img); }
+          k.appendChild(bild);
+          var t = el("div", "ebay-txt");
+          t.appendChild(el("span", "ebay-titel", x.titel));
+          t.appendChild(el("span", "ebay-preis", preis(x)));
+          k.appendChild(t);
+          platz.appendChild(k);
+        });
+        box.insertBefore(el("p", "kleingedruckt", "* Werbelinks: Kaufst du über diese Links, erhält 1A Motor eine Provision von eBay. Für dich ändert sich am Preis nichts."), platz.nextSibling);
+      })
+      .catch(ersatz);
+  }
+
+  /* -------------------------------------------------------------- Schnee */
+  function schnee(){
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var s = document.getElementById("schnee");
+    for (var i = 0; i < 38; i++){
+      var f = el("span", "flocke");
+      var g = 2 + Math.random() * 3.5;
+      f.style.width = f.style.height = g + "px";
+      f.style.left = (Math.random() * 100) + "vw";
+      f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + "s";
+      f.style.animationDelay = (-Math.random() * 20) + "s";
+      f.style.setProperty("--drift", ((Math.random() - .5) * 80) + "px");
+      s.appendChild(f);
+    }
+  }
+
+  status();
+  bauen();
+  schnee();
+})();
 </script>
 </body>
 </html>
