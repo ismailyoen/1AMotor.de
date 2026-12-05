@@ -202,6 +202,25 @@ dialog::backdrop{background:rgba(13,27,42,.62);backdrop-filter:blur(3px)}
 .mini div.t small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
 .dfuss{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--border);background:var(--bg);border-radius:0 0 18px 18px}
 
+/* eBay-Angebote im Motor-Detail */
+.ebay{padding:0 20px 20px}
+.ebay-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+.ebay-kopf h3{margin:0;font-size:18px;color:var(--dark)}
+.ebay-kopf .anz{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.ebay-alle{font-size:14px;font-weight:600;text-decoration:none;color:var(--blue2);white-space:nowrap}
+.ebay-alle:hover{text-decoration:underline}
+.ebay-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.eb{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;color:var(--dark);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+.eb:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--sky)}
+.eb .bild{aspect-ratio:4/3}
+.eb .t{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.eb .t span{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eb .t b{font-size:15.5px;color:var(--navy);margin-top:auto}
+.eb .t small{color:var(--muted);font-size:12px}
+.ebay-hinweis{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.ebay-laedt{height:150px;border-radius:10px;background:linear-gradient(90deg,var(--bg),#fff,var(--bg));background-size:200% 100%;animation:ebaysk 1.2s infinite}
+@keyframes ebaysk{to{background-position:-200% 0}}
+
 /* Vergleich */
 .vtab{width:100%;border-collapse:collapse;font-size:14.5px;table-layout:fixed;min-width:560px}
 .vtab th,.vtab td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
@@ -221,6 +240,7 @@ dialog::backdrop{background:rgba(13,27,42,.62);backdrop-filter:blur(3px)}
   .fotostapel{height:240px}
   .detail{grid-template-columns:1fr}
   .mini-raster{grid-template-columns:repeat(2,1fr)}
+  .ebay-raster{grid-template-columns:repeat(2,1fr)}
   .leiste{top:62px}
 }
 @media (max-width:560px){
@@ -358,6 +378,8 @@ window.MARKTWERT_STAND = "November 2026";
   var DETAIL_URL = "https://1amotor.de/motor-info.html?m="; // Detailseite je Motor (bleibt bestehen)
   var PRO_LADUNG = 12;
   var MAX_VERGLEICH = 3;
+  var EBAY_API = "/api/ebay/suche";          // Worker 1amotor-ebay
+  var EBAY_CAMPAIGN = "5339264276";          // eBay Partner Network
   var JAHR = new Date().getFullYear();
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -694,6 +716,7 @@ window.MARKTWERT_STAND = "November 2026";
           "</div>" +
         "</div>" +
       "</div>" +
+      '<div class="ebay" id="ebay-box" hidden></div>' +
       '<div class="aehnlich"><h3>Ähnliche Motoren</h3><div class="mini-raster">' +
         aehnliche(e, 4).map(function (x) {
           return '<button class="mini" type="button" data-slug="' + esc(x.slug) + '"><div class="bild">' + bildHtml(x, 30) + '</div><div class="t">' + esc(titel(x)) + "<small>" + esc(hauptwert(x)) + "</small></div></button>";
@@ -709,6 +732,7 @@ window.MARKTWERT_STAND = "November 2026";
     if (!d.open) d.showModal();
     d.scrollTop = 0;
     try { history.replaceState(null, "", "#m=" + encodeURIComponent(e.slug)); } catch (_) {}
+    ebayAngebote(e);
 
     $("#alarm-form").addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -725,6 +749,53 @@ window.MARKTWERT_STAND = "November 2026";
         else fertig("✓ Eingetragen. Wir melden uns, sobald so ein Motor inseriert wird.");
       });
     });
+  }
+
+  /* ---------- eBay-Angebote (Partnerlinks über den Worker 1amotor-ebay) ---------- */
+  function ebaySuchbegriff(e) {
+    var h = String(e.hersteller || "").split(",")[0]
+      .replace(/\b(motor company|corporation|corp\.?|cars|group|gmbh|ag|inc\.?)\b/gi, "").trim();
+    var m = String(e.motorcode || e.modell || "")
+      .replace(/\b(engine|motor)\b/gi, "").replace(new RegExp("^" + h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), "").trim();
+    var q = (h + " " + m + " Motor").replace(/\s+/g, " ").trim();
+    return q.length > 100 ? q.slice(0, 100) : q;
+  }
+  function ebaySuchLink(q) {
+    return "https://www.ebay.de/sch/i.html?_nkw=" + encodeURIComponent(q) +
+      "&mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=" + EBAY_CAMPAIGN + "&customid=motorenwelt&toolid=10001&mkevt=1";
+  }
+  function ebayPreis(a) {
+    if (a.preis == null) return "Preis auf eBay";
+    try { return Number(a.preis).toLocaleString("de-DE", { style: "currency", currency: a.waehrung || "EUR" }); }
+    catch (_) { return a.preis + " " + (a.waehrung || "EUR"); }
+  }
+  function ebayAngebote(e) {
+    var box = $("#ebay-box");
+    if (!box) return;
+    var q = ebaySuchbegriff(e);
+    if (q.length < 4) return;
+    box.hidden = false;
+    box.innerHTML = '<div class="ebay-kopf"><h3>Passende Angebote auf eBay<span class="anz">Anzeige</span></h3></div><div class="ebay-laedt"></div>';
+    fetch(EBAY_API + "?q=" + encodeURIComponent(q) + "&limit=4")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!aktuell || aktuell.slug !== e.slug) return;          // inzwischen anderer Motor offen
+        var liste = (d && d.angebote) || [];
+        if (!liste.length) { box.hidden = true; box.innerHTML = ""; return; }
+        box.innerHTML =
+          '<div class="ebay-kopf"><h3>Passende Angebote auf eBay<span class="anz">Anzeige</span></h3>' +
+            '<a class="ebay-alle" href="' + esc(ebaySuchLink(q)) + '" target="_blank" rel="sponsored nofollow noopener">' +
+            (d.gesamt > liste.length ? "Alle " + zahl(d.gesamt) + " Angebote" : "Mehr auf eBay") + " ↗</a></div>" +
+          '<div class="ebay-raster">' + liste.map(function (a) {
+            return '<a class="eb" href="' + esc(a.link) + '" target="_blank" rel="sponsored nofollow noopener">' +
+              '<div class="bild">' + icon(e.kategorie, 30) + (a.bild ? '<img src="' + esc(a.bild) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + "</div>" +
+              '<div class="t"><span>' + esc(a.titel) + "</span>" +
+              "<small>" + esc([a.zustand, a.auktion ? "Auktion" : ""].filter(Boolean).join(" · ")) + "</small>" +
+              "<b>" + esc(ebayPreis(a)) + "</b></div></a>";
+          }).join("") + "</div>" +
+          '<p class="ebay-hinweis">* Werbelinks: Kaufst du über diese Links, erhält 1A Motor eine Provision von eBay. Für dich ändert sich am Preis nichts. Angebote von Verkäufern auf eBay, nicht von 1A Motor.</p>';
+      })
+      .catch(function () { if (aktuell && aktuell.slug === e.slug) { box.hidden = true; box.innerHTML = ""; } });
   }
 
   function zufall() {
