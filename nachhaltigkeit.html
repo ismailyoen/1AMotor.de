@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nachhaltigkeit – Neuer Motor statt neues Auto | 1A Motor</title>
+<meta name="description" content="Was ein Motortausch gegenüber Verschrotten und Neuwagenkauf spart: CO₂, Material und Kosten – als nachvollziehbares Rechenbeispiel für ein durchschnittliches Auto, mit Quellen." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://1amotor.de/nachhaltigkeit" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://1amotor.de/nachhaltigkeit" />
+<meta property="og:title" content="Neuer Motor statt neues Auto – 1A Motor" />
+<meta property="og:description" content="Rechenbeispiel: Ein Motortausch vermeidet rund 9,5 Tonnen CO₂e und spart über 40.000 € gegenüber einem Neuwagen." />
+<meta property="og:image" content="https://1amotor.de/hero-bg.png" />
+<meta property="og:site_name" content="1A Motor" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Nachhaltigkeit – Neuer Motor statt neues Auto",
+      "url": "https://1amotor.de/nachhaltigkeit",
+      "inLanguage": "de",
+      "isPartOf": { "@type": "WebSite", "name": "1A Motor", "url": "https://1amotor.de/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://1amotor.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Nachhaltigkeit", "item": "https://1amotor.de/nachhaltigkeit" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="mobile.css" />
+
+<style>
+  :root{
+    --dark:#0d1b2a; --navy:#1b2d42; --blue:#1a5fa8; --blue2:#2176c7; --sky:#4da6ff;
+    --light:#e8f2fc; --muted:#5f7790; --border:#e0e9f2; --bg:#f4f7fb; --ink:#2a3b4d;
+    --wine:#8e1f32; --wine2:#6f1727;
+    --shadow:0 2px 16px rgba(13,27,42,.07); --shadow2:0 14px 44px rgba(13,27,42,.12);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html body{ background:var(--bg); }
+  body{ font-family:'Outfit',Arial,Helvetica,sans-serif; color:var(--dark); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a{ color:var(--blue); text-decoration:none; }
+  h1, h2, h3{ text-wrap:balance; }
+  .nh-wrap{ max-width:1200px; margin:0 auto; padding:0 24px; }
+  .nh-num{ font-variant-numeric:tabular-nums; }
+
+  /* ── Header (wie Über uns) ── */
+  .header{ background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(18,58,99,.06); }
+  .header-inner{ display:flex; justify-content:space-between; align-items:center; padding:14px 0; gap:16px; }
+  .logo{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .logo-mark{ width:40px; height:40px; border-radius:9px; background:#131c2b; display:grid; place-items:center;
+    font-weight:800; font-size:15px; color:#fff; letter-spacing:-.3px; box-shadow:5px 5px 0 #7a3146; margin-right:5px; }
+  .logo-name{ font-size:22px; font-weight:800; color:#131c2b; letter-spacing:-.3px; }
+  .back-link{ font-size:14px; font-weight:600; color:var(--blue); }
+  .back-link:hover{ text-decoration:underline; }
+
+  /* ── Hero ── */
+  .nh-hero{ position:relative; overflow:hidden; color:#fff;
+    background:radial-gradient(120% 140% at 85% 0%, #2a4a6b 0%, #1b2d42 45%, #0d1b2a 100%); }
+  .nh-hero-inner{ padding:96px 0 104px; max-width:900px; }
+  .nh-eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.09em;
+    text-transform:uppercase; color:#cfe3fb; border:1px solid rgba(77,166,255,.45); background:rgba(77,166,255,.1);
+    padding:7px 14px; border-radius:999px; }
+  .nh-eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--sky); }
+  .nh-hero h1{ font-size:clamp(40px, 6.4vw, 84px); line-height:.98; letter-spacing:-.035em; font-weight:800; margin:26px 0 24px; }
+  .nh-hero-lead{ font-size:clamp(17px, 1.8vw, 21px); line-height:1.55; font-weight:300; color:rgba(255,255,255,.82); max-width:640px; }
+  .nh-hero-lead strong{ color:#fff; font-weight:600; }
+  .nh-btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+  .nh-btn{ display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 24px; border-radius:12px;
+    font-weight:700; font-size:15.5px; line-height:1; transition:transform .15s, box-shadow .15s, background .15s, border-color .15s; }
+  .nh-btn svg{ width:18px; height:18px; flex-shrink:0; }
+  .nh-btn-light{ background:#fff; color:var(--dark); }
+  .nh-btn-light:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(0,0,0,.25); }
+  .nh-btn-line{ border:1.5px solid rgba(255,255,255,.35); color:#fff; }
+  .nh-btn-line:hover{ border-color:#fff; }
+  .nh-btn-wine{ background:var(--wine); color:#fff; box-shadow:0 8px 22px rgba(142,31,50,.3); }
+  .nh-btn-wine:hover{ background:var(--wine2); transform:translateY(-1px); }
+
+  /* ── Kennzeichnung Rechenbeispiel ── */
+  .nh-note{ display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--border); border-left:4px solid var(--sky);
+    border-radius:12px; padding:14px 18px; font-size:14.5px; color:var(--ink); box-shadow:var(--shadow); }
+  .nh-note svg{ width:20px; height:20px; flex-shrink:0; color:var(--blue); margin-top:2px; }
+
+  /* ── Kennzahlen ── */
+  .nh-intro{ padding:72px 0 0; }
+  .nh-intro-text{ font-size:clamp(24px, 3.1vw, 38px); line-height:1.25; font-weight:500; letter-spacing:-.02em; max-width:960px; margin:0 0 40px; }
+  .nh-intro-text span{ color:var(--wine); }
+  .nh-kpis{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; margin-top:22px; }
+  .nh-kpi{ background:#fff; border:1px solid var(--border); border-radius:18px; padding:26px 24px; box-shadow:var(--shadow); }
+  .nh-kpi-label{ font-size:14px; font-weight:600; color:var(--muted); margin-bottom:22px; }
+  .nh-kpi-val{ font-size:clamp(38px, 4vw, 54px); font-weight:800; letter-spacing:-.04em; line-height:1; color:var(--navy); }
+  .nh-kpi-val small{ font-size:.42em; letter-spacing:0; margin-left:5px; font-weight:700; }
+  .nh-kpi-wine{ background:var(--wine); border-color:var(--wine); color:#fff; }
+  .nh-kpi-wine .nh-kpi-label{ color:#f1d3d8; }
+  .nh-kpi-wine .nh-kpi-val{ color:#fff; }
+
+  /* ── Abschnitte ── */
+  .nh-section{ padding:110px 0 0; }
+  .nh-col{ max-width:760px; }
+  .nh-kicker{ font-size:13px; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:var(--blue); margin-bottom:14px; }
+  .nh-section h2{ font-size:clamp(30px, 4vw, 50px); font-weight:800; letter-spacing:-.03em; line-height:1.05; margin:0 0 20px; color:var(--dark); }
+  .nh-section p.nh-lead{ font-size:18px; line-height:1.65; color:var(--ink); margin:0 0 36px; }
+
+  /* Balken */
+  .nh-bars{ display:flex; flex-direction:column; gap:22px; }
+  .nh-bar-head{ display:flex; justify-content:space-between; gap:16px; font-size:15.5px; font-weight:600; margin-bottom:8px; }
+  .nh-bar{ height:16px; border-radius:8px; background:#e6edf5; overflow:hidden; }
+  .nh-bar i{ display:block; height:100%; border-radius:8px; }
+  .nh-bar-full{ background:var(--navy); }
+  .nh-bar-swap{ background:var(--blue2); min-width:16px; }
+  .nh-result{ margin-top:32px; padding-top:22px; border-top:1px solid var(--border); font-size:18px; }
+  .nh-result strong{ font-weight:800; color:var(--wine); }
+
+  /* Materialtabelle */
+  .nh-mat{ display:grid; grid-template-columns:1fr auto; gap:16px; align-items:baseline; padding:15px 0; border-bottom:1px solid var(--border); }
+  .nh-mat span:first-child{ font-size:17px; font-weight:500; }
+  .nh-mat span:last-child{ font-size:21px; font-weight:800; letter-spacing:-.02em; }
+  .nh-mat-sum span{ font-weight:800 !important; }
+  .nh-mat-sum{ border-bottom:2px solid var(--dark); }
+
+  /* Kostenvergleich */
+  .nh-ways{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+  .nh-way{ border-radius:22px; padding:36px 32px; }
+  .nh-way-a{ background:#fff; border:2px solid var(--blue2); box-shadow:var(--shadow); }
+  .nh-way-b{ background:#eaf0f7; border:2px solid transparent; }
+  .nh-tag{ display:inline-block; color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; padding:4px 10px; border-radius:6px; margin-bottom:14px; }
+  .nh-way-a .nh-tag{ background:var(--blue2); }
+  .nh-way-b .nh-tag{ background:var(--navy); }
+  .nh-way h3{ font-size:27px; font-weight:800; letter-spacing:-.02em; margin:0 0 22px; }
+  .nh-row{ display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid var(--border); font-size:15.5px; }
+  .nh-way-b .nh-row{ border-top-color:#d6e0ec; }
+  .nh-row span:last-child{ font-weight:600; white-space:nowrap; }
+  .nh-total{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding-top:20px; margin-top:6px; border-top:2px solid var(--dark); }
+  .nh-total span:first-child{ font-size:15px; color:var(--muted); }
+  .nh-total span:last-child{ font-size:clamp(32px, 3.6vw, 42px); font-weight:800; letter-spacing:-.03em; }
+  .nh-save{ margin-top:16px; background:var(--wine); color:#fff; border-radius:22px; padding:34px 32px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px 48px; flex-wrap:wrap; }
+  .nh-save-label{ font-size:15px; color:#f1d3d8; font-weight:600; margin-bottom:6px; }
+  .nh-save-val{ font-size:clamp(38px, 5vw, 58px); font-weight:800; letter-spacing:-.04em; line-height:1; }
+  .nh-save p{ font-size:17px; line-height:1.5; max-width:420px; color:#fbeef0; }
+
+  /* Rechner */
+  .nh-calc{ background:#fff; border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow2); padding:36px 32px; }
+  .nh-calc-top{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px; margin-bottom:26px; }
+  .nh-calc label{ font-size:17px; font-weight:700; }
+  .nh-calc input[type=range]{ flex:1 1 260px; accent-color:var(--wine); height:28px; }
+  .nh-calc input[type=number]{ width:120px; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px;
+    font:700 18px 'Outfit',Arial,sans-serif; color:var(--dark); text-align:right; }
+  .nh-calc input[type=number]:focus{ outline:none; border-color:var(--blue2); }
+  .nh-calc-out{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+  .nh-calc-box{ background:var(--bg); border-radius:16px; padding:22px 20px; }
+  .nh-calc-box div:first-child{ font-size:14px; font-weight:600; color:var(--muted); margin-bottom:12px; }
+  .nh-calc-box div:last-child{ font-size:clamp(28px, 3vw, 38px); font-weight:800; letter-spacing:-.03em; line-height:1.05; color:var(--navy); word-break:break-word; }
+  .nh-calc-box div:last-child small{ font-size:.5em; margin-left:4px; letter-spacing:0; }
+  .nh-calc-hint{ margin-top:18px; font-size:13.5px; color:var(--muted); }
+
+  /* CTA */
+  .nh-cta{ border-radius:24px; padding:52px 48px; text-align:center; color:#fff;
+    background:radial-gradient(120% 140% at 85% 0%, #2a4a6b 0%, #1b2d42 45%, #0d1b2a 100%); box-shadow:0 18px 50px rgba(13,27,42,.25); }
+  .nh-cta h2{ color:#fff; font-size:clamp(26px, 3vw, 36px); margin-bottom:10px; }
+  .nh-cta p{ margin:0 auto; max-width:560px; color:rgba(255,255,255,.75); font-size:16.5px; }
+  .nh-cta .nh-btns{ justify-content:center; }
+
+  /* Methodik & Quellen */
+  .nh-method{ margin-top:110px; background:var(--dark); color:#c4cad8; }
+  .nh-method-grid{ padding:72px 0 56px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:48px; font-size:15px; line-height:1.7; }
+  .nh-method h2{ color:#fff; font-size:24px; font-weight:800; letter-spacing:-.02em; margin:0 0 14px; }
+  .nh-method ul{ list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .nh-method a{ color:#8fc4ff; }
+  .nh-method a:hover{ text-decoration:underline; }
+
+  /* Footer (wie Über uns) */
+  .uu-footer{ padding:26px 0 30px; border-top:1px solid var(--border); text-align:center; font-size:13px; color:var(--muted); }
+  .uu-footer a{ color:var(--muted); margin:0 8px; }
+  .uu-footer a:hover{ color:var(--navy); }
+
+  /* ── Tablet ── */
+  @media (max-width:1000px){
+    .nh-kpis{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
+  /* ── Mobil ── */
+  @media (max-width:900px){
+    .nh-wrap{ padding:0 16px; }
+    .nh-hero-inner{ padding:64px 0 72px; }
+    .nh-hero h1{ margin:20px 0 18px; }
+    .nh-btns{ display:grid; grid-template-columns:1fr 1fr; }
+    .nh-intro{ padding-top:48px; }
+    .nh-section{ padding-top:72px; }
+    .nh-section p.nh-lead{ font-size:16.5px; }
+    .nh-ways{ grid-template-columns:1fr; }
+    .nh-way{ padding:28px 20px; }
+    .nh-way h3{ font-size:23px; }
+    .nh-row{ font-size:14.5px; }
+    .nh-save{ padding:28px 20px; }
+    .nh-calc{ padding:26px 18px; }
+    .nh-calc-out{ grid-template-columns:1fr; }
+    .nh-cta{ padding:36px 20px; border-radius:20px; }
+    .nh-cta .nh-btns{ grid-template-columns:1fr; }
+    .nh-method{ margin-top:72px; }
+    .nh-method-grid{ grid-template-columns:1fr; gap:36px; padding:52px 0 40px; }
+  }
+  @media (max-width:520px){
+    .nh-kpis{ grid-template-columns:1fr 1fr; gap:10px; }
+    .nh-kpi{ padding:18px 16px; }
+    .nh-kpi-label{ margin-bottom:12px; font-size:13px; }
+    .nh-kpi-val{ font-size:30px; }
+    .nh-btns{ grid-template-columns:1fr; }
+    .nh-mat span:first-child{ font-size:15.5px; }
+    .nh-mat span:last-child{ font-size:18px; }
+  }
+  @media (prefers-reduced-motion:reduce){ .nh-btn{ transition:none; } }
+</style>
+<link rel="stylesheet" href="/logo.css?v=1">
+</head>
+<body>
+
+<header class="header">
+  <div class="nh-wrap"><div class="header-inner">
+    <a href="./" class="logo" aria-label="1A Motor Startseite">
+      <div class="logo-mark">1A</div>
+      <div class="logo-name">Motor</div>
+    </a>
+    <a href="./" class="back-link">← Zurück zur Startseite</a>
+  </div></div>
+</header>
+
+<main>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="nh-hero">
+    <div class="nh-wrap">
+      <div class="nh-hero-inner">
+        <span class="nh-eyebrow">Nachhaltigkeit</span>
+        <h1>Neuer Motor statt neues Auto.</h1>
+        <p class="nh-hero-lead">Ein Motorschaden macht aus einem fahrtüchtigen Auto schnell Schrott. Was ein Motortausch dagegen an <strong>CO₂, Material und Geld</strong> spart, rechnen wir hier offen vor – für ein durchschnittliches Auto.</p>
+        <div class="nh-btns">
+          <a href="#rechnung" class="nh-btn nh-btn-light">Zur Rechnung</a>
+          <a href="#methodik" class="nh-btn nh-btn-line">Methodik &amp; Quellen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ KENNZAHLEN PRO FAHRZEUG ═══ -->
+  <section class="nh-intro" id="rechnung">
+    <div class="nh-wrap">
+      <p class="nh-intro-text">In Karosserie, Fahrwerk und Innenraum steckt der Großteil an Material und Emissionen eines Autos. <span>Wer nur den Motor tauscht, erhält all das.</span></p>
+
+      <div class="nh-note" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg>
+        <div><strong>Rechenbeispiel für ein einzelnes Auto.</strong> Alle Werte sind Durchschnittswerte aus den genannten Quellen – keine Verkaufszahlen von 1A Motor und keine geprüfte Ökobilanz.</div>
+      </div>
+
+      <div class="nh-kpis">
+        <div class="nh-kpi">
+          <div class="nh-kpi-label">CO₂e vermieden</div>
+          <div class="nh-kpi-val nh-num">9,5<small>t</small></div>
+        </div>
+        <div class="nh-kpi">
+          <div class="nh-kpi-label">Material weiter im Einsatz</div>
+          <div class="nh-kpi-val nh-num">1,4<small>t</small></div>
+        </div>
+        <div class="nh-kpi">
+          <div class="nh-kpi-label">Emissionen im Vergleich</div>
+          <div class="nh-kpi-val nh-num">−95<small>%</small></div>
+        </div>
+        <div class="nh-kpi nh-kpi-wine">
+          <div class="nh-kpi-label">Weniger ausgegeben</div>
+          <div class="nh-kpi-val nh-num">40.710<small>€</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 01 EMISSIONEN ═══ -->
+  <section class="nh-section">
+    <div class="nh-wrap"><div class="nh-col">
+      <div class="nh-kicker">01 · Emissionen</div>
+      <h2>Die meisten Emissionen entstehen beim Bau des Autos</h2>
+      <p class="nh-lead">Bei der Herstellung eines Durchschnittsautos mit rund 1,5 Tonnen entstehen etwa zehn Tonnen CO₂-Äquivalent – noch bevor es einen Kilometer gefahren ist. Beim Motortausch fallen nur Transport, Prüfung und Einbau an.</p>
+      <div class="nh-bars">
+        <div>
+          <div class="nh-bar-head"><span>Neues Auto bauen</span><span class="nh-num">10,0 t CO₂e</span></div>
+          <div class="nh-bar"><i class="nh-bar-full" style="width:100%"></i></div>
+        </div>
+        <div>
+          <div class="nh-bar-head"><span>Motor tauschen</span><span class="nh-num">0,5 t CO₂e</span></div>
+          <div class="nh-bar"><i class="nh-bar-swap" style="width:5%"></i></div>
+        </div>
+      </div>
+      <div class="nh-result">Vermieden pro Fahrzeug: <strong class="nh-num">9,5 t CO₂e</strong></div>
+    </div></div>
+  </section>
+
+  <!-- ═══ 02 RESSOURCEN ═══ -->
+  <section class="nh-section">
+    <div class="nh-wrap"><div class="nh-col">
+      <div class="nh-kicker">02 · Ressourcen</div>
+      <h2>Rund 1,4 Tonnen Material bleiben auf der Straße</h2>
+      <p class="nh-lead">Typischer Materialmix eines 1,5-Tonnen-Autos. Wird nur der Motor getauscht, muss all das nicht neu gewonnen, verarbeitet und verbaut werden.</p>
+      <div>
+        <div class="nh-mat"><span>Stahl</span><span class="nh-num">700 kg</span></div>
+        <div class="nh-mat"><span>Aluminium</span><span class="nh-num">200 kg</span></div>
+        <div class="nh-mat"><span>Kunststoffe</span><span class="nh-num">200 kg</span></div>
+        <div class="nh-mat"><span>Eisen</span><span class="nh-num">75 kg</span></div>
+        <div class="nh-mat"><span>Gummi, Glas, Kupfer u. a.</span><span class="nh-num">255 kg</span></div>
+        <div class="nh-mat nh-mat-sum"><span>Zusammen</span><span class="nh-num">1.430 kg</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ═══ 03 KOSTEN ═══ -->
+  <section class="nh-section">
+    <div class="nh-wrap">
+      <div class="nh-col" style="margin-bottom:40px">
+        <div class="nh-kicker">03 · Kosten</div>
+        <h2>Motor tauschen oder Auto ersetzen?</h2>
+        <p class="nh-lead" style="margin-bottom:0">Ein Auto mit Motorschaden, zwei Wege. Typische Kosten für Halterinnen und Halter, Stand 2026.</p>
+      </div>
+      <div class="nh-ways">
+        <div class="nh-way nh-way-a">
+          <span class="nh-tag">WEG A</span>
+          <h3>Motor tauschen</h3>
+          <div class="nh-row"><span>Gebrauchtmotor</span><span class="nh-num">2.210 – 3.010 €</span></div>
+          <div class="nh-row"><span>oder generalüberholt</span><span class="nh-num">3.210 – 3.880 €</span></div>
+          <div class="nh-row"><span>Einbau in der Werkstatt*</span><span class="nh-num">800 – 1.500 €</span></div>
+          <div class="nh-total"><span>Angesetzt</span><span class="nh-num">4.000 €</span></div>
+        </div>
+        <div class="nh-way nh-way-b">
+          <span class="nh-tag">WEG B</span>
+          <h3>Verschrotten + Neuwagen</h3>
+          <div class="nh-row"><span>Verschrottung</span><span class="nh-num">0 – 150 €</span></div>
+          <div class="nh-row"><span>Abholung, falls nicht fahrbereit</span><span class="nh-num">50 – 200 €</span></div>
+          <div class="nh-row"><span>Abmeldung</span><span class="nh-num">2,10 – 15,90 €</span></div>
+          <div class="nh-row"><span>Neuwagen, Ø-Preis 2025 (DAT)</span><span class="nh-num">44.560 €</span></div>
+          <div class="nh-total"><span>Angesetzt</span><span class="nh-num">44.710 €</span></div>
+        </div>
+      </div>
+      <div class="nh-save">
+        <div>
+          <div class="nh-save-label">Ersparnis pro Fahrzeug</div>
+          <div class="nh-save-val nh-num">40.710 €</div>
+        </div>
+        <p>Für jeden Euro, der in einen Motortausch fließt, werden in diesem Beispiel rund 11 € für Neuwagen und Verschrottung nicht ausgegeben.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 04 RECHNER ═══ -->
+  <section class="nh-section">
+    <div class="nh-wrap">
+      <div class="nh-col" style="margin-bottom:32px">
+        <div class="nh-kicker">04 · Rechner</div>
+        <h2>Was wäre, wenn …?</h2>
+        <p class="nh-lead" style="margin-bottom:0">Stell ein, wie viele Autos statt eines Neuwagens einen Austauschmotor bekommen – und sieh, was zusammenkommt.</p>
+      </div>
+      <div class="nh-calc">
+        <div class="nh-calc-top">
+          <label for="nh-range">Anzahl Fahrzeuge</label>
+          <input type="range" id="nh-range" min="1" max="1000" step="1" value="10" aria-describedby="nh-calc-hint" />
+          <input type="number" id="nh-count" min="1" max="100000" step="1" value="10" aria-label="Anzahl Fahrzeuge eingeben" />
+        </div>
+        <div class="nh-calc-out" aria-live="polite">
+          <div class="nh-calc-box"><div>CO₂e vermieden</div><div class="nh-num"><span id="nh-out-co2">95</span><small>t</small></div></div>
+          <div class="nh-calc-box"><div>Material weiter im Einsatz</div><div class="nh-num"><span id="nh-out-mat">14,3</span><small>t</small></div></div>
+          <div class="nh-calc-box"><div>Weniger ausgegeben</div><div class="nh-num"><span id="nh-out-eur">407.100</span><small>€</small></div></div>
+        </div>
+        <p class="nh-calc-hint" id="nh-calc-hint">Rechenbeispiel mit den Durchschnittswerten oben (9,5 t CO₂e, 1.430 kg Material und 40.710 € pro Fahrzeug). Keine Verkaufs- oder Vermittlungszahlen von 1A Motor.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="nh-section">
+    <div class="nh-wrap">
+      <div class="nh-cta">
+        <h2>Den passenden Motor finden</h2>
+        <p>Auf 1A Motor findest du Austausch- und Gebrauchtmotoren für Auto, Boot, Industrie und mehr.</p>
+        <div class="nh-btns">
+          <a href="suche" class="nh-btn nh-btn-wine">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            Motor suchen
+          </a>
+          <a href="motorenwelt" class="nh-btn nh-btn-line">Zur Motorenwelt</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ METHODIK & QUELLEN ═══ -->
+  <section class="nh-method" id="methodik">
+    <div class="nh-wrap nh-method-grid">
+      <div>
+        <h2>Methodik</h2>
+        <p>Die Rechnung vergleicht zwei Wege für ein Auto mit Motorschaden: Motortausch oder Verschrotten und Neuwagenkauf. Sie geht von einem durchschnittlichen Pkw mit rund 1,5 Tonnen aus, rund 10 t CO₂e für die Herstellung eines Neuwagens und rund 0,5 t CO₂e für Transport, Prüfung und Einbau eines Austauschmotors. Alle Werte sind gerundete Schätzungen und keine geprüfte Ökobilanz. Der Rechner multipliziert nur diese Durchschnittswerte.</p>
+        <p style="margin-top:12px">*Einbaukosten sind ein Erfahrungswert und hängen stark von Modell und Werkstatt ab. Der Neuwagenpreis ist der durchschnittliche Transaktionspreis 2025 laut DAT-Report 2026.</p>
+      </div>
+      <div>
+        <h2>Quellen</h2>
+        <ul>
+          <li><a href="https://www.dat.de/fileadmin/de/images/produkte/DAT_Report/DAT_Report_NEW/2026/DAT-Report-2026-Kurzbericht.pdf" rel="noopener" target="_blank">DAT-Report 2026 – Neuwagenpreis</a></li>
+          <li><a href="https://www.derstandard.at/consent/tcf/story/3000000344142/stahl-im-auto" rel="noopener" target="_blank">derStandard – Materialmix &amp; CO₂ pro Pkw</a></li>
+          <li><a href="https://motorlager24.de/shop/" rel="noopener" target="_blank">motorlager24 – Preise Austauschmotoren</a></li>
+          <li><a href="https://zulio.de/ratgeber/auto-verschrotten" rel="noopener" target="_blank">zulio – Verschrottungskosten 2026</a></li>
+          <li><a href="https://kfz-kennzeichen.net/auto-abmelden-verschrottung/" rel="noopener" target="_blank">kfz-kennzeichen.net – Abmeldegebühren</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="uu-footer">
+  <div class="nh-wrap">
+    © 2026 1A Motor &nbsp;|&nbsp;
+    <a href="impressum">Impressum</a>
+    <a href="datenschutz">Datenschutz</a>
+    <a href="agb">AGB</a>
+    <a href="kontakt">Kontakt</a>
+    <a href="ueber-uns">Über uns</a>
+    <a href="#" id="cookie-settings-link">Cookie-Einstellungen</a>
+  </div>
+</footer>
+
+<script src="cookie-consent.js"></script>
+<!-- Cloudflare Web Analytics (wird erst nach Einwilligung "Statistik" aktiviert) -->
+<script type="text/plain" data-cookiecategory="statistics" defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f88d0e4191643fdb462b58820299297"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+<script>
+/* Rechner: multipliziert nur die Durchschnittswerte pro Fahrzeug – keine echten Verkaufszahlen. */
+(function () {
+  var CO2_T = 9.5, MAT_KG = 1430, EUR = 40710;
+  var range = document.getElementById("nh-range");
+  var num = document.getElementById("nh-count");
+  var oCo2 = document.getElementById("nh-out-co2");
+  var oMat = document.getElementById("nh-out-mat");
+  var oEur = document.getElementById("nh-out-eur");
+  if (!range || !num) return;
+
+  function f(v, d) {
+    try { return v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    catch (e) { return String(Math.round(v)); }
+  }
+  function render(n) {
+    n = Math.max(1, Math.min(100000, Math.round(n) || 1));
+    oCo2.textContent = f(n * CO2_T, (n * CO2_T) % 1 === 0 ? 0 : 1);
+    oMat.textContent = f(n * MAT_KG / 1000, 1);
+    oEur.textContent = f(n * EUR, 0);
+    return n;
+  }
+  range.addEventListener("input", function () {
+    num.value = render(parseInt(range.value, 10));
+  });
+  num.addEventListener("input", function () {
+    var n = parseInt(num.value, 10);
+    if (isNaN(n)) return;
+    n = render(n);
+    range.value = Math.min(n, parseInt(range.max, 10));
+  });
+  num.addEventListener("change", function () { num.value = render(parseInt(num.value, 10)); });
+  render(parseInt(num.value, 10));
+})();
+</script>
+</body>
+</html>
