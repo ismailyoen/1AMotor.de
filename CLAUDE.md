@@ -114,6 +114,8 @@ Diese Regeln schützen 1amotor vor Abmahnungen. Claude hält sich daran, auch we
 - 10.12.2026 – **Motorenwelt = neue Suche:** `motorenwelt.html` + `motorenwelt-2027.js` zeigen echte Inserate aus Supabase gemischt mit eBay-Angeboten (Worker `/api/ebay/suche`, Kampagne 5339264276), jede 4. Karte eBay, immer mit „Anzeige · eBay“ und Provisionshinweis. Lexikon-Teil ist raus. Alte Fassung: `motorenwelt.backup-vor-2027.html`.
 - 10.12.2026 – Kress-Karten auf der Startseite entfallen. „260.000 Besucher pro Monat“ bleibt auf der Startseite (laut Ismail belegt). Registrieren führt direkt zu `registrieren` (kein Händler-Auswahlfenster mehr).
 
+- 10.12.2026 – **1ATeile + eBay:** Im 3D-Studio zeigt jedes angetippte Bauteil „Bei eBay finden“ (Partner-Link, Kennung `1ateile`) und bis zu 4 passende eBay-Angebote über `/api/ebay/suche`, immer mit „Anzeige“ und Provisionshinweis. „Angebote auf 1A Motor“ und die Teilesuche führen jetzt in die Motorenwelt. Alte Fassung: `teile.backup-vor-ebay.html`.
+
 **Partner & Werbung**
 - Bestätigte Werbepartner: **Kress** (Mähroboter, Karten oben im Raster), **Rotax** (Banner in Kategorie Flugzeugmotor → Rotax-Website), **Suzuki Deutschland** (Banner in Kategorie Bootsmotor → marine.suzuki.de).
 - **Maschinensucher**-Partner-Inserate: Genehmigung liegt vor. Immer mit Link zum Originalangebot. Laufen **nach 30 Tagen automatisch ab** (Startseite und Suche) – Entscheidung vom 05.11.2026.
