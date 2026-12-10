@@ -466,6 +466,8 @@
   .lade.ziel-vinted::after{content:"Vinted"!important}
   .lade.ziel-ebay::after{content:"eBay"!important;color:#9cc0ff!important;border-color:rgba(156,192,255,.6)!important}
   .lade.ziel-2027::after{content:"2027"!important;color:var(--gold)!important;border-color:rgba(232,180,76,.6)!important}
+  .lade.ziel-chatgpt::after{content:"ChatGPT"!important;color:#e3e3ea!important;border-color:rgba(227,227,234,.55)!important}
+  .lade.ziel-google::after{content:"Google"!important;color:#8fd9a3!important;border-color:rgba(143,217,163,.6)!important}
   /* Schublade 2: Band oben + kurzer Titel, bevor die Seite erscheint */
   #ziel:not(.extern) iframe{position:absolute;left:0;right:0;bottom:0;top:42px;height:calc(100% - 42px)}
   .blick-band{position:absolute;left:0;right:0;top:0;height:42px;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;
@@ -1178,7 +1180,7 @@
   var EASE="cubic-bezier(.75,0,.2,1)", DAUER=reduce?1:1050;
   var letzteLade=null, startRechteck=null, laeuft=false;
   /* Welche Schublade führt wohin?  "vinted", "ebay" oder "startseite" (Blick auf 2027) */
-  window.SCHUBLADEN_ZIELE = { 1:"vinted", 2:"ebay", 3:"startseite" };
+  window.SCHUBLADEN_ZIELE = { 1:"vinted", 2:"ebay", 3:"startseite", 11:"chatgpt", 12:"google" };
   var STARTSEITE_NR = 3;
   /* Externe Ziele – Links hier eintragen (bei Partner-/Provisionslinks: anzeige:true) */
   var EXTERN = {
@@ -1190,7 +1192,17 @@
       e1:"#2f72d8", e2:"#0654ba", e3:"#073b82", et:"#dbe7fb",
       titel:"Echt geprüft bei eBay",
       text:"Bei der eBay Authenticity Guarantee prüfen Expertinnen und Experten ausgewählte Sneaker, Handtaschen, Uhren, Schmuck, Streetwear und Sammelkarten, bevor sie verschickt werden. Morgen in Schublade 3: So geht’s 2027 bei 1A Motor weiter.",
-      zusatz:"Die Seite ist auf Englisch (eBay USA)." }
+      zusatz:"Die Seite ist auf Englisch (eBay USA)." },
+    chatgpt:{ nr:11, url:"https://chatgpt.com/de-DE/overview/", name:"ChatGPT", anzeige:false,
+      e1:"#3a3b45", e2:"#202123", e3:"#0d0d10", et:"#ececf1",
+      titel:"Frag doch mal die KI",
+      text:"Was bedeutet ein Motorcode, und was steckt hinter der Warnleuchte im Cockpit? ChatGPT erklärt Technik in einfachen Worten – hier siehst du, was die KI alles kann. Den Blick in die Werkstatt ersetzt sie aber nicht. Morgen in Schublade 12: der Umweltbericht von Google.",
+      wer:"ChatGPT ist ein Angebot von OpenAI." },
+    google:{ nr:12, url:"https://sustainability.google/google-2026-environmental-report/", name:"Google", anzeige:false,
+      e1:"#3aa757", e2:"#1e8e3e", e3:"#0f5c28", et:"#dcf3e2",
+      titel:"Wie grün ist Google?",
+      text:"Rechenzentren brauchen viel Strom und Wasser. Im Umweltbericht 2026 zeigt Google, wie es um Energie, Emissionen und Wasser steht. Nachhaltigkeit ist auch bei 1A Motor ein Thema: Ein Austauschmotor statt eines neuen Autos spart Ressourcen. Morgen in Schublade 13: das Öl-Quiz.",
+      wer:"Die Seite gehört zu Google.", zusatz:"Sie ist auf Englisch." }
   };
   var countdown=null;
   function externHtml(c){
@@ -1202,7 +1214,7 @@
       '<a class="vi-knopf" id="viKnopf" href="'+c.url+'" target="_blank" rel="'+(c.anzeige?'sponsored nofollow noopener':'noopener')+'">Weiter zu '+c.name+' ↗</a>'+
       (c.anzeige?'<span class="vi-anzeige">Anzeige</span>':'')+
       '<button class="vi-zurueck" type="button" id="viZurueck">← Zurück zum Kalender</button>'+
-      '<div class="vi-klein">Du verlässt 1A Motor. '+c.name+' ist ein eigenständiger Marktplatz.'+(c.zusatz?' '+c.zusatz:'')+'</div>'+
+      '<div class="vi-klein">Du verlässt 1A Motor. '+(c.wer||(c.name+' ist ein eigenständiger Marktplatz.'))+(c.zusatz?' '+c.zusatz:'')+'</div>'+
     '</div></div>';
   }
   function externStarten(c){
@@ -1215,7 +1227,11 @@
       zahl.textContent=Math.max(1,Math.ceil(3-k*3));
       if(k<1){ countdown=requestAnimationFrame(schritt); return; }
       countdown=null;
-      if(eingebettet){ zahl.textContent="↗"; return; }   /* Vorschau: nur per Knopf */
+      if(eingebettet){
+        var selbeSeite=false; try{ selbeSeite = window.top.location.host===location.host; }catch(e){}
+        if(selbeSeite){ window.top.location.href=c.url; return; }   /* Pop-up auf 1amotor.de: ganze Seite leitet weiter */
+        zahl.textContent="↗"; return;                               /* fremde Vorschau: nur per Knopf */
+      }
       location.href=c.url;                               /* live: automatisch weiter */
     }
     countdown=requestAnimationFrame(schritt);
@@ -1314,6 +1330,23 @@
     if (letzteLade) letzteLade.classList.remove("leuchtet"); laeuft=false;
   });
   addEventListener("keydown", function(e){ if (e.key==="Escape") aussteigen(); });
+})();
+</script>
+<script>
+/* ===== Im Startseiten-Pop-up ===== */
+(function(){
+  if (window.self === window.top) return;
+  document.documentElement.classList.add("eingebettet");
+  var b = document.createElement("base"); b.target = "_top"; document.head.appendChild(b);
+  var st = document.createElement("style");
+  st.textContent = "@media (min-width:701px){header.top{padding-right:64px}}";   /* Platz für das × des Pop-ups */
+  document.head.appendChild(st);
+  addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    var dlg = document.getElementById("dlg"), ziel = document.getElementById("ziel");
+    if ((dlg && dlg.open) || (ziel && ziel.classList.contains("da")) || document.body.classList.contains("taucht")) return;
+    try { window.parent.postMessage("aa-advent-close", location.origin); } catch(err){}
+  });
 })();
 </script>
 </body>
