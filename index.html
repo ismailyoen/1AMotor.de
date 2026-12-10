@@ -153,12 +153,6 @@ button{font-family:inherit}
 .stats b{display:block;font-size:32px;font-weight:800}
 .stats span{font-size:14px;color:var(--muted-light)}
 
-/* Laufband */
-.marquee{background:var(--wine);color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0;font-size:22px;font-weight:700}
-.marquee div{display:inline-block;animation:run 40s linear infinite}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
-
 /* Kategorien */
 .sec{padding:112px 0}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
@@ -294,7 +288,6 @@ button{font-family:inherit}
   .cat{min-height:140px;padding:18px}
   .cat strong{font-size:18px}
   .footer-grid{grid-template-columns:1fr}
-  .marquee{font-size:18px;padding:14px 0}
 }
 </style>
 <link rel="stylesheet" href="/logo.css?v=1">
@@ -378,9 +371,6 @@ button{font-family:inherit}
     </div>
   </div>
 </section>
-
-<!-- ══ LAUFBAND ══ -->
-<div class="marquee" aria-hidden="true"><div id="marquee-text"></div></div>
 
 <!-- ══ KATEGORIEN ══ -->
 <section class="sec">
@@ -637,9 +627,6 @@ button{font-family:inherit}
       .catch(function () {});
   }
 
-  /* Laufband: Text zweimal hintereinander für die Endlosschleife */
-  function laufband() { var t = T("lp.marquee"); if ($("marquee-text")) $("marquee-text").textContent = t + t; }
-
   /* Motorflüsterer-Vorgeschmack */
   var KI_LINKS = { 1: "motorenwelt", 2: "motorenwelt?q=N57D30A", 3: "nachhaltigkeit" };
   var kiAktiv = 1;
@@ -686,7 +673,7 @@ button{font-family:inherit}
     if (aktiv && $("advent-today")) $("advent-today").textContent = T("lp.adv.today", { n: d.getDate() });
   }
 
-  function alles() { laufband(); zeigeKi(); zeigeMdt(); zeigeAdvent(); zeigeAngebote(); }
+  function alles() { zeigeKi(); zeigeMdt(); zeigeAdvent(); zeigeAngebote(); }
   document.addEventListener("t27:changed", alles);
 
   /* Handy-Menü (ohne mobile.js) und Abmelden */
