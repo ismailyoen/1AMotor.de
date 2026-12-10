@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   i18n-2027.js  v1  –  Texte für das 2027-Design (Startseite + Motorenwelt)
+   i18n-2027.js  v2  –  Texte für das 2027-Design (Startseite + Motorenwelt)
    Lädt NACH i18n.js und i18n-tr.js. Hängt sich vor I18n.t(): Schlüssel aus
    dieser Datei gewinnen, alle anderen Schlüssel kommen weiter aus i18n.js.
    Sprachen: DE, EN, FR, TR. Keine Emojis.
@@ -99,6 +99,7 @@
       "mw.tip.t": "Sicherheitstipp", "mw.tip.d": "Schau dir deinen Motor vor dem Bezahlen vor Ort an.",
       "mw.ad.note": "Mit „Anzeige“ markierte Angebote führen zu Partnern; 1A Motor erhält dafür ggf. eine Provision.",
       "mw.filters": "Filter",
+      "mw.f.cat": "Kategorie", "mw.f.catsearch": "Kategorie suchen …", "mw.f.make": "Hersteller", "mw.f.makesearch": "Hersteller suchen …", "mw.f.year": "Baujahr", "mw.f.from": "von", "mw.f.to": "bis", "mw.f.min": "Min. €", "mw.f.max": "Max. €", "mw.f.apply": "Anwenden", "mw.g.more": "Weitere Motoren", "mw.f.selected": "{n} gewählt", "mw.f.showall": "Alle {n} Hersteller zeigen", "mw.f.remove": "Filter entfernen",
       /* Absicherung: Schlüssel aus i18n.js (nur Deutsch, andere Sprachen kommen aus i18n.js) */
       "nav.login": "Einloggen", "nav.register": "Registrieren", "nav.account": "Mein Konto", "nav.inquiries": "Nachrichten",
       "nav.listings": "Meine Anzeigen", "nav.logout": "Abmelden", "idx.top.about": "Über uns", "idx.top.contact": "Hilfe & Kontakt",
@@ -194,7 +195,8 @@
       "mw.wanted.t": "Nothing suitable?", "mw.wanted.d": "Post a free wanted ad – sellers can then contact you directly.", "mw.wanted.btn": "Post a wanted ad",
       "mw.tip.t": "Safety tip", "mw.tip.d": "Inspect your engine in person before you pay.",
       "mw.ad.note": "Offers marked “Ad” lead to partners; 1A Motor may receive a commission.",
-      "mw.filters": "Filters"
+      "mw.filters": "Filters",
+      "mw.f.cat": "Category", "mw.f.catsearch": "Search category …", "mw.f.make": "Manufacturer", "mw.f.makesearch": "Search manufacturer …", "mw.f.year": "Year", "mw.f.from": "from", "mw.f.to": "to", "mw.f.min": "Min. €", "mw.f.max": "Max. €", "mw.f.apply": "Apply", "mw.g.more": "Other engines", "mw.f.selected": "{n} selected", "mw.f.showall": "Show all {n} manufacturers", "mw.f.remove": "remove filter"
     },
 
     fr: {
@@ -273,7 +275,8 @@
       "mw.wanted.t": "Rien de convenable ?", "mw.wanted.d": "Publiez une recherche gratuite – les vendeurs pourront vous contacter directement.", "mw.wanted.btn": "Publier une recherche",
       "mw.tip.t": "Conseil sécurité", "mw.tip.d": "Inspectez votre moteur sur place avant de payer.",
       "mw.ad.note": "Les offres marquées « Annonce » mènent à des partenaires ; 1A Motor peut recevoir une commission.",
-      "mw.filters": "Filtres"
+      "mw.filters": "Filtres",
+      "mw.f.cat": "Catégorie", "mw.f.catsearch": "Rechercher une catégorie …", "mw.f.make": "Fabricant", "mw.f.makesearch": "Rechercher un fabricant …", "mw.f.year": "Année", "mw.f.from": "de", "mw.f.to": "à", "mw.f.min": "Min. €", "mw.f.max": "Max. €", "mw.f.apply": "Appliquer", "mw.g.more": "Autres moteurs", "mw.f.selected": "{n} choisie(s)", "mw.f.showall": "Afficher les {n} fabricants", "mw.f.remove": "retirer le filtre"
     },
 
     tr: {
@@ -352,7 +355,8 @@
       "mw.wanted.t": "Uygun bir şey yok mu?", "mw.wanted.d": "Ücretsiz arama ilanı verin – satıcılar size doğrudan yazabilir.", "mw.wanted.btn": "Arama ilanı ver",
       "mw.tip.t": "Güvenlik ipucu", "mw.tip.d": "Ödemeden önce motorunuzu yerinde inceleyin.",
       "mw.ad.note": "„Reklam“ olarak işaretli ilanlar ortaklara yönlendirir; 1A Motor komisyon alabilir.",
-      "mw.filters": "Filtreler"
+      "mw.filters": "Filtreler",
+      "mw.f.cat": "Kategori", "mw.f.catsearch": "Kategori ara …", "mw.f.make": "Üretici", "mw.f.makesearch": "Üretici ara …", "mw.f.year": "Model yılı", "mw.f.from": "en az", "mw.f.to": "en çok", "mw.f.min": "En az €", "mw.f.max": "En çok €", "mw.f.apply": "Uygula", "mw.g.more": "Diğer motorlar", "mw.f.selected": "{n} seçili", "mw.f.showall": "{n} üreticinin tümünü göster", "mw.f.remove": "filtreyi kaldır"
     }
   };
 

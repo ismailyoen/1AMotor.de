@@ -47,6 +47,7 @@ button{font-family:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;border:0}
 .btn-wine{background:var(--wine);color:#fff}
 .btn-line{border:1px solid #c9d6e3;color:var(--navy);background:#fff}
+.btn-navy{background:var(--navy);color:#fff}
 /* Header */
 .header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .header-inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
@@ -67,6 +68,50 @@ button{font-family:inherit;cursor:pointer}
 .mob-nav a{padding:12px 0;font-weight:600;border-bottom:1px solid #eef2f6}
 
 
+/* Kategorie- und Hersteller-Listen */
+.box h3 .sel{margin-left:6px;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--wine);color:#fff;letter-spacing:0;text-transform:none}
+.fsuche{width:100%;min-height:42px;border:1px solid #d5e0eb;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;color:var(--text);background:#f8fafc}
+.fsuche:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+.kat-liste{margin-top:10px;max-height:420px;overflow:auto;overscroll-behavior:contain;padding-right:4px}
+.kat-liste.hst{max-height:300px}
+.kat-gruppe{border-bottom:1px solid #eef2f6}
+.kat-gruppe summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 2px;font-size:15px;font-weight:700;min-height:44px}
+.kat-gruppe summary::-webkit-details-marker{display:none}
+.kat-gruppe summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+.kat-gruppe[open] summary::before{transform:rotate(45deg)}
+.kg-name{flex:1}
+.kg-sel{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--wine);color:#fff}
+.kg-zahl,.kat-zahl{font-size:13px;font-weight:600;color:var(--muted)}
+label.kat{display:flex;align-items:center;gap:10px;padding:7px 2px 7px 18px;font-size:14.5px;cursor:pointer;min-height:38px;border-radius:8px}
+.kat-liste.hst label.kat{padding-left:2px}
+label.kat:hover{background:#f4f7fb}
+label.kat input{width:18px;height:18px;accent-color:var(--navy);flex:none;margin:0}
+label.kat .kat-name{flex:1;min-width:0}
+label.kat.leer{opacity:.45}
+.linkbtn{margin-top:8px;border:0;background:none;padding:6px 0;font-size:14px;font-weight:700;color:var(--blue)}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.range input{min-height:42px;border:1px solid #d5e0eb;border-radius:10px;padding:0 10px;font:inherit;font-size:15px;width:100%;background:#f8fafc}
+.apply{margin-top:14px;width:100%;min-height:44px;background:var(--navy);color:#fff}
+.skel-zeile{height:38px;margin-bottom:6px;border-radius:8px;background:linear-gradient(90deg,#eef3f9 25%,#f6f9fc 50%,#eef3f9 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+/* Aktive Filter */
+.chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #c9d6e3;background:#fff;color:var(--navy);font-size:14px;font-weight:600}
+.chip .x{font-size:18px;line-height:1;color:var(--muted)}
+.chip:hover{border-color:var(--navy)}
+/* Partner-Banner (Rotax, Suzuki) */
+.mw-banner{margin-top:18px}
+.pb-banner{position:relative;display:block;min-height:240px;border-radius:20px;overflow:hidden;background:var(--navy);color:#fff}
+.pb-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,36,.86) 0%,rgba(7,21,36,.55) 50%,rgba(7,21,36,.1) 100%)}
+.pb-anz{position:absolute;top:14px;right:14px;z-index:2;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#fff;color:var(--navy)}
+.pb-text{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;padding:28px;max-width:560px}
+.pb-logo{height:22px;width:auto;align-self:flex-start}
+.pb-text strong{font-size:26px;font-weight:800;line-height:1.15}
+.pb-sub{font-size:15px;line-height:1.5;color:#dbe4ee}
+.pb-unten{display:flex;flex-wrap:wrap;gap:6px}
+.pb-unten em{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.pb-cta{align-self:flex-start;margin-top:6px;font-size:15px;font-weight:700;padding:10px 16px;border-radius:10px;background:#fff;color:var(--navy)}
+@media (max-width:520px){.pb-text{padding:20px}.pb-text strong{font-size:21px}.pb-banner{min-height:220px}}
 /* Kopfbereich */
 .mw-hero{background:var(--navy);color:#fff}
 .mw-hero .wrap{padding-top:44px;padding-bottom:36px}
@@ -236,12 +281,30 @@ button{font-family:inherit;cursor:pointer}
   <aside class="mw-side">
     <button type="button" class="btn btn-line filter-toggle" id="mw-filter-toggle" aria-expanded="false" aria-controls="mw-filterbox" data-i18n="mw.filters">Filter</button>
     <div class="box box-filter" id="mw-filterbox">
+      <h3><span data-i18n="mw.f.cat">Kategorie</span> <span class="sel" id="mw-kat-sel" hidden></span></h3>
+      <div><label for="mw-kat-suche" class="sr" data-i18n="mw.f.catsearch">Kategorie suchen …</label><input id="mw-kat-suche" class="fsuche" type="search" autocomplete="off" placeholder="Kategorie suchen …" data-i18n-placeholder="mw.f.catsearch" /></div>
+      <div class="kat-liste" id="mw-kat-liste"><div class="skel-zeile"></div><div class="skel-zeile"></div><div class="skel-zeile"></div></div>
+      <h3 data-i18n="mw.f.make">Hersteller</h3>
+      <div><label for="mw-hst-suche" class="sr" data-i18n="mw.f.makesearch">Hersteller suchen …</label><input id="mw-hst-suche" class="fsuche" type="search" autocomplete="off" placeholder="Hersteller suchen …" data-i18n-placeholder="mw.f.makesearch" /></div>
+      <div class="kat-liste hst" id="mw-hst-liste"></div>
+      <button type="button" class="linkbtn" id="mw-hst-mehr" hidden></button>
       <h3 data-i18n="mw.f.source">Anbieter</h3>
       <div class="opts stack" id="mw-src"></div>
       <h3 data-i18n="mw.f.cond">Zustand</h3>
       <div class="opts" id="mw-cond"></div>
-      <h3 data-i18n="mw.f.price">Preis</h3>
-      <div class="opts" id="mw-price"></div>
+      <form id="mw-range-form" class="range-form">
+        <h3 data-i18n="mw.f.price">Preis</h3>
+        <div class="range">
+          <label class="sr" for="mw-pmin" data-i18n="mw.f.min">Min. €</label><input id="mw-pmin" type="number" inputmode="numeric" min="0" placeholder="Min. €" data-i18n-placeholder="mw.f.min" />
+          <label class="sr" for="mw-pmax" data-i18n="mw.f.max">Max. €</label><input id="mw-pmax" type="number" inputmode="numeric" min="0" placeholder="Max. €" data-i18n-placeholder="mw.f.max" />
+        </div>
+        <h3 data-i18n="mw.f.year">Baujahr</h3>
+        <div class="range">
+          <label class="sr" for="mw-jmin" data-i18n="mw.f.from">von</label><input id="mw-jmin" type="number" inputmode="numeric" min="1850" max="2100" placeholder="von" data-i18n-placeholder="mw.f.from" />
+          <label class="sr" for="mw-jmax" data-i18n="mw.f.to">bis</label><input id="mw-jmax" type="number" inputmode="numeric" min="1850" max="2100" placeholder="bis" data-i18n-placeholder="mw.f.to" />
+        </div>
+        <button type="submit" class="btn btn-navy apply" data-i18n="mw.f.apply">Anwenden</button>
+      </form>
       <button type="button" class="btn btn-line reset" id="mw-reset" data-i18n="mw.f.reset">Filter zurücksetzen</button>
     </div>
     <div class="box box-dark">
@@ -260,6 +323,8 @@ button{font-family:inherit;cursor:pointer}
       <strong id="mw-count" data-i18n="mw.loading">Motoren werden geladen …</strong>
       <div class="sorts" id="mw-sort" role="group"></div>
     </div>
+    <div class="chips" id="mw-chips" hidden></div>
+    <div class="mw-banner" id="mw-banner" hidden></div>
     <div class="grid" id="mw-grid"></div>
     <div class="state" id="mw-state" hidden></div>
     <button type="button" class="btn btn-line more" id="mw-more" hidden data-i18n="mw.more">Mehr laden</button>
@@ -327,9 +392,10 @@ button{font-family:inherit;cursor:pointer}
 <script src="supabase.js"></script>
 <script src="i18n.js?v=2"></script>
 <script src="i18n-tr.js?v=1"></script>
-<script src="i18n-2027.js?v=1"></script>
+<script src="i18n-2027.js?v=2"></script>
 <script src="auth-header.js"></script>
 <script src="mobile.js" defer></script>
-<script src="motorenwelt-2027.js?v=1"></script>
+<script src="partner-banner-2027.js?v=1"></script>
+<script src="motorenwelt-2027.js?v=2"></script>
 </body>
 </html>
