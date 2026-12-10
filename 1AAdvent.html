@@ -466,7 +466,10 @@
   .lade.ziel-vinted::after{content:"Vinted"!important}
   .lade.ziel-ebay::after{content:"eBay"!important;color:#9cc0ff!important;border-color:rgba(156,192,255,.6)!important}
   .lade.ziel-2027::after{content:"2027"!important;color:var(--gold)!important;border-color:rgba(232,180,76,.6)!important}
-  .lade.ziel-chatgpt::after{content:"ChatGPT"!important;color:#e3e3ea!important;border-color:rgba(227,227,234,.55)!important}
+  .lade.ziel-suno::after{content:"Suno"!important;color:#f0e4f7!important;border-color:rgba(240,228,247,.55)!important}
+  .lade.ziel-mercedes::after{content:"Mercedes"!important;color:#d9dde3!important;border-color:rgba(217,221,227,.55)!important}
+  .lade.ziel-ebayporto::after{content:"eBay"!important;color:#9cc0ff!important;border-color:rgba(156,192,255,.6)!important}
+  .lade.ziel-linkedin::after{content:"LinkedIn"!important;color:#9fcbf3!important;border-color:rgba(159,203,243,.6)!important}
   .lade.ziel-google::after{content:"Google"!important;color:#8fd9a3!important;border-color:rgba(143,217,163,.6)!important}
   /* Schublade 2: Band oben + kurzer Titel, bevor die Seite erscheint */
   #ziel:not(.extern) iframe{position:absolute;left:0;right:0;bottom:0;top:42px;height:calc(100% - 42px)}
@@ -763,7 +766,7 @@
          link:{href:"/anzeige-erstellen", text:"Anzeige erstellen"} },
 
     21:{ art:"quiz", titel:"Flugmotor-Quiz",
-         frage:"Wie viele Zylinder hat der Rotax 912 aus Schublade 11?",
+         frage:"Wie viele Zylinder hat der Rotax 912, einer der bekanntesten Flugmotoren?",
          optionen:["Zwei","Drei","Vier","Sechs"], richtig:2,
          erklaerung:"Vier. Als Boxer liegen sich je zwei Zylinder gegenüber – das hält den Motor flach und laufruhig." },
 
@@ -1180,7 +1183,7 @@
   var EASE="cubic-bezier(.75,0,.2,1)", DAUER=reduce?1:1050;
   var letzteLade=null, startRechteck=null, laeuft=false;
   /* Welche Schublade führt wohin?  "vinted", "ebay" oder "startseite" (Blick auf 2027) */
-  window.SCHUBLADEN_ZIELE = { 1:"vinted", 2:"ebay", 3:"startseite", 11:"chatgpt", 12:"google" };
+  window.SCHUBLADEN_ZIELE = { 1:"vinted", 2:"ebay", 3:"startseite", 11:"suno", 12:"google", 13:"mercedes", 14:"ebayporto", 15:"linkedin" };
   var STARTSEITE_NR = 3;
   /* Externe Ziele – Links hier eintragen (bei Partner-/Provisionslinks: anzeige:true) */
   var EXTERN = {
@@ -1193,16 +1196,31 @@
       titel:"Echt geprüft bei eBay",
       text:"Bei der eBay Authenticity Guarantee prüfen Expertinnen und Experten ausgewählte Sneaker, Handtaschen, Uhren, Schmuck, Streetwear und Sammelkarten, bevor sie verschickt werden. Morgen in Schublade 3: So geht’s 2027 bei 1A Motor weiter.",
       zusatz:"Die Seite ist auf Englisch (eBay USA)." },
-    chatgpt:{ nr:11, url:"https://chatgpt.com/de-DE/overview/", name:"ChatGPT", anzeige:false,
-      e1:"#3a3b45", e2:"#202123", e3:"#0d0d10", et:"#ececf1",
-      titel:"Frag doch mal die KI",
-      text:"Was bedeutet ein Motorcode, und was steckt hinter der Warnleuchte im Cockpit? ChatGPT erklärt Technik in einfachen Worten – hier siehst du, was die KI alles kann. Den Blick in die Werkstatt ersetzt sie aber nicht. Morgen in Schublade 12: der Umweltbericht von Google.",
-      wer:"ChatGPT ist ein Angebot von OpenAI." },
+    suno:{ nr:11, url:"https://suno.com/de", name:"Suno", anzeige:false,
+      e1:"#3b3440", e2:"#211c25", e3:"#0e0b10", et:"#f1e9f5",
+      titel:"Dein eigener Weihnachtssong",
+      text:"Ein Lied über deinen alten Diesel oder ein Weihnachtssong für die ganze Werkstatt? Mit Suno machst du per KI aus ein paar Worten einen kompletten Song – mit Gesang und Musik. Probier’s aus! Morgen in Schublade 12: der Umweltbericht von Google.",
+      wer:"Suno ist ein eigenständiges Angebot." },
     google:{ nr:12, url:"https://sustainability.google/google-2026-environmental-report/", name:"Google", anzeige:false,
       e1:"#3aa757", e2:"#1e8e3e", e3:"#0f5c28", et:"#dcf3e2",
       titel:"Wie grün ist Google?",
-      text:"Rechenzentren brauchen viel Strom und Wasser. Im Umweltbericht 2026 zeigt Google, wie es um Energie, Emissionen und Wasser steht. Nachhaltigkeit ist auch bei 1A Motor ein Thema: Ein Austauschmotor statt eines neuen Autos spart Ressourcen. Morgen in Schublade 13: das Öl-Quiz.",
-      wer:"Die Seite gehört zu Google.", zusatz:"Sie ist auf Englisch." }
+      text:"Rechenzentren brauchen viel Strom und Wasser. Im Umweltbericht 2026 zeigt Google, wie es um Energie, Emissionen und Wasser steht. Nachhaltigkeit ist auch bei 1A Motor ein Thema: Ein Austauschmotor statt eines neuen Autos spart Ressourcen. Morgen in Schublade 13: ein Abstecher zur Mercedes-Benz Community.",
+      wer:"Die Seite gehört zu Google.", zusatz:"Sie ist auf Englisch." },
+    mercedes:{ nr:13, url:"https://community.mercedes-benz.com/de/holiday-countdown", name:"Mercedes-Benz", anzeige:false,
+      e1:"#4a4f57", e2:"#2b2f35", e3:"#121417", et:"#e6e8eb",
+      titel:"Countdown mit Stern",
+      text:"Nicht nur wir zählen bis Weihnachten: Auch die Mercedes-Benz Community hat einen eigenen Holiday Countdown. Schau rein, was dich dort erwartet. Morgen in Schublade 14: portofrei bei eBay.",
+      wer:"Die Seite gehört zu Mercedes-Benz." },
+    ebayporto:{ nr:14, url:"https://www.ebay.de/e/_aktionen/portofrei-c2c-2026?mkcid=1&mkrid=707-53477-19255-0&siteid=77&campid=5339264276&toolid=20014&customid=&mkevt=1", name:"eBay", anzeige:true,
+      e1:"#2f72d8", e2:"#0654ba", e3:"#073b82", et:"#dbe7fb",
+      titel:"Portofrei bei eBay",
+      text:"Der Keller ist voll mit Sachen, die du nicht mehr brauchst? Bei eBay läuft gerade eine Portofrei-Aktion für private Verkäufe – alle Details und Bedingungen findest du auf der Aktionsseite. Morgen in Schublade 15: LinkedIn.",
+      wer:"eBay ist ein eigenständiger Marktplatz.", zusatz:"Werbelink: Über diesen Link kann 1A Motor eine Provision von eBay erhalten." },
+    linkedin:{ nr:15, url:"https://about.linkedin.com/de-de", name:"LinkedIn", anzeige:false,
+      e1:"#1f86d1", e2:"#0a66c2", e3:"#06457f", et:"#dcebf9",
+      titel:"Vernetzt durchs Jahr",
+      text:"Ob Werkstatt, Händler oder Motorenfan: Auf LinkedIn vernetzen sich Menschen aus ihrem Beruf. Hier erfährst du, wer hinter LinkedIn steckt und was die Plattform will. Morgen in Schublade 16: Frostschutz prüfen, bevor es knackt.",
+      wer:"Die Seite gehört zu LinkedIn." }
   };
   var countdown=null;
   function externHtml(c){
