@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   motorenwelt-2027.js  v3  –  Die Motorenwelt (Suche)
+   motorenwelt-2027.js  v4  –  Die Motorenwelt (Suche)
    • Echte Inserate aus Supabase (listings, status = 'Freigegeben')
    • Alle Kategorien aus der Datenbank, gruppiert nach Motorart, mit Zählern,
      Suche und Mehrfachauswahl; dazu Hersteller, Zustand, Preis, Baujahr
@@ -7,6 +7,7 @@
      läuft über denselben Zustand S wie die Filter an der Seite
    • Passende eBay-Angebote über den Worker /api/ebay/suche mit Partner-Links
      (eBay Partner Network), immer als „Anzeige“ gekennzeichnet
+   • Google AdSense nach jedem 2. eigenen Inserat (Einstellungen: ADSENSE)
    • Kategorie-Banner direkt gebuchter Partner (partner-banner-2027.js)
    • Alle Filter stehen in der URL; alte Links der Suche (?category=…,
      ?condition=…) funktionieren weiter.
@@ -22,6 +23,10 @@
   var PRO_SEITE = 24;                          // eigene Inserate je Ladung
   var EBAY_ANZAHL = 8;                         // eBay-Angebote je Suche
   var EBAY_JEDE = 4;                           // jede 4. Karte ein eBay-Angebot (bei „Alle Anbieter“)
+  /* Google AdSense. slot = Anzeigenblock-ID aus dem AdSense-Konto. Ist layoutKey
+     gesetzt (Anzeigenblock „In-Feed“), wird das In-Feed-Format genutzt, sonst ein Rechteck. */
+  var ADSENSE = { an: true, client: "ca-pub-4690558719999917", slot: "6813860288", layoutKey: "", jede: 2 };
+  var EBAY_JEDE_MIT_ADSENSE = 6;               // mit AdSense nur jedes 6. Inserat ein eBay-Angebot
   var HERSTELLER_START = 12;                   // so viele Hersteller sichtbar, Rest per Knopf
 
   /* Motorarten → Kategorienamen in der Datenbank (bleiben deutsch) */
@@ -536,24 +541,67 @@
     if (b) box.appendChild(b);
     box.hidden = !b;
   }
-  function zeichnen() {
-    var grid = $("mw-grid");
-    grid.textContent = "";
-    var karten = [];
-    if (S.src === "ebay") {
-      ebay.forEach(function (e) { karten.push(karteEbay(e)); });
-    } else if (S.src === "1a") {
-      eigene.forEach(function (l) { karten.push(karteEigen(l)); });
-    } else {
-      var ei = 0;
-      eigene.forEach(function (l, i) {
-        karten.push(karteEigen(l));
-        if ((i + 1) % (EBAY_JEDE - 1) === 0 && ei < ebay.length) karten.push(karteEbay(ebay[ei++]));
-      });
-      while (ei < ebay.length) karten.push(karteEbay(ebay[ei++]));
-    }
-    karten.forEach(function (k) { grid.appendChild(k); });
+  /* ---------- Google AdSense ---------- */
+  var ADS_LABEL = { de: "Anzeige", en: "Advertisement", fr: "Publicité", tr: "Reklam" };
+  /* Erst laden, wenn die Fläche fast im Bild ist */
+  var adsSicht = "IntersectionObserver" in window ? new IntersectionObserver(function (liste_) {
+    liste_.forEach(function (x) { if (x.isIntersecting) { adsSicht.unobserve(x.target); adsStarten(x.target); } });
+  }, { rootMargin: "500px 0px" }) : null;
+  function adsStarten(karte) {
+    var ins = karte.querySelector("ins");
+    if (!ins || !karte.isConnected || !karte.offsetWidth) return;
+    /* Keine passende Anzeige oder Werbeblocker: Fläche verschwindet, es bleibt keine Lücke */
+    new MutationObserver(function () {
+      if (ins.getAttribute("data-ad-status") === "unfilled") karte.remove();
+    }).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+    setTimeout(function () { if (!window.adsbygoogle || !window.adsbygoogle.loaded) karte.remove(); }, 6000);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { karte.remove(); }
+  }
+  function karteAds() {
+    var c = el("aside", "card-ads"), t = ADS_LABEL[sprache()] || ADS_LABEL.de;
+    c.setAttribute("aria-label", t);
+    c.appendChild(el("small", null, t));
+    var ins = el("ins", "adsbygoogle"), box = el("div");
+    ins.setAttribute("data-ad-client", ADSENSE.client);
+    ins.setAttribute("data-ad-slot", ADSENSE.slot);
+    if (ADSENSE.layoutKey) { ins.setAttribute("data-ad-format", "fluid"); ins.setAttribute("data-ad-layout-key", ADSENSE.layoutKey); }
+    else { ins.setAttribute("data-ad-format", "rectangle"); ins.setAttribute("data-full-width-responsive", "false"); }
+    box.appendChild(ins); c.appendChild(box);
+    return c;
+  }
 
+  var gezeigt = 0, ebayNr = 0, adsNr = 0;      // schon im Raster: eigene, eBay, AdSense
+  function ebayNach(n) { return ADSENSE.an ? n % EBAY_JEDE_MIT_ADSENSE === 3 : n % (EBAY_JEDE - 1) === 0; }
+  function anhaengen() {
+    var grid = $("mw-grid"), mitEbay = S.src === "", alleDa = eigene.length >= eigeneGesamt;
+    if (S.src === "ebay") { ebay.forEach(function (e) { grid.appendChild(karteEbay(e)); }); return; }
+    /* AdSense-Regel: nie mehr Werbung als Inhalt. eBay-Karten zählen als Werbung mit. */
+    var ebayDann = 0;
+    if (mitEbay) {
+      if (alleDa) ebayDann = ebay.length;
+      else for (var k = 1; k <= eigene.length; k++) if (ebayNach(k) && ebayDann < ebay.length) ebayDann++;
+    }
+    var adsMax = ADSENSE.an ? Math.max(0, eigene.length - ebayDann - 1) : 0;
+    for (; gezeigt < eigene.length; ) {
+      grid.appendChild(karteEigen(eigene[gezeigt]));
+      gezeigt++;
+      if (mitEbay && ebayNach(gezeigt) && ebayNr < ebay.length) grid.appendChild(karteEbay(ebay[ebayNr++]));
+      if (gezeigt % ADSENSE.jede === 0 && adsNr < adsMax) {
+        var ad = karteAds();
+        adsNr++;
+        grid.appendChild(ad);
+        if (adsSicht) adsSicht.observe(ad); else adsStarten(ad);
+      }
+    }
+    if (mitEbay && alleDa) while (ebayNr < ebay.length) grid.appendChild(karteEbay(ebay[ebayNr++]));
+  }
+  function zeichnen() {
+    $("mw-grid").textContent = "";
+    gezeigt = 0; ebayNr = 0; adsNr = 0;
+    anhaengen(); stand();
+  }
+  function stand() {
+    var leer = !$("mw-grid").children.length;
     var anzahl = (S.src === "ebay" ? 0 : eigeneGesamt) + ebay.length;
     $("mw-count").removeAttribute("data-i18n");
     $("mw-count").textContent = anzahl === 1 ? T("mw.count.one") : T("mw.count", { n: zahl(anzahl) });
@@ -562,8 +610,8 @@
     kopfKnopf();
 
     var st = $("mw-state");
-    if (fehler && !karten.length) { st.textContent = T("mw.error"); st.hidden = false; }
-    else if (!karten.length) { st.textContent = T("mw.empty"); st.hidden = false; }
+    if (fehler && leer) { st.textContent = T("mw.error"); st.hidden = false; }
+    else if (leer) { st.textContent = T("mw.empty"); st.hidden = false; }
     else st.hidden = true;
 
     $("mw-more").hidden = S.src === "ebay" || eigene.length >= eigeneGesamt;
@@ -611,7 +659,7 @@
       $("mw-more").disabled = false;
       if (!r || nr !== laufNr) return;
       eigene = eigene.concat(r.daten); eigeneGesamt = r.gesamt;
-      zeichnen();
+      anhaengen(); stand();   // nur Neues anhängen, geladene Anzeigen bleiben stehen
     }).catch(function () { $("mw-more").disabled = false; seite -= 1; });
   }
 
