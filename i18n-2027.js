@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   i18n-2027.js  v2  –  Texte für das 2027-Design (Startseite + Motorenwelt)
+   i18n-2027.js  v4  –  Texte für das 2027-Design (Startseite + Motorenwelt)
    Lädt NACH i18n.js und i18n-tr.js. Hängt sich vor I18n.t(): Schlüssel aus
    dieser Datei gewinnen, alle anderen Schlüssel kommen weiter aus i18n.js.
    Sprachen: DE, EN, FR, TR. Keine Emojis.
@@ -22,6 +22,8 @@
       "lp.chip.outboard": "Außenborder", "lp.chip.tractor": "Traktormotor",
       "lp.stat.offers": "aktuelle Angebote", "lp.stat.visitors": "Besucher pro Monat",
       "lp.stat.fee": "Provision", "lp.stat.langs": "Sprachen",
+      "lp.hero.carousel": "Bilder der Startseite", "lp.hero.prev": "Vorheriges Bild", "lp.hero.next": "Nächstes Bild",
+      "lp.hero.pause": "Bildwechsel anhalten", "lp.hero.play": "Bildwechsel starten", "lp.hero.goto": "Bild {n} von {m}",
       "lp.marquee": "PKW-Motor · LKW-Motor · Bootsmotor · Flugmotor · Traktormotor · Motorradmotor · Kartmotor · Generator · Industriemotor · Kettensägenmotor · Rasenmähermotor · Aufzugsmotor · ",
 
       "lp.cat.kicker": "Alle Motorarten", "lp.cat.title": "Welcher Motor treibt dich an?", "lp.cat.all": "Alle Angebote",
@@ -82,6 +84,7 @@
       "lp.ft.desc": "Der Marktplatz für Motoren – vom PKW bis zum Flugmotor. Ohne Provision.",
 
       "mw.title": "Motorenwelt", "mw.sub": "Angebote auf 1A Motor und passende Motoren von eBay – alles in einer Suche.",
+      "mw.h.type": "Motorart", "mw.h.show": "{n} Motoren anzeigen", "mw.h.show1": "1 Motor anzeigen", "mw.h.upto": "bis {p}",
       "mw.search.btn": "Suchen", "mw.all": "Alle",
       "mw.f.source": "Anbieter", "mw.f.cond": "Zustand", "mw.f.price": "Preis", "mw.f.reset": "Filter zurücksetzen",
       "mw.src.all": "Alle Anbieter", "mw.src.own": "Angebote auf 1A Motor", "mw.src.ebay": "eBay-Angebote",
@@ -128,6 +131,8 @@
       "lp.search.ph": "Engine code, manufacturer or model …", "lp.search.label": "Search engines", "lp.search.btn": "Find engine",
       "lp.popular": "Popular:", "lp.chip.outboard": "Outboard", "lp.chip.tractor": "Tractor engine",
       "lp.stat.offers": "current offers", "lp.stat.visitors": "visitors per month", "lp.stat.fee": "commission", "lp.stat.langs": "languages",
+      "lp.hero.carousel": "Homepage images", "lp.hero.prev": "Previous image", "lp.hero.next": "Next image",
+      "lp.hero.pause": "Pause slideshow", "lp.hero.play": "Play slideshow", "lp.hero.goto": "Image {n} of {m}",
       "lp.marquee": "Car engine · Truck engine · Boat engine · Aircraft engine · Tractor engine · Motorcycle engine · Kart engine · Generator · Industrial motor · Chainsaw engine · Lawn mower engine · Elevator motor · ",
       "lp.cat.kicker": "All engine types", "lp.cat.title": "Which engine drives you?", "lp.cat.all": "All offers",
       "lp.c1.t": "Car", "lp.c1.d": "Petrol, diesel, hybrid, electric",
@@ -179,6 +184,7 @@
       "lp.final.title": "Which engine are you looking for?",
       "lp.ft.desc": "The marketplace for engines – from cars to aircraft. No commission.",
       "mw.title": "Motorenwelt", "mw.sub": "Offers on 1A Motor and matching engines from eBay – all in one search.",
+      "mw.h.type": "Engine type", "mw.h.show": "Show {n} engines", "mw.h.show1": "Show 1 engine", "mw.h.upto": "up to {p}",
       "mw.search.btn": "Search", "mw.all": "All",
       "mw.f.source": "Seller", "mw.f.cond": "Condition", "mw.f.price": "Price", "mw.f.reset": "Reset filters",
       "mw.src.all": "All sellers", "mw.src.own": "Offers on 1A Motor", "mw.src.ebay": "eBay offers",
@@ -208,6 +214,8 @@
       "lp.search.ph": "Code moteur, fabricant ou modèle …", "lp.search.label": "Rechercher un moteur", "lp.search.btn": "Trouver un moteur",
       "lp.popular": "Populaire :", "lp.chip.outboard": "Hors-bord", "lp.chip.tractor": "Moteur de tracteur",
       "lp.stat.offers": "offres actuelles", "lp.stat.visitors": "visiteurs par mois", "lp.stat.fee": "commission", "lp.stat.langs": "langues",
+      "lp.hero.carousel": "Images de la page d'accueil", "lp.hero.prev": "Image précédente", "lp.hero.next": "Image suivante",
+      "lp.hero.pause": "Mettre le diaporama en pause", "lp.hero.play": "Lancer le diaporama", "lp.hero.goto": "Image {n} sur {m}",
       "lp.marquee": "Moteur de voiture · Moteur de camion · Moteur de bateau · Moteur d'avion · Moteur de tracteur · Moteur de moto · Moteur de kart · Groupe électrogène · Moteur industriel · Moteur de tronçonneuse · Moteur de tondeuse · Moteur d'ascenseur · ",
       "lp.cat.kicker": "Tous les types de moteurs", "lp.cat.title": "Quel moteur vous anime ?", "lp.cat.all": "Toutes les offres",
       "lp.c1.t": "Voiture", "lp.c1.d": "Essence, diesel, hybride, électrique",
@@ -259,6 +267,7 @@
       "lp.final.title": "Quel moteur cherchez-vous ?",
       "lp.ft.desc": "La place de marché des moteurs – de la voiture à l'avion. Sans commission.",
       "mw.title": "Motorenwelt", "mw.sub": "Les offres de 1A Motor et des moteurs adaptés d'eBay – le tout dans une seule recherche.",
+      "mw.h.type": "Type de moteur", "mw.h.show": "Afficher {n} moteurs", "mw.h.show1": "Afficher 1 moteur", "mw.h.upto": "jusqu'à {p}",
       "mw.search.btn": "Rechercher", "mw.all": "Tous",
       "mw.f.source": "Vendeur", "mw.f.cond": "État", "mw.f.price": "Prix", "mw.f.reset": "Réinitialiser les filtres",
       "mw.src.all": "Tous les vendeurs", "mw.src.own": "Offres sur 1A Motor", "mw.src.ebay": "Offres eBay",
@@ -288,6 +297,8 @@
       "lp.search.ph": "Motor kodu, üretici veya model …", "lp.search.label": "Motor ara", "lp.search.btn": "Motor bul",
       "lp.popular": "Popüler:", "lp.chip.outboard": "Dıştan takma", "lp.chip.tractor": "Traktör motoru",
       "lp.stat.offers": "güncel ilan", "lp.stat.visitors": "aylık ziyaretçi", "lp.stat.fee": "komisyon", "lp.stat.langs": "dil",
+      "lp.hero.carousel": "Ana sayfa görselleri", "lp.hero.prev": "Önceki görsel", "lp.hero.next": "Sonraki görsel",
+      "lp.hero.pause": "Slayt gösterisini durdur", "lp.hero.play": "Slayt gösterisini başlat", "lp.hero.goto": "Görsel {n} / {m}",
       "lp.marquee": "Otomobil motoru · Kamyon motoru · Tekne motoru · Uçak motoru · Traktör motoru · Motosiklet motoru · Kart motoru · Jeneratör · Endüstriyel motor · Motorlu testere motoru · Çim biçme motoru · Asansör motoru · ",
       "lp.cat.kicker": "Tüm motor türleri", "lp.cat.title": "Sizi hangi motor harekete geçiriyor?", "lp.cat.all": "Tüm ilanlar",
       "lp.c1.t": "Otomobil", "lp.c1.d": "Benzin, dizel, hibrit, elektrik",
@@ -339,6 +350,7 @@
       "lp.final.title": "Hangi motoru arıyorsunuz?",
       "lp.ft.desc": "Motorların pazaryeri – otomobilden uçak motoruna. Komisyonsuz.",
       "mw.title": "Motorenwelt", "mw.sub": "1A Motor ilanları ve eBay'den uygun motorlar – hepsi tek aramada.",
+      "mw.h.type": "Motor türü", "mw.h.show": "{n} motoru göster", "mw.h.show1": "1 motoru göster", "mw.h.upto": "en çok {p}",
       "mw.search.btn": "Ara", "mw.all": "Tümü",
       "mw.f.source": "Satıcı", "mw.f.cond": "Durum", "mw.f.price": "Fiyat", "mw.f.reset": "Filtreleri sıfırla",
       "mw.src.all": "Tüm satıcılar", "mw.src.own": "1A Motor ilanları", "mw.src.ebay": "eBay ilanları",

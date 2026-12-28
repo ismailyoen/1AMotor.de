@@ -1,8 +1,10 @@
 /* ══════════════════════════════════════════════════════════════════
-   motorenwelt-2027.js  v2  –  Die Motorenwelt (Suche)
+   motorenwelt-2027.js  v3  –  Die Motorenwelt (Suche)
    • Echte Inserate aus Supabase (listings, status = 'Freigegeben')
    • Alle Kategorien aus der Datenbank, gruppiert nach Motorart, mit Zählern,
      Suche und Mehrfachauswahl; dazu Hersteller, Zustand, Preis, Baujahr
+   • Suchleiste im Kopfbereich: Motorart als Icons, Hersteller, Zustand, Preis;
+     läuft über denselben Zustand S wie die Filter an der Seite
    • Passende eBay-Angebote über den Worker /api/ebay/suche mit Partner-Links
      (eBay Partner Network), immer als „Anzeige“ gekennzeichnet
    • Kategorie-Banner direkt gebuchter Partner (partner-banner-2027.js)
@@ -40,6 +42,25 @@
   ];
   var QUELLEN = [{ id: "", key: "mw.src.all" }, { id: "1a", key: "mw.src.own" }, { id: "ebay", key: "mw.src.ebay" }];
   var ZUSTAENDE = [{ id: "", key: "mw.c.all" }, { id: "Gebraucht", key: "mw.c.used" }, { id: "Generalüberholt", key: "mw.c.reman" }, { id: "Neu", key: "mw.c.new" }];
+  /* In der Datenbank stehen Zustände gemischt deutsch und englisch (Importe) */
+  var ZUSTAND_DB = { "Gebraucht": ["Gebraucht", "Used"], "Generalüberholt": ["Generalüberholt", "Refurbished"], "Neu": ["Neu", "New"] };
+  var PREISE = [1000, 2000, 3000, 5000, 7500, 10000, 20000];   // „bis …“ in der Suchleiste
+  /* Linien-Icons je Motorart (24 × 24) */
+  var ICONS = {
+    "": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    pkw: "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M9 17h6M5 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+    lkw: "M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14M5 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+    boot: "M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4ZM21 14 10 2 3 14h18ZM10 2v16",
+    flug: "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
+    agrar: "M2.5 16a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M16.5 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M11.4 17h5.3M4.5 12V4h6.5l2 6h7.5v6M17 10V5.5",
+    moto: "M2 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M15 16.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0M5.5 16.5 9 11h6.5M18.5 16.5 14 6h-2.5M9 11 6.5 9H4M9 16.5h3.5l3-5.5",
+    kart: "M5 21V4h14l-3 4.5 3 4.5H5",
+    generator: "M13 2 4 14h7l-1 8 9-12h-7z",
+    industrie: "M3 21V10l6 4v-4l6 4V4h5v17zM8 17.5h1.5M13.5 17.5H15",
+    garten: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10ZM2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12",
+    aufzug: "M5 3h14v18H5zM9.5 10 12 7l2.5 3M9.5 14l2.5 3 2.5-3",
+    austausch: "M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"
+  };
   var SORTEN = [{ id: "neu", key: "mw.s.new" }, { id: "auf", key: "mw.s.asc" }, { id: "ab", key: "mw.s.desc" }];
 
   /* ---------- Hilfen ---------- */
@@ -59,6 +80,10 @@
   function ganz(v, min, max) { var n = parseInt(v, 10); return isNaN(n) || n < min || n > max ? "" : String(n); }
   function liste(v) { return String(v || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 40); }
   function artVon(id) { return ARTEN.filter(function (a) { return a.id === id; })[0] || ARTEN[0]; }
+  function zustandText(c) {
+    for (var i = 1; i < ZUSTAENDE.length; i++) if (ZUSTAND_DB[ZUSTAENDE[i].id].indexOf(c) !== -1) return T(ZUSTAENDE[i].key);
+    return term(c);
+  }
   function gruppeVon(kat) {
     for (var i = 1; i < ARTEN.length; i++) if (ARTEN[i].cats.indexOf(kat) !== -1) return ARTEN[i];
     return null;
@@ -68,6 +93,7 @@
   var p = new URLSearchParams(location.search);
   var zu = p.get("zustand") || p.get("condition") || "";
   if (/^generalue?berholt$/i.test(zu)) zu = "Generalüberholt";
+  Object.keys(ZUSTAND_DB).forEach(function (k) { if (ZUSTAND_DB[k].indexOf(zu) !== -1) zu = k; });
   var S = {
     q: (p.get("q") || "").slice(0, 80),
     art: ARTEN.some(function (a) { return a.id === p.get("art"); }) ? p.get("art") : "",
@@ -84,7 +110,7 @@
   if (S.kats.length) S.art = "";
 
   var geladen = false, eigene = [], eigeneGesamt = 0, ebay = [], ebaySuche = "", seite = 0, laufNr = 0, fehler = false;
-  var KATEGORIEN = [], KAT_ZAHL = {}, HST_ZAHL = {}, katSuche = "", hstSuche = "", hstAlle = false;
+  var KATEGORIEN = [], KAT_ZAHL = {}, HST_ZAHL = {}, HST_KAT = {}, treffer = null, katSuche = "", hstSuche = "", hstAlle = false;
 
   function urlSchreiben() {
     var u = new URLSearchParams();
@@ -116,17 +142,87 @@
     if (!box) return;
     box.textContent = "";
     liste_.forEach(function (o) {
-      var aktivNun = feld === "art" ? (!S.kats.length && S.art === o.id) : S[feld] === o.id;
+      var aktivNun = S[feld] === o.id;
       var b = el("button", null, T(o.key));
       b.type = "button";
       b.setAttribute("aria-pressed", String(aktivNun));
       b.addEventListener("click", function () {
-        if (feld === "art") { S.art = o.id; S.kats = []; }
-        else { if (S[feld] === o.id) return; S[feld] = o.id; }
+        if (S[feld] === o.id) return;
+        S[feld] = o.id;
         alleFilter(); neuLaden();
       });
       box.appendChild(b);
     });
+  }
+
+  /* ---------- Suchleiste im Kopfbereich ---------- */
+  function suchtext() { S.q = $("mw-q").value.trim().slice(0, 80); }
+  /* Einmal bauen, danach nur aktualisieren: Fokus und Wischposition bleiben erhalten */
+  function artLeiste() {
+    var box = $("mw-arts");
+    if (!box) return;
+    if (!box.children.length) ARTEN.forEach(function (o) {
+      var b = el("button"); b.type = "button";
+      var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), pf = document.createElementNS(NS, "path");
+      svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+      pf.setAttribute("d", ICONS[o.id]); svg.appendChild(pf);
+      b.appendChild(svg); b.appendChild(el("span"));
+      b.addEventListener("click", function () {
+        suchtext(); S.art = o.id; S.kats = [];
+        alleFilter(); neuLaden();
+      });
+      box.appendChild(b);
+    });
+    var gruppe = S.kats.length ? gruppeVon(S.kats[0]) : null;
+    if (gruppe && !S.kats.every(function (k) { return gruppeVon(k) === gruppe; })) gruppe = null;
+    ARTEN.forEach(function (o, i) {
+      var b = box.children[i], an = S.kats.length ? gruppe === o : S.art === o.id;
+      b.lastChild.textContent = T(o.key).replace(" & ", " &\u00a0");
+      if (an && b.getAttribute("aria-pressed") !== "true" && box.scrollWidth > box.clientWidth)
+        box.scrollLeft = b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2;
+      b.setAttribute("aria-pressed", String(an));
+    });
+  }
+  function auswahl(id, optionen, wert) {
+    var s = $(id);
+    if (!s) return;
+    s.textContent = "";
+    optionen.forEach(function (o) { var n = el("option", null, o[1]); n.value = o[0]; s.appendChild(n); });
+    s.value = wert;
+    s.classList.toggle("aktiv", !!wert);
+  }
+  function kopfFilter() {
+    artLeiste();
+    /* Hersteller passend zur gewählten Motorart, häufigste zuerst */
+    var kats = aktiveKats(), zaehler = {};
+    Object.keys(HST_KAT).forEach(function (h) {
+      var n = 0;
+      if (!kats.length) n = HST_ZAHL[h] || 0;
+      else kats.forEach(function (k) { n += HST_KAT[h][k] || 0; });
+      if (n) zaehler[h] = n;
+    });
+    var opt = Object.keys(zaehler).sort(function (x, y) { return zaehler[y] - zaehler[x] || x.localeCompare(y, locale()); })
+      .map(function (h) { return [h, h + " (" + zahl(zaehler[h]) + ")"]; });
+    var wahl = S.hersteller.length === 1 ? S.hersteller[0] : "";
+    if (wahl && !zaehler[wahl]) opt.unshift([wahl, wahl]);
+    if (S.hersteller.length > 1) { wahl = "*"; opt.unshift(["*", T("mw.f.selected", { n: S.hersteller.length })]); }
+    auswahl("mw-h-hst", [["", T("mw.all")]].concat(opt), wahl);
+    auswahl("mw-h-cond", ZUSTAENDE.map(function (z) { return [z.id, T(z.key)]; }), S.zustand);
+    var pr = PREISE.map(String);
+    if (S.pmax && pr.indexOf(S.pmax) === -1) { pr.push(S.pmax); pr.sort(function (x, y) { return x - y; }); }
+    auswahl("mw-h-preis", [["", T("mw.all")]].concat(pr.map(function (n) { return [n, T("mw.h.upto", { p: zahl(n) + " €" })]; })), S.pmax);
+    $("mw-h-reset").hidden = !(S.q || S.art || S.kats.length || S.hersteller.length || S.src || S.zustand || S.pmin || S.pmax || S.jmin || S.jmax);
+    kopfKnopf();
+  }
+  function kopfKnopf() {
+    var neu = $("mw-q").value.trim().slice(0, 80) !== S.q;
+    $("mw-h-btn").textContent = neu || !treffer ? T("mw.search.btn")
+      : treffer === 1 ? T("mw.h.show1") : T("mw.h.show", { n: zahl(treffer) });
+  }
+  function zuDenTreffern() {
+    var r = document.querySelector(".mw-results");
+    var ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (r) r.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
   }
 
   /* ---------- Kategorie-Liste (die ganze Palette) ---------- */
@@ -240,7 +336,7 @@
     [["mw-pmin", "pmin"], ["mw-pmax", "pmax"], ["mw-jmin", "jmin"], ["mw-jmax", "jmax"]].forEach(function (f) { if ($(f[0])) $(f[0]).value = S[f[1]]; });
   }
   function alleFilter() {
-    knoepfe("mw-arts", ARTEN, "art");
+    kopfFilter();
     knoepfe("mw-src", QUELLEN, "src");
     knoepfe("mw-cond", ZUSTAENDE, "zustand");
     knoepfe("mw-sort", SORTEN, "sort");
@@ -263,7 +359,11 @@
             var k = (erste(l.categories) || {}).name;
             if (k) KAT_ZAHL[k] = (KAT_ZAHL[k] || 0) + 1;
             var h = String(l.manufacturer || "").trim();
-            if (h && h !== "-") HST_ZAHL[h] = (HST_ZAHL[h] || 0) + 1;
+            if (h && h !== "-") {
+              HST_ZAHL[h] = (HST_ZAHL[h] || 0) + 1;
+              if (!HST_KAT[h]) HST_KAT[h] = {};
+              if (k) HST_KAT[h][k] = (HST_KAT[h][k] || 0) + 1;
+            }
           });
           if (r.data.length === 1000 && i < 19) return seiteHolen(i + 1);
         });
@@ -287,7 +387,7 @@
     if (S.hersteller.length) abfrage = abfrage.in("manufacturer", S.hersteller);
     var q = sauber(S.q);
     if (q) abfrage = abfrage.or("title.ilike.%" + q + "%,manufacturer.ilike.%" + q + "%,model.ilike.%" + q + "%");
-    if (S.zustand) abfrage = abfrage.eq("condition", S.zustand);
+    if (S.zustand) abfrage = abfrage.in("condition", ZUSTAND_DB[S.zustand]);
     if (S.pmin) abfrage = abfrage.gte("price", Number(S.pmin));
     if (S.pmax) abfrage = abfrage.lte("price", Number(S.pmax)).gt("price", 0);
     if (S.jmin) abfrage = abfrage.gte("year", Number(S.jmin));
@@ -379,7 +479,7 @@
     var body = el("div", "card-body");
     body.appendChild(el("div", "card-title", l.title || ""));
     var meta = el("div", "meta");
-    [l.condition ? term(l.condition) : "", l.year ? String(l.year) : "", l.location || ""].forEach(function (t) { if (t) meta.appendChild(el("span", null, t)); });
+    [l.condition ? zustandText(l.condition) : "", l.year ? String(l.year) : "", l.location || ""].forEach(function (t) { if (t) meta.appendChild(el("span", null, t)); });
     body.appendChild(meta);
     var foot = el("div", "card-foot");
     foot.appendChild(el("span", "price", preis(l.price) && Number(l.price) > 0 ? preis(l.price) : T("mw.priceask")));
@@ -458,6 +558,9 @@
     $("mw-count").removeAttribute("data-i18n");
     $("mw-count").textContent = anzahl === 1 ? T("mw.count.one") : T("mw.count", { n: zahl(anzahl) });
 
+    treffer = anzahl;
+    kopfKnopf();
+
     var st = $("mw-state");
     if (fehler && !karten.length) { st.textContent = T("mw.error"); st.hidden = false; }
     else if (!karten.length) { st.textContent = T("mw.empty"); st.hidden = false; }
@@ -487,6 +590,7 @@
     banner();
     var nr = ++laufNr;
     seite = 0; eigene = []; ebay = []; eigeneGesamt = 0; fehler = false;
+    treffer = null; kopfKnopf();
     platzhalter();
     Promise.all([
       ladeEigene(nr).catch(function (e) { console.warn("Motorenwelt: Inserate", e); fehler = true; return { daten: [], gesamt: 0 }; }),
@@ -517,17 +621,31 @@
     input.value = S.q;
     $("mw-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      S.q = input.value.trim().slice(0, 80);
+      if (input.value.trim().slice(0, 80) !== S.q) { suchtext(); alleFilter(); neuLaden(); }
+      zuDenTreffern();
+    });
+    input.addEventListener("input", kopfKnopf);
+    $("mw-h-hst").addEventListener("change", function (e) {
+      if (e.target.value === "*") return;
+      suchtext(); S.hersteller = e.target.value ? [e.target.value] : [];
       alleFilter(); neuLaden();
     });
-    $("mw-reset").addEventListener("click", function () {
-      S.art = ""; S.kats = []; S.hersteller = []; S.src = ""; S.zustand = "";
+    $("mw-h-cond").addEventListener("change", function (e) { suchtext(); S.zustand = e.target.value; alleFilter(); neuLaden(); });
+    $("mw-h-preis").addEventListener("change", function (e) {
+      suchtext(); S.pmax = e.target.value;
+      if (S.pmin && S.pmax && Number(S.pmin) > Number(S.pmax)) S.pmin = "";
+      alleFilter(); neuLaden();
+    });
+    function zuruecksetzen() {
+      S.q = ""; input.value = ""; S.art = ""; S.kats = []; S.hersteller = []; S.src = ""; S.zustand = "";
       S.pmin = ""; S.pmax = ""; S.jmin = ""; S.jmax = ""; S.sort = "neu";
       katSuche = ""; hstSuche = "";
       if ($("mw-kat-suche")) $("mw-kat-suche").value = "";
       if ($("mw-hst-suche")) $("mw-hst-suche").value = "";
       alleFilter(); neuLaden();
-    });
+    }
+    $("mw-reset").addEventListener("click", zuruecksetzen);
+    $("mw-h-reset").addEventListener("click", zuruecksetzen);
     $("mw-more").addEventListener("click", mehrLaden);
     $("mw-kat-suche").addEventListener("input", function (e) { katSuche = e.target.value; katListe(); });
     $("mw-hst-suche").addEventListener("input", function (e) { hstSuche = e.target.value; hstListe(); });

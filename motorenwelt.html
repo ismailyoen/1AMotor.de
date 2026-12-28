@@ -49,23 +49,6 @@ button{font-family:inherit;cursor:pointer}
 .btn-line{border:1px solid #c9d6e3;color:var(--navy);background:#fff}
 .btn-navy{background:var(--navy);color:#fff}
 /* Header */
-.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.header-inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
-.header .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo-name{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
-.main-nav{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:15px;font-weight:600;color:#33475e;flex:1}
-.main-nav a{padding:6px 0;border-bottom:2px solid transparent}
-.main-nav a:hover{color:var(--wine)}
-.header-right{display:flex;align-items:center;gap:10px;flex:none}
-.hdr-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:10px;font-size:15px;font-weight:700;white-space:nowrap}
-.hdr-ghost{color:var(--navy)}
-.hdr-outline{border:1px solid #d5e0eb;color:var(--navy);background:#fff}
-.hdr-primary{background:var(--wine);color:#fff}
-.mob-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:10px;cursor:pointer;margin-left:auto}
-.mob-toggle span{display:block;width:22px;height:2px;background:var(--navy);border-radius:2px}
-.mob-nav{display:none;flex-direction:column;padding:8px 24px 18px;border-top:1px solid var(--border);background:#fff}
-.mob-nav.open{display:flex}
-.mob-nav a{padding:12px 0;font-weight:600;border-bottom:1px solid #eef2f6}
 
 
 /* Kategorie- und Hersteller-Listen */
@@ -118,13 +101,49 @@ label.kat.leer{opacity:.45}
 .crumbs{font-size:14px;color:#9fb2c6}
 .crumbs a:hover{color:#fff}
 .mw-hero h1{margin:10px 0 0;font-size:clamp(36px,5vw,56px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
-.mw-hero p{margin:10px 0 0;font-size:18px;color:#c4d1de;max-width:640px}
-.searchbox{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-radius:16px;padding:8px;max-width:760px}
-.searchbox input{flex:1 1 280px;min-height:50px;border:0;outline:0;font:inherit;font-size:17px;padding:0 16px;color:var(--text);background:transparent}
-.searchbox input::placeholder{color:#6b7f95}
-.arts{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.arts button{font-size:14px;font-weight:700;padding:9px 15px;border-radius:999px;min-height:40px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.arts button[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.mw-hero p{margin:10px 0 0;font-size:18px;color:#c4d1de;max-width:760px}
+/* Suchleiste im Kopfbereich: Motorart (Icons) + Suche, Hersteller, Zustand, Preis */
+.finder{margin-top:28px;background:#fff;color:var(--text);border-radius:20px;box-shadow:0 18px 44px rgba(3,10,20,.28)}
+.arts{display:flex;justify-content:space-between;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--border)}
+.arts button{position:relative;flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 8px 14px;border:0;background:none;color:#42566d;font-size:13.5px;font-weight:600;line-height:1.2;text-align:center}
+.arts svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.arts button::after{content:"";position:absolute;left:6px;right:6px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:transparent}
+.arts button:hover{color:var(--wine)}
+.arts button[aria-pressed="true"]{color:var(--wine);font-weight:700}
+.arts button[aria-pressed="true"]::after{background:var(--wine)}
+.arts button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px;border-radius:12px}
+.searchbox{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr)) auto;gap:10px;padding:16px;align-items:end}
+.feld{display:block;min-width:0}
+.feld>span{display:block;margin:0 0 6px 2px;font-size:13px;font-weight:700;color:var(--muted)}
+.feld input,.feld select{display:block;width:100%;height:52px;border:1px solid #cfdbe7;border-radius:12px;background-color:#f8fafc;color:var(--text);font:inherit;font-size:16px;font-weight:500;padding:0 14px}
+.feld select{appearance:none;-webkit-appearance:none;padding-right:38px;text-overflow:ellipsis;cursor:pointer;background-repeat:no-repeat;background-position:right 14px center;background-size:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352677e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")}
+.feld select.aktiv{border-color:var(--wine);background-color:#fbf4f5;font-weight:700}
+.feld input::placeholder{color:#64788e;font-weight:400}
+.feld input:focus,.feld select:focus{outline:2px solid var(--blue);outline-offset:1px;background-color:#fff}
+.searchbox .btn{height:52px;min-width:216px;white-space:nowrap}
+.searchbox .btn:hover{background:#7a1a2b}
+.finder-reset{margin-top:12px;border:0;background:none;padding:8px 0;font-size:15px;font-weight:600;color:#c4d1de;text-decoration:underline;text-underline-offset:3px}
+.finder-reset:hover{color:#fff}
+.mw-results{scroll-margin-top:92px}
+@media (max-width:1180px){
+  .arts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-bottom:6px}
+  .arts button{padding:11px 4px}
+  .arts button::after{bottom:2px;left:22%;right:22%;border-radius:3px}
+  .searchbox{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feld-q{grid-column:1/3}
+  .searchbox .btn{grid-column:3;grid-row:1;min-width:0;padding:0 12px}
+}
+@media (max-width:700px){
+  .mw-hero .wrap{padding-top:24px;padding-bottom:24px}
+  .mw-hero p{font-size:16px}
+  .finder{margin-top:20px;border-radius:18px;overflow:hidden}
+  .arts{display:flex;justify-content:flex-start;gap:0;overflow-x:auto;padding:6px 8px 0;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .arts::-webkit-scrollbar{display:none}
+  .arts button{flex:0 0 78px;padding:10px 4px 12px;font-size:13px;scroll-snap-align:start}
+  .arts button::after{bottom:0;left:14px;right:14px}
+  .searchbox{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}
+  .feld-q,.feld-hst,.searchbox .btn{grid-column:1/-1;grid-row:auto}
+}
 /* Inhalt */
 .mw-main{padding-top:32px;padding-bottom:80px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
 .mw-side{flex:1 1 260px;max-width:100%;display:flex;flex-direction:column;gap:16px}
@@ -187,20 +206,15 @@ label.kat.leer{opacity:.45}
 .footer-bottom div{display:flex;flex-wrap:wrap;gap:16px}
 
 
-@media (max-width:1100px){.main-nav{display:none}}
 @media (max-width:900px){
-  .header .header-inner{padding-left:16px!important;padding-right:16px!important}
   section.hero h1{font-size:34px!important;line-height:1.08!important}
-  .header-right{display:none}
-  .mob-toggle{display:flex}
   .footer-grid{grid-template-columns:1fr 1fr}
   .filter-toggle{display:flex;width:100%}
   .mw-side .box-filter:not(.open){display:none}
   .mw-side .box-dark,.mw-side .box-tip{display:none}
 }
 @media (max-width:520px){
-  .wrap{padding:0 18px}
-  .searchbox .btn{flex:1 1 100%}
+  .wrap{padding-left:18px;padding-right:18px}
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   .datakarte b{font-size:18px}
   .datakarte{padding:12px 14px!important}
@@ -212,6 +226,7 @@ label.kat.leer{opacity:.45}
   .footer-grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/kopf.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
 </head>
 <body>
@@ -224,7 +239,7 @@ label.kat.leer{opacity:.45}
       <div class="logo-name">Motor</div>
     </a>
     <nav class="main-nav" aria-label="Bereiche">
-      <a href="motorenwelt" data-i18n="n.welt" aria-current="page" style="color:var(--wine);border-bottom-color:var(--wine)">Motorenwelt</a>
+      <a href="motorenwelt" aria-current="page" data-i18n="n.welt">Motorenwelt</a>
       <a href="teile" data-i18n="n.teile">1ATeile</a>
       <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
       <a href="motorsport-news" data-i18n="n.news">Motorsport News</a>
@@ -243,7 +258,7 @@ label.kat.leer{opacity:.45}
     </button>
   </div>
   <nav class="mob-nav" id="mob-nav" aria-label="Menü">
-    <a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a>
+    <a href="motorenwelt" aria-current="page" data-i18n="n.welt">Motorenwelt</a>
     <a href="anzeige-erstellen" data-i18n="n.create">Anzeige erstellen</a>
     <a href="teile" data-i18n="n.teile">1ATeile</a>
     <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
@@ -266,12 +281,21 @@ label.kat.leer{opacity:.45}
     <div class="crumbs"><a href="./" data-i18n="n.home">Startseite</a>  /  <span data-i18n="n.welt">Motorenwelt</span></div>
     <h1 data-i18n="mw.title">Motorenwelt</h1>
     <p data-i18n="mw.sub">Angebote auf 1A Motor und passende Motoren von eBay – alles in einer Suche.</p>
-    <form class="searchbox" id="mw-form" role="search">
-      <label for="mw-q" class="sr" data-i18n="lp.search.label">Motor suchen</label>
-      <input id="mw-q" name="q" type="search" autocomplete="off" placeholder="Motorcode, Hersteller oder Modell …" data-i18n-placeholder="lp.search.ph" />
-      <button class="btn btn-wine" type="submit" data-i18n="mw.search.btn">Suchen</button>
-    </form>
-    <div class="arts" id="mw-arts" role="group" aria-label="Motorart"></div>
+    <div class="finder">
+      <div class="arts" id="mw-arts" role="group" aria-label="Motorart" data-i18n-aria="mw.h.type"></div>
+      <form class="searchbox" id="mw-form" role="search">
+        <label class="feld feld-q"><span data-i18n="lp.search.label">Motor suchen</span>
+          <input id="mw-q" name="q" type="search" autocomplete="off" placeholder="Motorcode, Hersteller oder Modell …" data-i18n-placeholder="lp.search.ph" /></label>
+        <label class="feld feld-hst"><span data-i18n="mw.f.make">Hersteller</span>
+          <select id="mw-h-hst"><option value="">Alle</option></select></label>
+        <label class="feld"><span data-i18n="mw.f.cond">Zustand</span>
+          <select id="mw-h-cond"><option value="">Alle</option></select></label>
+        <label class="feld"><span data-i18n="mw.f.price">Preis</span>
+          <select id="mw-h-preis"><option value="">Alle</option></select></label>
+        <button class="btn btn-wine" type="submit" id="mw-h-btn">Suchen</button>
+      </form>
+    </div>
+    <button type="button" class="finder-reset" id="mw-h-reset" data-i18n="mw.f.reset" hidden>Filter zurücksetzen</button>
   </div>
 </section>
 
@@ -388,10 +412,10 @@ label.kat.leer{opacity:.45}
 <script src="supabase.js"></script>
 <script src="i18n.js?v=2"></script>
 <script src="i18n-tr.js?v=1"></script>
-<script src="i18n-2027.js?v=2"></script>
+<script src="i18n-2027.js?v=4"></script>
 <script src="auth-header.js"></script>
 <script src="mobile.js" defer></script>
 <script src="partner-banner-2027.js?v=1"></script>
-<script src="motorenwelt-2027.js?v=2"></script>
+<script src="motorenwelt-2027.js?v=3"></script>
 </body>
 </html>

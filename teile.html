@@ -37,17 +37,6 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 
 /* Kopf (wie Motorenwelt) */
-.top{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
-.top .wrap{display:flex;align-items:center;gap:22px;height:62px}
-.top .btn{margin-left:auto}
-.logo{display:flex;align-items:center;gap:13px;text-decoration:none;color:#16202c;font-weight:800;font-size:21px;letter-spacing:-.01em;isolation:isolate}
-.logo i{position:relative;font-style:normal;background:#16202c;color:#fff;border-radius:9px;width:33px;height:33px;display:grid;place-items:center;font-size:13.5px;font-weight:800;letter-spacing:0}
-.logo i::before{content:"";position:absolute;left:7px;top:7px;width:100%;height:100%;border-radius:9px;background:#8e1f32;z-index:-1}
-.nav{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:500;font-size:14.5px;padding:8px 12px;border-radius:8px}
-.nav a:hover{background:var(--bg)}
-.nav a.on{color:var(--blue);background:var(--light);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s,border-color .12s;white-space:nowrap}
 .btn:active{transform:translateY(1px)}
 .btn.primaer{background:var(--blue2);color:#fff}
@@ -58,7 +47,7 @@ button{font:inherit;cursor:pointer}
 .btn svg{flex:none}
 
 /* Hero */
-.hero{--kopf:64px;--bh:calc(100vh - var(--kopf));position:relative;background:#16181d;color:#fff}
+.hero{--kopf:67px;--bh:calc(100vh - var(--kopf));position:relative;background:#16181d;color:#fff}
 @supports (height:100svh){.hero{--bh:calc(100svh - var(--kopf))}}
 .hero-buehne{position:relative;min-height:390px;height:calc(var(--bh) * .66);max-height:570px;overflow:hidden;display:flex;align-items:center;background:radial-gradient(60% 70% at 64% 62%,#22252d 0%,#191b21 55%,#141619 100%)}
 .hero.scroll{height:calc(var(--bh) * 2.6)}
@@ -236,8 +225,6 @@ main{padding:26px 0 8px}
   .gruppe i{padding:0;min-width:0}
   .gruppe.on{background:var(--dark);border-color:var(--dark);box-shadow:none}
   .gruppe.on b{color:#fff}.gruppe.on i{color:#b7a3a8}
-  .top .btn{display:none}
-  .top .wrap{gap:12px}
   .bz{height:auto}
   .bz svg.zeichnung{height:auto;padding:8px}
 }
@@ -346,7 +333,6 @@ main{padding:26px 0 8px}
    Regel: alles, was zu 1ATeile gehört (Studio, Hero, Überschriften), ist weinrot.
    Was in den Marktplatz führt (Angebote, Inserieren, Anzeige erstellen), bleibt 1A-Motor-blau. */
 :root{--wein:#8e1f32;--wein2:#a6283d;--wein-hell:#f9eef1;--wein-rand:#ecc9d1;--wein-leucht:#d94a63}
-.nav a.on{color:var(--wein);background:var(--wein-hell)}
 .hero h1 span{color:var(--wein-leucht)}
 .hero .augenbraue{background:rgba(232,101,124,.14);border-color:rgba(232,101,124,.42);color:#f7d6dc}
 .hero .btn.primaer{background:var(--wein2)}
@@ -386,22 +372,61 @@ main{padding:26px 0 8px}
 .st-ebay-laedt{height:56px;border-radius:10px;background:linear-gradient(90deg,var(--light) 25%,#fff 50%,var(--light) 75%);background-size:200% 100%;animation:stEb 1.2s infinite}
 @keyframes stEb{from{background-position:200% 0}to{background-position:-200% 0}}
 </style>
+<link rel="stylesheet" href="/mobile.css">
+<link rel="stylesheet" href="/kopf.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
+<style>
+/* mobile.css ist für die Startseite gebaut – der 3D-Hero behält hier seine eigenen Maße */
+@media (max-width:900px){
+  body{background:var(--bg)}
+  #hero.hero{padding:0!important}
+  #hero.hero h1{font-size:clamp(32px,4.6vw,52px)!important;line-height:1.05!important}
+  #hero .hero-bild{max-width:none}
+}
+</style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="./"><i>1A</i>Motor</a>
-    <nav class="nav" aria-label="Hauptnavigation">
-      <a href="./">Startseite</a>
-      <a href="suche">Top-Angebote</a>
-      <a href="motorenwelt">Motorenwelt</a>
-      <a class="on" href="teile" aria-current="page">1ATeile</a>
-      <a href="motorsport-news">Motorsport News</a>
+<header class="header">
+  <div class="header-inner">
+    <a href="./" class="logo" aria-label="1A Motor Startseite">
+      <div class="logo-mark">1A</div>
+      <div class="logo-name">Motor</div>
+    </a>
+    <nav class="main-nav" aria-label="Bereiche">
+      <a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a>
+      <a href="teile" aria-current="page" data-i18n="n.teile">1ATeile</a>
+      <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
+      <a href="motorsport-news" data-i18n="n.news">Motorsport News</a>
     </nav>
-    <a class="btn dunkel" href="/anzeige-erstellen">＋ Anzeige erstellen</a>
+    <div class="header-right">
+      <a href="login" class="hdr-btn hdr-ghost" data-guest-only><span data-i18n="nav.login">Einloggen</span></a>
+      <a href="registrieren" class="hdr-btn hdr-outline" data-guest-only><span data-i18n="nav.register">Registrieren</span></a>
+      <!-- Avatar-Menü fügt auth-header.js hier ein, wenn eingeloggt -->
+      <a href="anzeige-erstellen" class="hdr-btn hdr-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="n.create">Anzeige erstellen</span>
+      </a>
+    </div>
+    <button class="mob-toggle" id="mob-toggle" type="button" aria-label="Menü" data-i18n-aria="n.menu" aria-controls="mob-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
+  <nav class="mob-nav" id="mob-nav" aria-label="Menü">
+    <a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a>
+    <a href="anzeige-erstellen" data-i18n="n.create">Anzeige erstellen</a>
+    <a href="teile" aria-current="page" data-i18n="n.teile">1ATeile</a>
+    <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
+    <a href="motorsport-news" data-i18n="n.news">Motorsport News</a>
+    <a href="dashboard" data-auth-only style="display:none;" data-i18n="nav.account">Mein Konto</a>
+    <a href="meine-anfragen" data-auth-only style="display:none;" data-i18n="nav.inquiries">Nachrichten</a>
+    <a href="meine-anzeigen" data-auth-only style="display:none;" data-i18n="nav.listings">Meine Anzeigen</a>
+    <a href="login" data-guest-only data-i18n="nav.login">Einloggen</a>
+    <a href="registrieren" data-guest-only data-i18n="nav.register">Registrieren</a>
+    <a href="ueber-uns" data-i18n="idx.top.about">Über uns</a>
+    <a href="kontakt" data-i18n="idx.top.contact">Hilfe &amp; Kontakt</a>
+    <a href="#" id="logout-btn" data-auth-only style="display:none;color:#b42318;" data-i18n="nav.logout">Abmelden</a>
+  </nav>
 </header>
 
 <section class="hero" id="hero">
@@ -4015,5 +4040,25 @@ setTimeout(function () {
 }, 15000);
 </script>
 <script src="/cookie-consent.js"></script>
+<!-- Kopfleiste: Konto-Menü, Sprache, Handy-Ansicht (wie auf Startseite und Motorenwelt) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
+<script src="/i18n.js?v=2"></script>
+<script src="/i18n-tr.js?v=1"></script>
+<script src="/i18n-2027.js?v=4"></script>
+<script src="/auth-header.js"></script>
+<script src="/mobile.js" defer></script>
+<script>
+(function () {
+  /* Der Seiteninhalt ist deutsch, auch wenn die Kopfleiste übersetzt ist */
+  function de() { document.documentElement.lang = "de"; }
+  window.addEventListener("i18n:changed", de); document.addEventListener("t27:changed", de);
+  var out = document.getElementById("logout-btn");
+  if (out) out.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (typeof supabaseClient !== "undefined") supabaseClient.auth.signOut().then(function () { location.href = "./"; });
+  });
+})();
+</script>
 </body>
 </html>
