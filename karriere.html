@@ -5,760 +5,389 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
 <link rel="apple-touch-icon" href="favicon-192x192.png" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Karriere – 1A Motor | Jobs & Stellenangebote</title>
-<meta name="description" content="Werde Teil von 1A Motor – Deutschlands Motorenmarktplatz. Aktuelle Stellenangebote, Remote-First-Kultur und echter Gestaltungsspielraum." />
+<title>1A Motor sucht CEO, CFO und COO (m/w/d) – unbezahlt, mit Überzeugung</title>
+<meta name="description" content="1A Motor sucht sein Führungsteam: CEO, CFO und COO (m/w/d) für den Marktplatz für Motoren. Ohne Bezahlung, aufgebaut auf Loyalität und Vertrauen. Remote oder hybrid." />
 <meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://1amotor.de/karriere.html" />
+<link rel="canonical" href="https://1amotor.de/karriere" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://1amotor.de/karriere.html" />
-<meta property="og:title" content="Karriere – 1A Motor" />
+<meta property="og:url" content="https://1amotor.de/karriere" />
+<meta property="og:title" content="1A Motor sucht CEO, CFO und COO (m/w/d)" />
+<meta property="og:description" content="Ohne Bezahlung, aufgebaut auf Loyalität und Vertrauen. Einsteigen, mitfahren, nicht mehr aussteigen." />
+<meta property="og:image" content="https://1amotor.de/hero-bg.png" />
 <meta property="og:site_name" content="1A Motor" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="mobile.css" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://1amotor.de/"},{"@type":"ListItem","position":2,"name":"Karriere","item":"https://1amotor.de/karriere"}]}
+</script>
 <style>
-:root {
-  --dark:   #071524;
-  --navy:   #0d1f35;
-  --blue:   #1252a3;
-  --blue2:  #1868c0;
-  --sky:    #3a96f5;
-  --light:  #dceeff;
-  --white:  #ffffff;
-  --muted:  #64788e;
-  --border: #e4edf7;
-  --bg:     #f3f7fb;
-  --shadow: 0 2px 16px rgba(7,21,36,.08);
-  --r:      16px;
-  --max:    1340px;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Outfit',Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.55;}
-a{text-decoration:none;color:inherit;}
-.container{max-width:var(--max);margin:0 auto;padding:0 28px;}
+:root{--navy:#0d1b2a;--dark:#0a1622;--wine:#8e1f32;--wine-light:#f0a3ae;--blue:#1a5fa8;--border:#e0e9f2;--bg:#f4f7fb;--text:#0d1b2a;--muted:#52677e;--muted-light:#b8c6d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Outfit,system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;white-space:nowrap}
+.btn-wine{background:var(--wine);color:#fff}
+.btn-wine:hover{background:#7a1a2b}
+/* Kopfbereich */
+.kr-hero{background:var(--navy);color:#fff}
+.kr-hero .wrap{padding-top:80px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:end}
+.kr-hero h1 span{display:block}
+.kr-hero h1{font-size:clamp(31px,4.2vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.kr-hero p{margin-top:22px;font-size:19px;line-height:1.55;color:#c4d1de;max-width:52ch}
+.kr-wahl{display:block}
+.kr-wahl a{display:grid;grid-template-columns:112px 1fr 24px;align-items:center;gap:16px;padding:22px 4px;border-top:1px solid rgba(255,255,255,.18);transition:padding .18s,background .18s}
+.kr-wahl a:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.kr-wahl a:hover{padding-left:16px;background:rgba(255,255,255,.05)}
+.kr-wahl b{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.kr-wahl span{font-size:17px;font-weight:500;color:#c4d1de}
+.kr-wahl svg{width:22px;height:22px;fill:none;stroke:var(--wine-light);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Klartext: keine Bezahlung */
+.kr-klartext{background:var(--wine);color:#fff}
+.kr-klartext .wrap{padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
+.kr-klartext h2{font-size:clamp(38px,5.2vw,68px);line-height:1;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.kr-klartext p{font-size:19px;line-height:1.55;color:#fbeef0;max-width:54ch}
+.kr-klartext p+p{margin-top:14px}
+.kr-klartext strong{color:#fff;font-weight:800}
+/* Geschichte */
+.kr-warum{background:#fff;border-bottom:1px solid var(--border)}
+.kr-warum .wrap{padding-top:72px;padding-bottom:72px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:start}
+.kr-warum h2,.kr-ablauf h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.kr-warum p{margin-top:18px;font-size:18px;line-height:1.6;color:#33475e;max-width:58ch}
+.kr-warum p a{color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kr-fakten{margin:0;display:grid}
+.kr-fakten div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.kr-fakten div:first-child{border-top:1px solid var(--border)}
+.kr-fakten dt{font-size:16px;color:var(--muted)}
+.kr-fakten dd{margin:0;font-size:18px;font-weight:700;text-align:right}
+/* Stellen */
+.kr-jobs{padding-top:72px;padding-bottom:40px;display:grid;gap:24px}
+.kr-job{display:grid;grid-template-columns:340px minmax(0,1fr);background:#fff;border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.kr-job-kopf{padding:36px 32px;background:var(--navy);color:#fff}
+.kr-job-kopf h2{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.kr-job-kopf h2 span{font-size:17px;font-weight:600;letter-spacing:0;color:var(--muted-light)}
+.kr-lang{margin-top:8px;font-size:18px;font-weight:600;color:var(--wine-light)}
+.kr-meta{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:9px;font-size:16px;color:#dbe4ee}
+.kr-meta b{color:#fff;font-weight:800}
+.kr-job-kopf .btn{width:100%}
+.kr-job-text{padding:36px 40px 40px}
+.kr-worum{font-size:20px;line-height:1.5;font-weight:500;max-width:60ch}
+.kr-zwei{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.kr-zwei h3{font-size:17px;font-weight:800}
+.kr-liste{list-style:none;padding:0;margin-top:12px}
+.kr-liste li{position:relative;padding:9px 0 9px 20px;font-size:16px;line-height:1.5;color:#33475e}
+.kr-liste li::before{content:"";position:absolute;left:2px;top:18px;width:8px;height:2px;background:var(--wine)}
+/* Ablauf */
+.kr-ablauf{padding-top:40px;padding-bottom:88px}
+.kr-schritte{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;counter-reset:s}
+.kr-schritte li{counter-increment:s;border-top:2px solid var(--navy);padding-top:16px;font-size:16.5px;line-height:1.55;color:#33475e}
+.kr-schritte b{display:block;margin-bottom:6px;font-size:20px;color:var(--text)}
+.kr-schritte b::before{content:counter(s) ". "}
+.kr-schluss{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px;border-radius:20px;background:#fff;border:1px solid var(--border)}
+.kr-schluss b{display:block;font-size:22px;font-weight:800}
+.kr-schluss p{margin-top:4px;font-size:16px;line-height:1.5;color:var(--muted);max-width:62ch}
+.kr-schluss p a{color:var(--wine);font-weight:700}
+/* Footer */
+.footer{background:var(--dark);color:var(--muted-light)}
+.footer-grid{max-width:1280px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.footer h4{margin:0 0 14px;color:#fff;font-size:15px}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.footer a:hover{color:#fff}
+.footer-brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff}
+.footer-desc{margin:14px 0 0;font-size:15px;line-height:1.6;max-width:300px}
+.footer-bottom{max-width:1280px;margin:0 auto;padding:18px 24px 30px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+.footer-bottom div{display:flex;flex-wrap:wrap;gap:16px}
 
-/* ── TOPBAR ── */
-.topbar{background:#060f1b;font-size:12px;color:rgba(255,255,255,.45);border-bottom:1px solid rgba(255,255,255,.04);}
-.topbar-inner{display:flex;justify-content:space-between;align-items:center;padding:6px 0;gap:12px;flex-wrap:wrap;}
-.topbar a{color:rgba(255,255,255,.45);transition:color .15s;}
-.topbar a:hover{color:var(--sky);}
-.top-left,.top-right{display:flex;gap:18px;align-items:center;}
-
-/* ── HEADER ── */
-.header{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:200;box-shadow:0 4px 24px rgba(7,21,36,.35);}
-.header-inner{display:flex;align-items:center;gap:18px;padding:11px 0;}
-.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(145deg,#1464c0,#3a96f5);display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;letter-spacing:-.5px;flex-shrink:0;font-family:'Outfit',Arial,sans-serif;}
-.logo-name{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.3px;}
-.header-right{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto;}
-.hdr-btn{font-size:13px;font-weight:600;padding:8px 15px;border-radius:8px;transition:all .15s;white-space:nowrap;border:none;background:none;font-family:inherit;cursor:pointer;}
-.hdr-ghost{color:rgba(255,255,255,.8);}
-.hdr-ghost:hover{background:rgba(255,255,255,.09);color:#fff;}
-.hdr-primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 3px 10px rgba(18,82,163,.45);}
-.hdr-primary:hover{opacity:.9;}
-.mob-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:5px;}
-.mob-toggle span{display:block;width:22px;height:2px;background:rgba(255,255,255,.8);border-radius:2px;}
-.mob-nav{display:none;background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:12px 24px 16px;}
-.mob-nav.open{display:block;}
-.mob-nav a{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;color:rgba(255,255,255,.8);}
-.mob-nav a:last-child{border-bottom:none;}
-
-/* ── HERO ── */
-.hero{
-  background:linear-gradient(135deg,#071524 0%,#0d2040 55%,#1a3a6b 100%);
-  padding:60px 0 0;
-  position:relative;overflow:hidden;
+@media (max-width:1040px){
+  .kr-hero .wrap,.kr-warum .wrap{grid-template-columns:1fr;gap:44px}
+  .kr-klartext .wrap{grid-template-columns:1fr;gap:22px}
+  .kr-job{grid-template-columns:1fr}
+  .kr-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 22px}
+  .kr-job-kopf .btn{width:auto}
 }
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:48px 48px;pointer-events:none;
+@media (max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .kr-hero .wrap{padding-top:44px;padding-bottom:36px;gap:32px}
+  .kr-hero p,.kr-warum p,.kr-klartext p{font-size:17px}
+  .kr-klartext .wrap{padding-top:44px;padding-bottom:44px}
+  .kr-wahl a{grid-template-columns:84px 1fr 22px;gap:12px;padding:18px 0}
+  .kr-wahl a:hover{padding-left:0}
+  .kr-wahl b{font-size:30px}
+  .kr-wahl span{font-size:16px}
+  .kr-warum .wrap{padding-top:48px;padding-bottom:48px}
+  .kr-jobs{padding-top:40px;padding-bottom:24px;gap:18px}
+  .kr-job-kopf{padding:26px 22px}
+  .kr-job-kopf h2{font-size:46px}
+  .kr-job-kopf .btn,.kr-schluss .btn{width:100%}
+  .kr-job-text{padding:26px 22px 28px}
+  .kr-worum{font-size:18px}
+  .kr-zwei,.kr-schritte{grid-template-columns:1fr;gap:26px}
+  .kr-ablauf{padding-bottom:48px}
+  .kr-schluss{padding:24px 22px}
 }
-.hero::after{
-  content:'';position:absolute;
-  top:-200px;right:-100px;width:600px;height:600px;border-radius:50%;
-  background:radial-gradient(circle,rgba(58,150,245,.12) 0%,transparent 65%);
-  pointer-events:none;
-}
-.hero-inner{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:48px;align-items:end;position:relative;z-index:1;
-}
-.hero-text{padding-bottom:56px;}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(58,150,245,.15);border:1px solid rgba(58,150,245,.3);
-  color:var(--sky);font-size:12px;font-weight:700;padding:5px 14px;
-  border-radius:999px;margin-bottom:20px;text-transform:uppercase;letter-spacing:.07em;
-}
-.hero h1{
-  font-size:clamp(28px,3.5vw,46px);font-weight:900;color:#fff;
-  line-height:1.15;margin-bottom:18px;letter-spacing:-.5px;
-}
-.hero h1 em{color:var(--sky);font-style:normal;}
-.hero-desc{font-size:16px;color:rgba(255,255,255,.62);line-height:1.72;margin-bottom:30px;max-width:480px;}
-.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
-.hero-tag{
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  color:rgba(255,255,255,.68);font-size:12.5px;font-weight:600;
-  padding:5px 13px;border-radius:999px;
-}
-.hero-stats{
-  display:flex;gap:28px;padding-top:32px;
-  border-top:1px solid rgba(255,255,255,.1);
-}
-.hero-stat-val{display:block;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.3px;}
-.hero-stat-lbl{font-size:11px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;}
-
-/* Hero image */
-.hero-visual{
-  position:relative;
-  border-radius:18px 18px 0 0;overflow:hidden;
-  height:420px;align-self:flex-end;
-  box-shadow:0 -8px 50px rgba(0,0,0,.45);
-}
-.hero-visual-inner{
-  width:100%;height:100%;
-  background:linear-gradient(145deg,#0f2744,#1a4b7c);
-  display:flex;align-items:center;justify-content:center;
-}
-/* Decorative engine illustration */
-.engine-art{
-  position:relative;width:320px;height:280px;
-  opacity:.25;
-}
-.engine-art svg{width:100%;height:100%;}
-.hero-visual-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to right,rgba(7,21,36,.35) 0%,transparent 60%);
-  pointer-events:none;
-}
-
-/* ── PAGE BODY ── */
-.page-body{padding:48px 0 72px;}
-.page-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start;}
-
-/* ── CULTURE STRIP ── */
-.culture-strip{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:12px;margin-bottom:28px;
-}
-.culture-item{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:14px;padding:18px 16px;
-  transition:border-color .15s,transform .15s,box-shadow .15s;
-}
-.culture-item:hover{border-color:#a8c8f0;transform:translateY(-3px);box-shadow:var(--shadow);}
-.culture-icon{
-  width:40px;height:40px;border-radius:11px;
-  display:grid;place-items:center;margin-bottom:12px;
-  flex-shrink:0;
-}
-.culture-item h4{font-size:13.5px;font-weight:800;color:var(--dark);margin-bottom:4px;}
-.culture-item p{font-size:12.5px;color:var(--muted);line-height:1.55;}
-
-/* ── JOB CARD ── */
-.job-card{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;
-}
-.job-card-head{
-  padding:26px 30px 22px;
-  border-bottom:1px solid var(--border);
-  background:linear-gradient(135deg,rgba(220,238,255,.35),var(--white));
-}
-.job-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(18,82,163,.08);color:var(--blue);
-  font-size:11.5px;font-weight:700;padding:4px 12px;
-  border-radius:999px;margin-bottom:14px;
-  border:1px solid rgba(18,82,163,.15);
-}
-.job-card h2{font-size:22px;font-weight:900;color:var(--dark);margin-bottom:8px;letter-spacing:-.2px;}
-.job-card-sub{font-size:14px;color:var(--muted);margin-bottom:18px;}
-.job-meta{display:flex;flex-wrap:wrap;gap:9px;}
-.job-meta-item{
-  display:flex;align-items:center;gap:6px;
-  font-size:12.5px;color:var(--dark);font-weight:600;
-  background:var(--bg);padding:6px 12px;border-radius:8px;
-  border:1px solid var(--border);
-}
-.job-meta-item svg{width:13px;height:13px;stroke:var(--muted);}
-
-/* Job Sections */
-.job-section{padding:24px 30px;border-bottom:1px solid var(--border);}
-.job-section:last-child{border-bottom:none;padding-bottom:30px;}
-.job-section h3{
-  font-size:15px;font-weight:800;color:var(--dark);
-  margin-bottom:14px;display:flex;align-items:center;gap:9px;
-}
-.job-section-icon{
-  width:28px;height:28px;border-radius:7px;
-  display:grid;place-items:center;flex-shrink:0;
-}
-.job-section p{font-size:14px;color:#3a5270;line-height:1.78;margin-bottom:10px;}
-.job-section p:last-child{margin-bottom:0;}
-.job-list{list-style:none;display:flex;flex-direction:column;gap:9px;}
-.job-list li{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:14px;color:var(--dark);line-height:1.6;
-}
-.job-list li::before{
-  content:'';width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:1px;
-  background:var(--light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 7l2.5 2.5L11 4' stroke='%231252a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
-}
-
-.callout-box{
-  background:linear-gradient(135deg,#0d1b2a,#1b3a5a);
-  border-radius:13px;padding:22px 26px;
-  margin:4px 0 0;
-}
-.callout-box p{font-size:15px;font-weight:700;color:#fff;line-height:1.65;}
-.callout-box p em{color:var(--sky);font-style:normal;}
-
-/* ── More Jobs ── */
-.more-section{
-  margin-top:28px;
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--r);box-shadow:var(--shadow);
-  overflow:hidden;
-}
-.more-head{
-  padding:18px 24px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:10px;
-}
-.more-head h2{font-size:16px;font-weight:800;color:var(--dark);}
-.more-head svg{width:18px;height:18px;stroke:var(--blue2);}
-.initiative-box{
-  padding:32px 28px;text-align:center;
-}
-.initiative-icon{
-  width:56px;height:56px;border-radius:14px;
-  background:linear-gradient(135deg,var(--blue),var(--blue2));
-  display:grid;place-items:center;margin:0 auto 16px;
-  box-shadow:0 6px 18px rgba(18,82,163,.3);
-}
-.initiative-icon svg{width:26px;height:26px;stroke:#fff;}
-.initiative-box h3{font-size:17px;font-weight:800;color:var(--dark);margin-bottom:8px;}
-.initiative-box p{font-size:14px;color:var(--muted);max-width:340px;margin:0 auto 20px;line-height:1.65;}
-.initiative-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:linear-gradient(135deg,var(--blue),var(--blue2));
-  color:#fff;padding:12px 24px;border-radius:11px;
-  font-weight:700;font-size:14px;
-  box-shadow:0 4px 14px rgba(18,82,163,.28);
-  transition:opacity .15s;
-}
-.initiative-btn:hover{opacity:.92;}
-
-/* ── SIDEBAR ── */
-.job-sidebar{display:flex;flex-direction:column;gap:16px;position:sticky;top:82px;}
-
-.sc{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
-.sc-head{
-  padding:14px 18px;border-bottom:1px solid var(--border);
-  font-size:13.5px;font-weight:800;color:var(--dark);
-  display:flex;align-items:center;gap:8px;
-}
-.sc-head svg{width:15px;height:15px;stroke:var(--blue2);}
-.sc-body{padding:16px 18px;}
-
-.apply-btn{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  background:linear-gradient(135deg,var(--blue),var(--blue2));
-  color:#fff;padding:13px 18px;border-radius:11px;
-  font-size:14.5px;font-weight:800;width:100%;
-  border:none;cursor:pointer;font-family:inherit;
-  box-shadow:0 5px 16px rgba(18,82,163,.3);
-  transition:opacity .15s,transform .12s;
-  text-align:center;
-}
-.apply-btn:hover{opacity:.92;transform:translateY(-1px);}
-.apply-btn svg{width:16px;height:16px;stroke:#fff;}
-.apply-note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5;}
-.apply-note strong{color:var(--dark);}
-
-.detail-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;
-}
-.detail-row:last-child{border-bottom:none;}
-.detail-label{color:var(--muted);font-weight:500;}
-.detail-value{color:var(--dark);font-weight:700;text-align:right;}
-
-.share-links{display:flex;gap:8px;}
-.share-link{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
-  padding:9px;border-radius:9px;border:1.5px solid var(--border);
-  font-size:12.5px;font-weight:700;color:var(--dark);
-  transition:border-color .12s,background .12s;
-}
-.share-link:hover{background:var(--bg);border-color:#a8c8f0;}
-.share-link svg{width:13px;height:13px;stroke:currentColor;}
-
-/* 1A Motor about card */
-.about-card{
-  background:linear-gradient(135deg,#071524,#1b3a5a);
-  border:none;border-radius:14px;overflow:hidden;
-}
-.about-card .sc-body{padding:20px;}
-.about-logo{display:flex;align-items:center;gap:9px;margin-bottom:12px;}
-.about-logo-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(145deg,#1464c0,#3a96f5);display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;font-family:'Outfit',Arial,sans-serif;}
-.about-logo-name{font-size:16px;font-weight:800;color:#fff;}
-.about-desc{font-size:13px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:12px;}
-.about-link{font-size:13px;color:var(--sky);font-weight:700;}
-.about-link:hover{text-decoration:underline;}
-
-/* ── FOOTER ── */
-.footer{background:var(--dark);color:rgba(255,255,255,.65);padding:48px 0 0;margin-top:0;}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;}
-.footer h4{color:#fff;font-size:13.5px;font-weight:700;margin-bottom:14px;}
-.footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
-.footer ul li a{font-size:13px;color:rgba(255,255,255,.5);transition:color .15s;}
-.footer ul li a:hover{color:var(--sky);}
-.footer-desc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65;}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(255,255,255,.35);}
-.footer-links{display:flex;gap:18px;flex-wrap:wrap;}
-.footer-links a{color:rgba(255,255,255,.35);transition:color .15s;}
-.footer-links a:hover{color:var(--sky);}
-
-/* ── RESPONSIVE ── */
-@media(max-width:1100px){
-  .page-layout{grid-template-columns:1fr;}
-  .job-sidebar{position:static;}
-  .culture-strip{grid-template-columns:1fr 1fr;}
-}
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;}
-  .hero-visual{height:240px;border-radius:14px;margin-bottom:0;}
-  .hero-text{padding-bottom:28px;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
-  .header-right .hdr-ghost{display:none;}
-}
-@media(max-width:640px){
-  .container{padding:0 16px;}
-  .culture-strip{grid-template-columns:1fr 1fr;}
-  .hero-stats{gap:18px;}
-  .hero-stat-val{font-size:20px;}
-  .job-section{padding:18px 18px;}
-  .job-card-head{padding:20px 18px 16px;}
-  .callout-box{padding:18px 20px;}
-  .mob-toggle{display:flex;}
-  .header-right{display:none;}
-  .footer-grid{grid-template-columns:1fr;gap:22px;}
-  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kr-wahl a{transition:none}}
 </style>
+<link rel="stylesheet" href="/kopf.css?v=1">
+<link rel="stylesheet" href="/logo.css?v=1">
 </head>
 <body>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="container topbar-inner">
-    <div class="top-left">
-      <span>🚀 Wir wachsen — werde Teil des Teams</span>
-    </div>
-    <div class="top-right">
-      <a href="suche.html">Motoren suchen</a>
-      <a href="kontakt.html">Kontakt</a>
-    </div>
-  </div>
-</div>
-
-<!-- HEADER -->
 <header class="header">
-  <div class="container header-inner">
-    <a href="index.html" class="logo">
+  <div class="header-inner">
+    <a href="./" class="logo" aria-label="1A Motor Startseite">
       <div class="logo-mark">1A</div>
       <div class="logo-name">Motor</div>
     </a>
+    <nav class="main-nav" aria-label="Bereiche">
+      <a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a>
+      <a href="teile" data-i18n="n.teile">1ATeile</a>
+      <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
+      <a href="motorsport-news" data-i18n="n.news">Motorsport News</a>
+    </nav>
     <div class="header-right">
-      <a href="suche.html"><button class="hdr-btn hdr-ghost">Motor suchen</button></a>
-      <a href="login.html"><button class="hdr-btn hdr-ghost">Einloggen</button></a>
-      <a href="registrieren.html"><button class="hdr-btn hdr-primary">+ Anzeige erstellen</button></a>
+      <a href="login" class="hdr-btn hdr-ghost" data-guest-only><span data-i18n="nav.login">Einloggen</span></a>
+      <a href="registrieren" class="hdr-btn hdr-outline" data-guest-only><span data-i18n="nav.register">Registrieren</span></a>
+      <!-- Avatar-Menü fügt auth-header.js hier ein, wenn eingeloggt -->
+      <a href="anzeige-erstellen" class="hdr-btn hdr-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-i18n="n.create">Anzeige erstellen</span>
+      </a>
     </div>
-    <button class="mob-toggle" id="mob-toggle">
+    <button class="mob-toggle" id="mob-toggle" type="button" aria-label="Menü" data-i18n-aria="n.menu" aria-controls="mob-nav" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
-  <nav class="mob-nav" id="mob-nav">
-    <a href="index.html">🏠 Startseite</a>
-    <a href="suche.html">🔍 Motor suchen</a>
-    <a href="registrieren.html">+ Anzeige erstellen</a>
-    <a href="login.html">Einloggen</a>
+  <nav class="mob-nav" id="mob-nav" aria-label="Menü">
+    <a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a>
+    <a href="anzeige-erstellen" data-i18n="n.create">Anzeige erstellen</a>
+    <a href="teile" data-i18n="n.teile">1ATeile</a>
+    <a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a>
+    <a href="motorsport-news" data-i18n="n.news">Motorsport News</a>
+    <a href="dashboard" data-auth-only style="display:none;" data-i18n="nav.account">Mein Konto</a>
+    <a href="meine-anfragen" data-auth-only style="display:none;" data-i18n="nav.inquiries">Nachrichten</a>
+    <a href="meine-anzeigen" data-auth-only style="display:none;" data-i18n="nav.listings">Meine Anzeigen</a>
+    <a href="login" data-guest-only data-i18n="nav.login">Einloggen</a>
+    <a href="registrieren" data-guest-only data-i18n="nav.register">Registrieren</a>
+    <a href="ueber-uns" data-i18n="idx.top.about">Über uns</a>
+    <a href="kontakt" data-i18n="idx.top.contact">Hilfe &amp; Kontakt</a>
+    <a href="#" id="logout-btn" data-auth-only style="display:none;color:#b42318;" data-i18n="nav.logout">Abmelden</a>
   </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="hero-badge">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Jetzt bewerben
-        </div>
-        <h1>Gestalte mit uns<br/><em>Deutschlands Motorenmarktplatz</em></h1>
-        <p class="hero-desc">Wir bauen die führende Plattform für Motoren und Antriebstechnik in Deutschland. Kein Konzern, kein Bürokratie-Dschungel — nur echte Wirkung, schnelle Entscheidungen und ein Team das Dinge tatsächlich umsetzt.</p>
-        <div class="hero-tags">
-          <span class="hero-tag">Remote-First</span>
-          <span class="hero-tag">Startup-Mentalität</span>
-          <span class="hero-tag">Schnelle Entscheidungen</span>
-          <span class="hero-tag">Echter Impact</span>
-          <span class="hero-tag">Deutschland</span>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <span class="hero-stat-val">1</span>
-            <span class="hero-stat-lbl">Offene Stelle</span>
-          </div>
-          <div>
-            <span class="hero-stat-val">100%</span>
-            <span class="hero-stat-lbl">Remote möglich</span>
-          </div>
-          <div>
-            <span class="hero-stat-val">Ab sofort</span>
-            <span class="hero-stat-lbl">Startdatum</span>
-          </div>
-        </div>
-      </div>
+<main>
+<section class="kr-hero">
+  <div class="wrap">
+    <div>
+      <h1><span>Einsteigen.</span> <span>Mitfahren.</span> <span>Nicht mehr aussteigen.</span></h1>
+      <p>1A Motor ist der Marktplatz für Motoren, vom Rasenmäher bis zum Flugzeug. Wir suchen CEO, CFO und COO, die diesen Motor mit uns zum Laufen bringen. Ohne Bezahlung, dafür mit voller Überzeugung.</p>
+    </div>
+    <nav class="kr-wahl" aria-label="Offene Stellen">
+      <a href="#ceo"><b>CEO</b><span>Leitung und Strategie</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a href="#cfo"><b>CFO</b><span>Finanzen und Planung</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a href="#coo"><b>COO</b><span>Betrieb und Abläufe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </nav>
+  </div>
+</section>
 
-      <!-- Visual -->
-      <div class="hero-visual">
-        <div class="hero-visual-inner">
-          <div class="engine-art">
-            <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Engine block -->
-              <rect x="60" y="80" width="200" height="120" rx="10" stroke="white" stroke-width="2" fill="none" opacity=".6"/>
-              <!-- Cylinders -->
-              <rect x="80" y="60" width="32" height="30" rx="4" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
-              <rect x="128" y="60" width="32" height="30" rx="4" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
-              <rect x="176" y="60" width="32" height="30" rx="4" stroke="white" stroke-width="1.5" fill="none" opacity=".5"/>
-              <!-- Cylinder tops -->
-              <rect x="84" y="44" width="24" height="18" rx="3" stroke="white" stroke-width="1.5" fill="none" opacity=".4"/>
-              <rect x="132" y="44" width="24" height="18" rx="3" stroke="white" stroke-width="1.5" fill="none" opacity=".4"/>
-              <rect x="180" y="44" width="24" height="18" rx="3" stroke="white" stroke-width="1.5" fill="none" opacity=".4"/>
-              <!-- Exhaust pipes -->
-              <line x1="96" y1="44" x2="96" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
-              <line x1="144" y1="44" x2="144" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
-              <line x1="192" y1="44" x2="192" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
-              <!-- Side pipes left -->
-              <line x1="60" y1="110" x2="28" y2="110" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-              <line x1="60" y1="140" x2="28" y2="140" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-              <!-- Side pipes right -->
-              <line x1="260" y1="110" x2="292" y2="110" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-              <line x1="260" y1="140" x2="292" y2="140" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-              <!-- Crankshaft housing -->
-              <rect x="75" y="195" width="170" height="40" rx="6" stroke="white" stroke-width="1.5" fill="none" opacity=".45"/>
-              <!-- Bolt details -->
-              <circle cx="85" cy="95" r="5" stroke="white" stroke-width="1.2" fill="none" opacity=".4"/>
-              <circle cx="235" cy="95" r="5" stroke="white" stroke-width="1.2" fill="none" opacity=".4"/>
-              <circle cx="85" cy="185" r="5" stroke="white" stroke-width="1.2" fill="none" opacity=".4"/>
-              <circle cx="235" cy="185" r="5" stroke="white" stroke-width="1.2" fill="none" opacity=".4"/>
-              <!-- Belt/gear right -->
-              <circle cx="285" cy="125" r="24" stroke="white" stroke-width="1.5" fill="none" opacity=".35"/>
-              <circle cx="285" cy="125" r="14" stroke="white" stroke-width="1.5" fill="none" opacity=".25"/>
-              <!-- Belt/gear left -->
-              <circle cx="35" cy="125" r="20" stroke="white" stroke-width="1.5" fill="none" opacity=".35"/>
-              <circle cx="35" cy="125" r="11" stroke="white" stroke-width="1.5" fill="none" opacity=".25"/>
-            </svg>
-          </div>
-        </div>
-        <div class="hero-visual-overlay"></div>
-      </div>
+<section class="kr-klartext" aria-labelledby="klartext">
+  <div class="wrap">
+    <h2 id="klartext">Es gibt keine Bezahlung.</h2>
+    <div>
+      <p><strong>Kein Gehalt, kein Honorar, keine Provision.</strong> Wer wegen des Geldes kommt, ist hier falsch. Es ist auch keine Festanstellung.</p>
+      <p>Wir bauen 1AMotor.de auf Loyalität und Vertrauen auf. Wer einsteigt, meint es ernst und bleibt dabei, auch wenn es mal ruckelt. Zusammen bringen wir diesen Motor zum Laufen.</p>
     </div>
   </div>
 </section>
 
-<!-- MAIN CONTENT -->
-<main class="page-body">
-  <div class="container">
-
-    <!-- Culture Strip -->
-    <div class="culture-strip">
-      <div class="culture-item">
-        <div class="culture-icon" style="background:#eff6ff;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1252a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <h4>Remote-First</h4>
-        <p>Arbeite von überall in Deutschland — kein Pflicht-Office.</p>
-      </div>
-      <div class="culture-item">
-        <div class="culture-icon" style="background:#f0fdf4;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <h4>Echte Wirkung</h4>
-        <p>Deine Arbeit beeinflusst direkt tausende Nutzer und Händler.</p>
-      </div>
-      <div class="culture-item">
-        <div class="culture-icon" style="background:#fff7ed;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <h4>Schnelle Entscheidungen</h4>
-        <p>Flache Hierarchien, direkte Kommunikation, kein Bürokratie.</p>
-      </div>
-      <div class="culture-item">
-        <div class="culture-icon" style="background:#fdf4ff;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <h4>Kleines Team</h4>
-        <p>Du bist kein Rädchen — du bist ein wichtiger Teil des Ganzen.</p>
-      </div>
+<section class="kr-warum">
+  <div class="wrap">
+    <div>
+      <h2>Angefangen hat alles mit einem Traktor.</h2>
+      <p>Der Traktor vom Opa unseres Gründers hatte einen Motorschaden. Er wollte keinen neuen Traktor, nur einen neuen Motor. Daraus ist 1A Motor entstanden, denn manchmal ist ein neuer Motor alles, was man braucht.</p>
+      <p>Wir stehen noch am Anfang. Du übernimmst hier keinen fertigen Bereich, sondern baust ihn auf. <a href="ueber-uns">Mehr über uns</a></p>
     </div>
-
-    <div class="page-layout">
-
-      <!-- JOB CARD -->
-      <div>
-        <div class="job-card">
-          <div class="job-card-head">
-            <div class="job-badge">🔥 Aktuelle Stelle</div>
-            <h2>Sales Hunter (m/w/d)</h2>
-            <div class="job-card-sub">Händler-Akquise &amp; Plattformwachstum · B2B Vertrieb</div>
-            <div class="job-meta">
-              <div class="job-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                Remote / Hybrid
-              </div>
-              <div class="job-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                Vollzeit
-              </div>
-              <div class="job-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                Ab sofort
-              </div>
-              <div class="job-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="2"/></svg>
-                ≥ 5 Jahre Erfahrung
-              </div>
-            </div>
-          </div>
-
-          <!-- Was dich erwartet -->
-          <div class="job-section">
-            <h3>
-              <div class="job-section-icon" style="background:#eff6ff;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1252a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </div>
-              Was dich erwartet
-            </h3>
-            <p>Du bist das Gesicht von 1A Motor gegenüber Motorenhändlern, Abwrackbetrieben, Werkstätten und Importeuren in ganz Deutschland. Deine Aufgabe ist es, Händler zu überzeugen, ihr Sortiment auf 1A Motor zu listen — und sie langfristig zu begeisterten Partnern zu machen.</p>
-            <p>Du arbeitest direkt mit der Geschäftsführung zusammen und hast echten Einfluss auf die Wachstumsstrategie der Plattform.</p>
-          </div>
-
-          <!-- Aufgaben -->
-          <div class="job-section">
-            <h3>
-              <div class="job-section-icon" style="background:#f0fdf4;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-              </div>
-              Deine Aufgaben
-            </h3>
-            <ul class="job-list">
-              <li>Aktive Identifikation und Kontaktaufnahme mit potenziellen Händlerpartnern (Kaltakquise, Messen, Netzwerk)</li>
-              <li>Durchführung von Produkt-Demos und Vertragsabschlüssen mit Motorenhändlern</li>
-              <li>Aufbau und Pflege langfristiger Partnerbeziehungen in der Automobilzulieferbranche</li>
-              <li>Entwicklung von Vertriebsstrategien und Pitch-Materialien</li>
-              <li>Reporting, Marktbeobachtung und Feedback direkt an die Geschäftsleitung</li>
-              <li>Aktive Mitgestaltung der Plattform-Weiterentwicklung aus Kundenperspektive</li>
-            </ul>
-          </div>
-
-          <!-- Profil -->
-          <div class="job-section">
-            <h3>
-              <div class="job-section-icon" style="background:#fff7ed;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </div>
-              Dein Profil
-            </h3>
-            <ul class="job-list">
-              <li>Mindestens 5 Jahre nachweisbare Erfahrung im B2B-Vertrieb, idealerweise im Automotive- oder Maschinenbauumfeld</li>
-              <li>Du kannst Abschlüsse vorweisen — keine Theoretiker, sondern Macher mit Track Record</li>
-              <li>Hohes Maß an Eigenmotivation und Fähigkeit, eigenständig zu priorisieren</li>
-              <li>Sicheres, professionelles Auftreten und Verhandlungsgeschick auf Entscheiderebene</li>
-              <li>Sehr gute Deutschkenntnisse, Englisch von Vorteil</li>
-              <li>Affinität für digitale Produkte und Marktplatz-Modelle</li>
-            </ul>
-          </div>
-
-          <!-- Was wir bieten -->
-          <div class="job-section">
-            <h3>
-              <div class="job-section-icon" style="background:#fdf4ff;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </div>
-              Was wir bieten
-            </h3>
-            <ul class="job-list">
-              <li>Wettbewerbsfähiges Fixgehalt plus attraktive, leistungsbasierte Provision ohne Deckelung</li>
-              <li>Vollständige Remote-Freiheit — arbeite von wo du willst</li>
-              <li>Hoher Gestaltungsspielraum: du baust den Vertrieb von Grund auf mit</li>
-              <li>Direkter Draht zur Geschäftsführung, kurze Entscheidungswege</li>
-              <li>Startup-Mentalität mit echtem Wachstumspotenzial und Perspektive</li>
-              <li>Modernste Tools und kein Overhead durch Konzernstrukturen</li>
-            </ul>
-          </div>
-
-          <!-- Callout -->
-          <div class="job-section" style="border-bottom:none;padding-bottom:28px;">
-            <div class="callout-box">
-              <p>Wir suchen keine Verwalter — wir suchen <em>Macher</em>.<br/>Wenn du Abschlüsse jagst statt auf Leads zu warten, dann sollten wir reden.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- More Jobs -->
-        <div class="more-section">
-          <div class="more-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <h2>Weitere offene Stellen</h2>
-          </div>
-          <div class="initiative-box">
-            <div class="initiative-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <h3>Keine passende Stelle dabei?</h3>
-            <p>Wir wachsen stetig. Schick uns deine Initiativbewerbung — wir melden uns innerhalb von 48 Stunden.</p>
-            <a href="mailto:jobs@1amotor.de" class="initiative-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="16" height="16" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Initiativbewerbung senden
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- SIDEBAR -->
-      <aside class="job-sidebar">
-
-        <!-- Bewerben -->
-        <div class="sc">
-          <div class="sc-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Jetzt bewerben
-          </div>
-          <div class="sc-body">
-            <a href="mailto:jobs@1amotor.de?subject=Bewerbung: Sales Hunter (m/w/d)" class="apply-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Bewerbung senden
-            </a>
-            <p class="apply-note">Sende deine Unterlagen an<br/><strong>jobs@1amotor.de</strong></p>
-          </div>
-        </div>
-
-        <!-- Stellendetails -->
-        <div class="sc">
-          <div class="sc-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Stellendetails
-          </div>
-          <div class="sc-body">
-            <div class="detail-row"><span class="detail-label">Position</span><span class="detail-value">Sales Hunter (m/w/d)</span></div>
-            <div class="detail-row"><span class="detail-label">Bereich</span><span class="detail-value">Vertrieb / B2B</span></div>
-            <div class="detail-row"><span class="detail-label">Anstellung</span><span class="detail-value">Vollzeit</span></div>
-            <div class="detail-row"><span class="detail-label">Ort</span><span class="detail-value">Remote / Hybrid</span></div>
-            <div class="detail-row"><span class="detail-label">Start</span><span class="detail-value">Ab sofort</span></div>
-            <div class="detail-row"><span class="detail-label">Erfahrung</span><span class="detail-value">≥ 5 Jahre</span></div>
-          </div>
-        </div>
-
-        <!-- Teilen -->
-        <div class="sc">
-          <div class="sc-head">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            Stelle teilen
-          </div>
-          <div class="sc-body">
-            <div class="share-links">
-              <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://1amotor.de/karriere.html" target="_blank" rel="noopener" class="share-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                LinkedIn
-              </a>
-              <a href="https://wa.me/?text=Interessante Stelle bei 1A Motor: https://1amotor.de/karriere.html" target="_blank" rel="noopener" class="share-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-                WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Über 1A Motor -->
-        <div class="about-card">
-          <div class="sc-body">
-            <div class="about-logo">
-              <div class="about-logo-mark">1A</div>
-              <span class="about-logo-name">Motor</span>
-            </div>
-            <p class="about-desc">Deutschlands Motorenmarktplatz für nachhaltige Kreislaufwirtschaft. Wir verbinden Händler, Werkstätten und Käufer direkt — ohne Provision.</p>
-            <a href="ueber-uns.html" class="about-link">Mehr über uns →</a>
-          </div>
-        </div>
-
-      </aside>
-    </div>
+    <dl class="kr-fakten">
+      <div><dt>Online seit</dt><dd>März 2026</dd></div>
+      <div><dt>Inserate auf dem Marktplatz</dt><dd>über 1.300</dd></div>
+      <div><dt>Sprachen</dt><dd>Deutsch, Englisch, Französisch, Türkisch</dd></div>
+      <div><dt>Provision für Verkäufer</dt><dd>keine</dd></div>
+    </dl>
   </div>
+</section>
+
+<div class="wrap kr-jobs">
+    <article class="kr-job" id="ceo" aria-labelledby="ceo-t">
+      <div class="kr-job-kopf">
+        <h2 id="ceo-t">CEO <span>(m/w/d)</span></h2>
+        <p class="kr-lang">Chief Executive Officer</p>
+        <ul class="kr-meta"><li><b>Keine Bezahlung</b></li><li>Remote oder hybrid</li><li>Ab sofort</li><li>Umfang nach Absprache</li></ul>
+        <a class="btn btn-wine" href="mailto:kontakt@1amotor.de?subject=Bewerbung%20als%20CEO">Als CEO einsteigen</a>
+      </div>
+      <div class="kr-job-text">
+        <p class="kr-worum">Du führst 1A Motor gemeinsam mit dem Gründer in die nächste Phase. Du entscheidest mit, wohin sich der Marktplatz entwickelt, und sorgst dafür, dass aus Plänen Ergebnisse werden.</p>
+        <div class="kr-zwei">
+          <div><h3>Deine Aufgaben</h3><ul class="kr-liste">
+            <li>Strategie, Ziele und Prioritäten festlegen und nachhalten</li>
+            <li>Partnerschaften mit Herstellern, Händlern und Werkstätten aufbauen</li>
+            <li>Ein Team aufbauen und führen</li>
+            <li>1A Motor nach außen vertreten, bei Partnern, auf Messen und in der Presse</li>
+            <li>Den Ausbau in weitere Länder und Sprachen vorantreiben</li>
+          </ul></div>
+          <div><h3>Das bringst du mit</h3><ul class="kr-liste">
+            <li>Erfahrung in der Leitung eines Unternehmens, eines Bereichs oder eines eigenen Projekts</li>
+            <li>Ein Gespür für digitale Marktplätze oder den Handel mit Motoren und Technik</li>
+            <li>Du triffst Entscheidungen auch dann, wenn noch nicht alles feststeht</li>
+            <li>Sehr gutes Deutsch, sicheres Englisch, Türkisch oder Französisch ist ein Plus</li>
+          </ul></div>
+        </div>
+      </div>
+    </article>
+    <article class="kr-job" id="cfo" aria-labelledby="cfo-t">
+      <div class="kr-job-kopf">
+        <h2 id="cfo-t">CFO <span>(m/w/d)</span></h2>
+        <p class="kr-lang">Chief Financial Officer</p>
+        <ul class="kr-meta"><li><b>Keine Bezahlung</b></li><li>Remote oder hybrid</li><li>Ab sofort</li><li>Umfang nach Absprache</li></ul>
+        <a class="btn btn-wine" href="mailto:kontakt@1amotor.de?subject=Bewerbung%20als%20CFO">Als CFO einsteigen</a>
+      </div>
+      <div class="kr-job-text">
+        <p class="kr-worum">Du baust die Finanzen von 1A Motor von Grund auf. Du weißt, was wir uns leisten können, womit wir Geld verdienen und welche Zahlen wirklich zählen.</p>
+        <div class="kr-zwei">
+          <div><h3>Deine Aufgaben</h3><ul class="kr-liste">
+            <li>Finanzplanung, Budget und Liquidität verantworten</li>
+            <li>Buchhaltung und Controlling aufbauen, zusammen mit einer Steuerberatung</li>
+            <li>Einnahmequellen wie Partnerprogramme bewerten und weiterentwickeln</li>
+            <li>Finanzierung und Fördermittel prüfen und vorbereiten</li>
+            <li>Verträge und Risiken im Blick behalten</li>
+          </ul></div>
+          <div><h3>Das bringst du mit</h3><ul class="kr-liste">
+            <li>Erfahrung in Finanzen, Controlling oder Wirtschaftsprüfung</li>
+            <li>Sicher in deutschem Steuer- und Handelsrecht</li>
+            <li>Du erklärst Zahlen so, dass alle sie verstehen</li>
+            <li>Du rechnest nach, bevor du zustimmst, und sagst offen, wenn etwas nicht aufgeht</li>
+          </ul></div>
+        </div>
+      </div>
+    </article>
+    <article class="kr-job" id="coo" aria-labelledby="coo-t">
+      <div class="kr-job-kopf">
+        <h2 id="coo-t">COO <span>(m/w/d)</span></h2>
+        <p class="kr-lang">Chief Operating Officer</p>
+        <ul class="kr-meta"><li><b>Keine Bezahlung</b></li><li>Remote oder hybrid</li><li>Ab sofort</li><li>Umfang nach Absprache</li></ul>
+        <a class="btn btn-wine" href="mailto:kontakt@1amotor.de?subject=Bewerbung%20als%20COO">Als COO einsteigen</a>
+      </div>
+      <div class="kr-job-text">
+        <p class="kr-worum">Du sorgst dafür, dass der Marktplatz jeden Tag rund läuft: vom ersten Kontakt mit einem Händler bis zur beantworteten Anfrage.</p>
+        <div class="kr-zwei">
+          <div><h3>Deine Aufgaben</h3><ul class="kr-liste">
+            <li>Das Tagesgeschäft steuern, von Inseraten über Anfragen bis zum Support</li>
+            <li>Neue Händler an Bord holen und ihre Bestände sauber einpflegen</li>
+            <li>Qualität der Inserate sichern: Bilder, Daten und Preise</li>
+            <li>Abläufe vereinfachen und mit unserer eigenen Software automatisieren</li>
+            <li>Kennzahlen aufbauen und regelmäßig auswerten</li>
+          </ul></div>
+          <div><h3>Das bringst du mit</h3><ul class="kr-liste">
+            <li>Erfahrung im operativen Geschäft, zum Beispiel E-Commerce, Teilehandel oder Logistik</li>
+            <li>Du bringst Ordnung in viele parallele Themen</li>
+            <li>Technisches Verständnis, gern mit Bezug zu Motoren oder Fahrzeugen</li>
+            <li>Verbindlich im Umgang mit Händlern und Kunden</li>
+          </ul></div>
+        </div>
+      </div>
+    </article>
+</div>
+
+<section class="wrap kr-ablauf">
+  <h2>So läuft deine Bewerbung</h2>
+  <ol class="kr-schritte">
+    <li><b>Schreib uns</b>Ein Lebenslauf und ein paar Sätze, warum du zu 1A Motor passt. Ein klassisches Anschreiben brauchst du nicht.</li>
+    <li><b>Wir lernen uns kennen</b>Am Telefon oder per Video, direkt mit dem Gründer.</li>
+    <li><b>Wir klären die Details</b>Aufgaben, Zeitaufwand und Start besprechen wir offen. Dass es kein Geld gibt, weißt du dann schon.</li>
+  </ol>
+  <div class="kr-schluss">
+    <div><b>Andere Stärken?</b><p>Bewirb dich gern initiativ. Deine Unterlagen verwenden wir nur für das Auswahlverfahren.</p></div>
+    <a class="btn btn-wine" href="mailto:kontakt@1amotor.de?subject=Initiativbewerbung">Initiativ bewerben</a>
+  </div>
+</section>
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a href="index.html" style="display:flex;align-items:center;gap:9px;margin-bottom:14px;">
-          <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(145deg,#1b2d42,#2a4a6b);display:grid;place-items:center;font-weight:900;font-size:13px;color:#fff;font-family:'Outfit',Arial,sans-serif;">1A</div>
-          <span style="font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px;font-family:'Outfit',Arial,sans-serif;">Motor</span>
-        </a>
-        <p class="footer-desc" style="max-width:230px;">Deutschlands Motorenmarktplatz. Motoren kaufen &amp; verkaufen – ohne Provision.</p>
-        <a href="ueber-uns.html" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:13px;font-weight:700;color:#4da6ff;">Mehr über uns →</a>
-      </div>
-      <div>
-        <h4>Kaufen</h4>
-        <ul>
-          <li><a href="suche.html">Motor suchen</a></li>
-          <li><a href="suche.html?category=Automotor">Automotoren</a></li>
-          <li><a href="suche.html?category=LKW Motor">LKW Motoren</a></li>
-          <li><a href="suche.html?category=Bootsmotor">Bootsmotoren</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Verkaufen</h4>
-        <ul>
-          <li><a href="anzeige-erstellen.html">Anzeige erstellen</a></li>
-          <li><a href="registrieren.html">Händlerkonto</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Unternehmen</h4>
-        <ul>
-          <li><a href="impressum.html">Impressum</a></li>
-          <li><a href="datenschutz.html">Datenschutz</a></li>
-          <li><a href="agb.html">AGB</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
-          <li><a href="karriere.html" style="color:var(--sky);">Karriere</a></li>
-        </ul>
-      </div>
+  <div class="footer-grid">
+    <div>
+      <a href="./" class="footer-brand"><span class="footer-logo-mark">1A</span>Motor</a>
+      <p class="footer-desc" data-i18n="lp.ft.desc">Der Marktplatz für Motoren – vom PKW bis zum Flugmotor. Ohne Provision.</p>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 1A Motor – Marktplatz für Motoren &amp; Antriebstechnik</span>
-      <div class="footer-links">
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
-        <a href="agb.html">AGB</a>
-        <a href="kontakt.html">Kontakt</a>
-      </div>
+    <div>
+      <h4 data-i18n="idx.ft.buy">Kaufen</h4>
+      <ul>
+        <li><a href="motorenwelt" data-i18n="n.welt">Motorenwelt</a></li>
+        <li><a href="motorenwelt?art=pkw" data-i18n="idx.ft.car">Automotoren</a></li>
+        <li><a href="motorenwelt?art=lkw" data-i18n="idx.ft.truck">LKW Motoren</a></li>
+        <li><a href="motorenwelt?art=boot" data-i18n="idx.ft.marine">Bootsmotoren</a></li>
+        <li><a href="motorenwelt?art=austausch" data-i18n="idx.ft.exchange">Austauschmotoren</a></li>
+        <li><a href="teile" data-i18n="n.teile">1ATeile</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="idx.ft.sell">Verkaufen</h4>
+      <ul>
+        <li><a href="anzeige-erstellen" data-i18n="n.create">Anzeige erstellen</a></li>
+        <li><a href="registrieren" data-i18n="nav.register">Registrieren</a></li>
+        <li><a href="dashboard" data-i18n="idx.ft.dashboard">Dashboard</a></li>
+        <li><a href="meine-anzeigen" data-i18n="idx.ft.mylistings">Meine Anzeigen</a></li>
+        <li><a href="meine-anfragen" data-i18n="idx.ft.messages">Nachrichten</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="idx.ft.company">Unternehmen</h4>
+      <ul>
+        <li><a href="ueber-uns" data-i18n="idx.top.about">Über uns</a></li>
+        <li><a href="nachhaltigkeit" data-i18n="n.nach">Nachhaltigkeit</a></li>
+        <li><a href="motorsport-news" data-i18n="n.news">Motorsport News</a></li>
+        <li><a href="kontakt" data-i18n="idx.ft.contact">Kontakt</a></li>
+        <li><a href="karriere" data-i18n="idx.ft.career">Karriere</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="idx.ft.rights">© 2026 1A Motor – Marktplatz für Motoren &amp; Antriebstechnik</span>
+    <div>
+      <a href="impressum" data-i18n="idx.ft.imprint">Impressum</a>
+      <a href="datenschutz" data-i18n="idx.ft.privacy">Datenschutz</a>
+      <a href="agb" data-i18n="idx.ft.terms">AGB</a>
+      <a href="#" data-cookie-settings id="cookie-settings-link" data-i18n="idx.ft.cookies">Cookie-Einstellungen</a>
     </div>
   </div>
 </footer>
 
-<script src="mobile.js" defer></script>
+<script src="cookie-consent.js"></script>
+<!-- Cloudflare Web Analytics (wird erst nach Einwilligung "Statistik" aktiviert) --><script type="text/plain" data-cookiecategory="statistics" defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f88d0e4191643fdb462b58820299297"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Kopfleiste: Konto-Menü, Sprache, Handy-Ansicht (wie auf Startseite und Motorenwelt) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase.js"></script>
+<script src="/i18n.js?v=2"></script>
+<script src="/i18n-tr.js?v=1"></script>
+<script src="/i18n-2027.js?v=4"></script>
+<script src="/auth-header.js"></script>
+<script src="/mobile.js" defer></script>
 <script>
-document.getElementById('mob-toggle')?.addEventListener('click', () => {
-  document.getElementById('mob-nav')?.classList.toggle('open');
-});
+(function () {
+  /* Der Seiteninhalt ist deutsch, auch wenn die Kopfleiste übersetzt ist */
+  function de() { document.documentElement.lang = "de"; }
+  window.addEventListener("i18n:changed", de); document.addEventListener("t27:changed", de);
+  var out = document.getElementById("logout-btn");
+  if (out) out.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (typeof supabaseClient !== "undefined") supabaseClient.auth.signOut().then(function () { location.href = "./"; });
+  });
+})();
 </script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f88d0e4191643fdb462b58820299297"}'></script>
 </body>
 </html>
