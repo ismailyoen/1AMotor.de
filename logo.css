@@ -61,3 +61,20 @@
 /* Konto/1ATeile bauten den Schatten per ::before – jetzt macht das der
    box-shadow oben, also ::before abschalten, damit nichts doppelt erscheint */
 .logo > i::before { display: none !important; }
+
+/* Handy/Web-App (30.12.2026): mobile.css setzte im Kopf noch den alten
+   blauen Verlauf mit 36px. Gleiche Werte wie oben, nur stärker gewichtet. */
+html .header .logo-mark {
+  background: #16202c !important;
+  width: 33px !important;
+  height: 33px !important;
+  font-size: 13.5px !important;
+}
+
+/* Hinweis „1A Motor als App“ (dunkler Grund → weißes Quadrat) */
+html .ma-install .ma-ico {
+  background: #fff !important;
+  color: #16202c !important;
+  box-shadow: 5px 5px 0 #8e1f32 !important;
+  margin: 0 5px 5px 0 !important;
+}
