@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   i18n-2027.js  v4  –  Texte für das 2027-Design (Startseite + Motorenwelt)
+   i18n-2027.js  v5  –  Texte für das 2027-Design (Startseite + Motorenwelt)
    Lädt NACH i18n.js und i18n-tr.js. Hängt sich vor I18n.t(): Schlüssel aus
    dieser Datei gewinnen, alle anderen Schlüssel kommen weiter aus i18n.js.
    Sprachen: DE, EN, FR, TR. Keine Emojis.
@@ -9,6 +9,7 @@
 
   var P = {
     de: {
+      "lp.mai.kicker": "Neu: Motor AI", "lp.mai.title": "Was steckt unter der Haube?", "lp.mai.text": "Mach ein Foto. Motor AI zeigt dir den Motor in 3D.", "lp.mai.btn": "Motor AI ansehen", "lp.mai.soon": "Kommt 2027",
       "n.welt": "Motorenwelt", "n.teile": "1ATeile", "n.nach": "Nachhaltigkeit", "n.news": "Motorsport News", "n.advent": "1AAdvent",
       "n.create": "Anzeige erstellen", "n.home": "Startseite", "n.menu": "Menü",
 
@@ -123,6 +124,7 @@
     },
 
     en: {
+      "lp.mai.kicker": "New: Motor AI", "lp.mai.title": "What's under the hood?", "lp.mai.text": "Take a photo. Motor AI shows you the engine in 3D.", "lp.mai.btn": "See Motor AI", "lp.mai.soon": "Coming in 2027",
       "n.welt": "Motorenwelt", "n.teile": "1ATeile", "n.nach": "Sustainability", "n.news": "Motorsport News", "n.advent": "1AAdvent",
       "n.create": "Create listing", "n.home": "Home", "n.menu": "Menu",
       "lp.hero.pill": "The marketplace for engines",
@@ -206,6 +208,7 @@
     },
 
     fr: {
+      "lp.mai.kicker": "Nouveau : Motor AI", "lp.mai.title": "Qu'y a-t-il sous le capot ?", "lp.mai.text": "Prends une photo. Motor AI te montre le moteur en 3D.", "lp.mai.btn": "Voir Motor AI", "lp.mai.soon": "Arrive en 2027",
       "n.welt": "Motorenwelt", "n.teile": "1ATeile", "n.nach": "Durabilité", "n.news": "Motorsport News", "n.advent": "1AAdvent",
       "n.create": "Créer une annonce", "n.home": "Accueil", "n.menu": "Menu",
       "lp.hero.pill": "La place de marché des moteurs",
@@ -289,6 +292,7 @@
     },
 
     tr: {
+      "lp.mai.kicker": "Yeni: Motor AI", "lp.mai.title": "Kaputun altında ne var?", "lp.mai.text": "Bir fotoğraf çek. Motor AI motoru sana 3D olarak göstersin.", "lp.mai.btn": "Motor AI'yi gör", "lp.mai.soon": "2027’de geliyor",
       "n.welt": "Motorenwelt", "n.teile": "1ATeile", "n.nach": "Sürdürülebilirlik", "n.news": "Motorsport News", "n.advent": "1AAdvent",
       "n.create": "İlan ver", "n.home": "Ana sayfa", "n.menu": "Menü",
       "lp.hero.pill": "Motorların pazaryeri",

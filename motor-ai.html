@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Motor AI: Motor per Foto erkennen und in 3D ansehen | 1A Motor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mach ein Foto von Auto, Flugzeug oder Maschine und sieh den Motor in 3D. Motor AI von 1A Motor, demnächst verfügbar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://1amotor.de/motor-ai">
+<meta property="og:type" content="website"><meta property="og:site_name" content="1A Motor"><meta property="og:url" content="https://1amotor.de/motor-ai">
+<meta property="og:title" content="Motor AI: Was steckt unter der Haube?"><meta property="og:description" content="Mach ein Foto. Motor AI zeigt dir den Motor in 3D. Demnächst verfügbar.">
+<meta property="og:image" content="https://1amotor.de/motor-ai-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="favicon.ico"><link rel="apple-touch-icon" href="favicon-192x192.png">
+<meta name="theme-color" content="#0d141c">
+<link rel="preload" as="image" href="motor-ai-benz.webp">
+<style>
+:root{--nacht:#0d141c;--blau:#22303f;--hell:#f2f4f6;--wein:#8e1f32;--rosa:#f0a3ae;--leise:#b9c4ce;--text:#141c25;--grau:#53606b}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;background:var(--nacht)}
+body{margin:0;background:var(--nacht);color:#fff;font:18px/1.5 -apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.028em;text-wrap:balance;line-height:1.05}
+h1{font-size:clamp(37px,6.6vw,88px)}h2{font-size:clamp(34px,4.6vw,60px)}
+p{text-wrap:pretty}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}a{color:inherit}[hidden]{display:none!important}img{display:block}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.knopf{display:inline-grid;place-items:center;min-height:52px;padding:0 26px;border-radius:10px;background:var(--wein);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}.knopf:hover{background:#a62a40}.knopf.zu,.knopf.zu:hover{background:#2b3742;color:#fff;cursor:default}
+.strecke{position:relative}.fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.rand{padding-inline:max(22px,calc(50vw - 620px))}
+</style>
+</head>
+<body>
+
+<style>
+#kopf{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding-block:12px 26px;background:linear-gradient(#0d141ce6,#0d141c99 55%,transparent);pointer-events:none}#kopf>*{pointer-events:auto}
+#kopf svg{width:36px;height:36px;flex:none}#kopf b{font-size:18px;font-weight:600;white-space:nowrap}.heim{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+#sprache{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 26px 0 12px;margin-right:4px;border:1px solid #ffffff59;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center/10px,#0d141c80;color:#fff;font:600 16px/1 inherit;font-family:inherit;cursor:pointer}#sprache option{color:#141c25;background:#fff}
+#kopf .knopf{min-height:44px;padding:0 18px;font-size:16px;white-space:nowrap}
+@media(max-width:380px){#kopf{gap:7px}#kopf svg{width:32px;height:32px}.heim{gap:7px}#sprache{margin:0}#kopf .knopf{padding:0 13px;font-size:15px}}
+</style>
+<header id="kopf" class="rand"><a class="heim" href="/" aria-label="1A Motor Startseite"><svg viewBox="70 70 372 372" aria-hidden="true"><rect x="143" y="143" width="288" height="288" rx="78" fill="#8e1f32"/><rect x="82" y="82" width="288" height="288" rx="78" fill="#fff"/><path fill="#16202c" fill-rule="evenodd" d="M161 184h37v83h-21v-64h-12zM206 267l33-83h20l33 83h-23l-6-15h-28l-6 15zM240 236h17l-8.500-27z"/></svg><b>Motor AI</b></a><select id="sprache" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option><option value="tr">TR</option></select><a class="knopf app" href="#">Demnächst</a></header>
+
+<style>
+#grund{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 66% 62% at 60% 46%,#3c5068,#1b2734 58%,var(--nacht) 100%)}
+#motor{position:fixed;inset:0;z-index:2;width:100%;height:100vh;height:100svh;pointer-events:none;opacity:0;will-change:transform,opacity}
+#flug{height:640vh;z-index:1}
+.voll{position:absolute;inset:0;overflow:hidden}.foto{position:absolute;left:0;top:0;width:1000px;height:1333.3px;max-width:none;transform-origin:0 0;will-change:transform}
+#weich{width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.55)}
+#fuss{position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0a0f15b0 45%,#0a0f15f2)}
+#anfang{position:absolute;inset:auto 0 0;padding-bottom:clamp(34px,7vh,76px)}#anfang p{margin:16px 0 26px;max-width:32ch;font-size:clamp(19px,1.7vw,23px);color:#e6ebef}
+.schritt{position:absolute;opacity:0;visibility:hidden}.schritt p{margin-top:14px;font-size:20px;color:#dfe5ea;max-width:30ch}
+#handy1{position:absolute;left:0;top:0;border-radius:calc(var(--pw)*.155);background:#07090c;box-shadow:0 0 0 1.5px #59636d,0 40px 90px #000b;will-change:transform;visibility:hidden}
+#schirm{position:absolute;border-radius:calc(var(--pw)*.125);overflow:hidden;background:#000;color:#fff}
+#kamera{position:absolute;inset:auto 0 0;padding:26px 0 20px;background:linear-gradient(transparent,#000a 40%);display:grid;justify-items:center;gap:12px;font-size:15px;font-weight:600}
+#ausloeser{width:62px;height:62px;border-radius:50%;border:4px solid #fff;padding:4px}#ausloeser i{display:block;height:100%;border-radius:50%;background:#fff}
+.ecken{position:absolute;opacity:0}.ecken i{position:absolute;width:26px;height:26px;border:3px solid #fff}.ecken i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}.ecken i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}.ecken i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px}.ecken i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0}
+#linie{position:absolute;left:0;right:0;height:90px;margin-top:-90px;border-bottom:2px solid #fff;background:linear-gradient(transparent,#ffffff38);opacity:0}
+#blitz{position:absolute;inset:0;background:#fff;opacity:0}
+#blatt{position:absolute;inset:auto 0 0;background:var(--hell);color:var(--text);border-radius:20px 20px 0 0;padding:16px 14px 18px;transform:translateY(105%)}#blatt strong{display:block;font-size:19px;line-height:1.2;letter-spacing:-.01em}#blatt>span{font-size:14px;color:var(--grau)}
+#wahl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}#wahl li{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px;padding:4px 11px;border-radius:9px;background:#fff;font-size:14px;line-height:1.2}#wahl b{font-size:16px;margin-right:6px}#wahl span{color:var(--grau);white-space:nowrap}#wahl li.an{background:var(--wein);color:#fff}#wahl li.an span{color:#fff}
+#wahl b{white-space:nowrap}.schmal #blatt{padding-inline:10px}.schmal #blatt strong{font-size:16px}.schmal #blatt>span{font-size:12.5px}.schmal #wahl li{padding-inline:8px;font-size:12px;gap:4px}.schmal #wahl b{font-size:13.5px;margin-right:4px}.schmal #tipp{width:34px;height:34px;margin:-17px}
+#tipp{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#16202c55;border:2px solid #16202c88;opacity:0}
+#zoomfoto{visibility:hidden}#zoomfoto::after{content:"";position:absolute;inset:0;background:#0d141c;opacity:var(--dunkel,0)}
+@media(max-height:680px){#wahl li{min-height:34px}#blatt{padding:12px 12px 12px}#wahl{margin-top:7px;gap:4px}#ausloeser{width:50px;height:50px}#kamera{gap:8px;padding-bottom:14px}}
+</style>
+<div id="grund"></div>
+<canvas id="motor" aria-hidden="true"></canvas>
+
+<main>
+<section id="flug" class="strecke"><div class="fest">
+  <div class="voll"><img class="foto" id="szene" src="motor-ai-benz.webp" alt="Weißer Mercedes-Benz W123 am Abend unter Lichterketten"></div>
+  <img id="weich" class="voll" src="motor-ai-benz-weich.webp" alt=""><div id="fuss"></div>
+  <div id="anfang" class="rand"><h1 data-t="t1">Was steckt unter der Haube?</h1><p data-t="t2">Mach ein Foto. Motor AI zeigt dir den Motor in 3D.</p><a class="knopf app" href="#">Demnächst verfügbar</a></div>
+  <div class="schritt" data-von=".13" data-bis=".33"><h2 data-t="t3">Halt dein Handy drauf.</h2></div>
+  <div class="schritt" data-von=".34" data-bis=".48"><h2 data-t="t4">Die KI erkennt das Modell.</h2></div>
+  <div class="schritt" data-von=".49" data-bis=".67"><h2 data-t="t5">Du wählst den Motor.</h2></div>
+  <div id="handy1" aria-hidden="true"><div id="schirm"><img class="foto" id="sucher" src="motor-ai-benz.webp" alt=""><div id="linie"></div><div class="ecken" id="ecken"><i></i><i></i><i></i><i></i></div>
+    <div id="kamera"><span data-t="t6">Foto</span><div id="ausloeser"><i></i></div></div>
+    <div id="blatt"><strong>Mercedes-Benz W123</strong><span data-t="t7">Limousine, gebaut 1975 bis 1986</span><ul id="wahl"><li><div><b>240 D</b><span data-t="t8">4-Zyl.-Diesel</span></div><span>53 kW</span></li><li id="gewaehlt"><div><b>300 D</b><span data-t="t9">5-Zyl.-Diesel</span></div><span>65 kW</span></li><li><div><b>230 E</b><span data-t="t10">4-Zyl.-Benzin</span></div><span>100 kW</span></li><li><div><b>280 E</b><span data-t="t11">6-Zyl.-Benzin</span></div><span>136 kW</span></li></ul><i id="tipp"></i></div>
+    <div id="blitz"></div></div></div>
+  <div class="voll" id="zoomfoto"><img class="foto" id="haube" src="motor-ai-benz.webp" alt=""></div>
+</div></section>
+
+<style>
+#geschichte{height:680vh;z-index:3}
+.kap{position:absolute;opacity:0;visibility:hidden;max-width:440px;left:max(22px,calc(50vw - 620px));top:50%;translate:0 -50%;will-change:transform,opacity}.kap p{margin-top:16px;font-size:20px;color:#dbe2e9}
+@media(max-width:820px){.kap{left:22px;right:22px;top:auto;bottom:6%;translate:none;max-width:none}.kap p{margin-top:10px;font-size:18px}}
+</style>
+<section id="geschichte" class="strecke"><div class="fest">
+  <div class="kap" data-von="0" data-bis=".15"><h2 data-t="t12">OM 617. Fünf Zylinder, Diesel.</h2><p data-t="t13">3,0 Liter, 65 kW (88 PS). Dreh ihn und sieh ihn dir von allen Seiten an.</p></div>
+  <div class="kap" data-von=".18" data-bis=".4"><h2 data-t="t14">Zerleg ihn.</h2><p data-t="t15">Vom Ventildeckel bis zur Ölwanne siehst du, was wo sitzt.</p></div>
+  <div class="kap" data-von=".43" data-bis=".51" data-teil="kolben"><h2 data-t="t16">Kolben</h2><p data-t="t17">Die Verbrennung drückt sie nach unten. Ihre Ringe dichten zum Zylinder ab.</p></div>
+  <div class="kap" data-von=".53" data-bis=".61" data-teil="kurbelwelle"><h2 data-t="t18">Kurbelwelle</h2><p data-t="t19">Macht aus dem Auf und Ab der Kolben eine Drehbewegung.</p></div>
+  <div class="kap" data-von=".63" data-bis=".71" data-teil="steuertrieb"><h2 data-t="t20">Steuerkette</h2><p data-t="t21">Hält Kolben und Ventile im Takt. Rasselt sie beim Start, ist sie oft gelängt.</p></div>
+  <div class="kap" data-von=".8" data-bis="1.1"><h2 data-t="t22">Schau hinein, während er läuft.</h2><p data-t="t23">Du siehst, wie die Kolben arbeiten und die Zylinder nacheinander zünden.</p></div>
+</div></section>
+
+<style>
+#klang{height:170vh;z-index:3}#klang .kasten{position:absolute;inset:auto 0 7%;text-align:center;padding-inline:22px}#klang h2{margin-bottom:8px}#klang p{color:#dbe2e9;margin:0 auto 18px;max-width:40ch}
+#upm{display:block;font-size:clamp(44px,6vw,76px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;margin-bottom:14px}#upm small{font-size:20px;font-weight:400;letter-spacing:0;color:var(--leise)}
+#gas{min-width:240px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#gas.tritt{background:#b52e47}#aus{display:block;margin:10px auto 0;min-height:44px;padding:0 16px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+</style>
+<section id="klang" class="strecke"><div class="fest"><div class="kasten"><span id="upm">0 <small data-t="t24">U/min</small></span><h2 data-t="t25">So klingt er.</h2><p data-t="t26">Starte den 300 D und gib Gas, mit dem Knopf oder beim Scrollen.</p><button class="knopf" id="gas">Motor starten</button><button id="aus" hidden data-t="t27">Motor aus</button></div></div></section>
+
+<style>
+#flieger{height:430vh;z-index:1}#cessna::after{content:"";position:absolute;inset:0;background:linear-gradient(#0d141c80,transparent 26%,transparent 42%,#0a0f15e6)}
+#fliegertext{position:absolute;inset:auto 0 0;padding-bottom:clamp(34px,7vh,70px)}#fliegertext p{margin-top:14px;max-width:38ch;font-size:20px;color:#e6ebef}
+#treffer{position:absolute;display:flex;flex-direction:column;padding:12px 16px;border-radius:12px;background:var(--hell);color:var(--text);opacity:0;white-space:nowrap}#treffer strong{font-size:18px;line-height:1.25}#treffer span{font-size:15px;color:var(--grau)}
+</style>
+<section id="flieger" class="strecke"><div class="fest">
+  <div class="voll" id="cessna"><img class="foto" id="flugzeug" src="motor-ai-cessna.webp" loading="lazy" alt="Weiße Cessna Reims Rocket mit Dreiblattpropeller im Hangar"></div>
+  <div class="ecken" id="ecken2"><i></i><i></i><i></i><i></i></div><div id="treffer"><strong>Cessna FR172 Reims Rocket</strong><span>Continental IO-360</span></div>
+  <div id="fliegertext" class="rand"><h2 data-t="t28">Nicht nur Autos.</h2><p data-t="t29">Flugzeug, Motorrad, Traktor, Boot oder Kettensäge: Hat es einen Motor, halt drauf.</p></div>
+  <div class="kap" id="boxer"><h2 data-t="t30">Sechs Zylinder, flach gebaut.</h2><p data-t="t31">Ein luftgekühlter Boxer mit 210 PS. Direkt daran sitzt der Propeller.</p></div>
+</div></section>
+
+<style>
+#fragen{height:340vh;z-index:4;background:radial-gradient(ellipse 60% 70% at 72% 50%,#33475d,#17212c 65%,var(--nacht))}
+#fragen .innen{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center;padding-top:66px}
+#fragen p.lang{margin-top:18px;font-size:20px;color:#dbe2e9;max-width:36ch}
+#handy{justify-self:center;width:min(100%,370px);height:min(700px,calc(100svh - 104px));border-radius:52px;background:#07090c;padding:9px;box-shadow:0 0 0 1.5px #59636d,0 40px 90px #0009;will-change:transform}
+#handy>div{height:100%;border-radius:43px;overflow:hidden;background:#e6eaee;color:var(--text);display:flex;flex-direction:column}
+#hkopf{background:var(--blau);color:#fff;padding:20px 22px 13px;font-weight:600;font-size:20px;line-height:1.15}#hkopf small{display:block;font-weight:400;font-size:15px;color:#d6dee6;margin-top:3px}
+#chat{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:13px;overflow:hidden}
+#chat>*{flex:none;max-width:88%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.38;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.3,1)}#chat>.da{opacity:1;transform:none}#chat>:not(.da){position:absolute;visibility:hidden}
+.du{align-self:flex-end;background:var(--wein);color:#fff}.ki{align-self:flex-start;background:#fff}.ki b{display:block;color:#8e1f32;margin-bottom:2px}.teil{align-self:flex-start;background:var(--blau);color:#fff;font-weight:600}
+#chat>img{align-self:flex-end;padding:0;width:78%;height:auto;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:820px){#fragen .innen{grid-template-columns:1fr;gap:14px;align-content:center;padding-top:66px}#fragen p.lang{font-size:17px;margin-top:8px}#handy{width:min(100%,340px);height:min(560px,calc(100svh - 236px));border-radius:42px;padding:7px}#handy>div{border-radius:35px}#hkopf{padding:14px 18px 10px;font-size:18px}#chat>*{font-size:15px;padding:9px 12px}#chat>img{width:62%}}
+</style>
+<section id="fragen" class="strecke"><div class="fest"><div class="innen rand">
+  <div><h2 data-t="t32">Frag, bevor es teuer wird.</h2><p class="lang" data-t="t33">Der Motorflüsterer sagt dir, was es sein kann und was du jetzt tun solltest.</p></div>
+  <div id="handy"><div><div id="hkopf"><span data-t="t34">Motorflüsterer</span><small data-t="t35">Beispielgespräch</small></div>
+    <div id="chat"><img src="motor-ai-golf.webp" loading="lazy" alt="Schwarzer VW, der mit der Front auf einem Stein festsitzt"><div class="du" data-t="t36">Aufgesetzt. Kann ich ihn noch starten?</div><div class="ki"><b data-t="t37">Lass den Motor aus.</b><span data-t="t38">Der Stein liegt genau unter der Ölwanne. Ist sie gerissen, läuft das Öl aus und der Motor geht schnell kaputt.</span></div><div class="teil" data-t="t39">Ölwanne in 3D zeigen</div><div class="ki" data-t="t40">Lass ihn abschleppen und in der Werkstatt von unten prüfen.</div></div>
+  </div></div>
+</div></div></section>
+
+<style>
+#schluss{height:200vh;z-index:4;background:var(--nacht)}#schluss .bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 62%;opacity:.42}#schluss .fest::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0d141c99,#0d141ce0)}
+#ende{position:relative;z-index:1;height:100%;display:grid;justify-items:center;align-content:center;text-align:center;padding:80px 22px 40px}
+#logo{width:min(34vw,150px);aspect-ratio:1;overflow:visible}#worte{will-change:transform,opacity;margin-top:28px}#worte p{margin:14px auto 26px;max-width:34ch;font-size:20px;color:#dfe5ea}
+footer{position:relative;z-index:4;background:#090e14;color:var(--leise);padding-block:34px 40px;font-size:16px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}footer a{display:inline-block;padding:8px 0;margin-right:18px}footer p{flex-basis:100%;font-size:15px;max-width:86ch}
+</style>
+<section id="schluss" class="strecke"><div class="fest"><img class="bild" src="motor-ai-benz.webp" loading="lazy" alt=""><div id="ende"><svg id="logo" viewBox="70 70 372 372" role="img" aria-label="1A Motor"><rect id="l-platte" x="143" y="143" width="288" height="288" rx="78" fill="#8e1f32"/><g id="l-quadrat"><rect x="82" y="82" width="288" height="288" rx="78" fill="#fff"/><path fill="#16202c" fill-rule="evenodd" d="M161 184h37v83h-21v-64h-12zM206 267l33-83h20l33 83h-23l-6-15h-28l-6 15zM240 236h17l-8.500-27z"/></g></svg>
+  <div id="worte"><h2 data-t="t41">Und was steckt in deinem?</h2><p data-t="t42">Mach ein Foto und finde es heraus. Du suchst Ersatz? Schau auf 1AMotor.de.</p><a class="knopf app" href="#">Demnächst verfügbar</a></div></div></div></section>
+</main>
+<footer class="rand"><span>Motor AI by 1A Motor</span><span><a href="/">1AMotor.de</a><a href="impressum" data-t="t43">Impressum</a><a href="datenschutz" data-t="t44">Datenschutz</a><a href="agb" data-t="t45">AGB</a><a href="#" data-cookie-settings id="cookie-settings-link" data-t="t46">Cookie-Einstellungen</a></span>
+<p data-t="t47">Motor AI ist ein Prototyp, die gezeigten Abläufe sind Beispiele. KI-Antworten können falsch sein. Die 3D-Modelle zeigen die Bauart vereinfacht, der Klang ist am Computer erzeugt. Genannte Marken gehören ihren Inhabern.</p></footer>
+
+<script src="cookie-consent.js"></script>
+<!-- Cloudflare Web Analytics (wird erst nach Einwilligung "Statistik" aktiviert) --><script type="text/plain" data-cookiecategory="statistics" defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8f88d0e4191643fdb462b58820299297"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="motor-ai-3d.js?v=1"></script><script src="motor-ai-klang.js?v=1"></script><script src="motor-ai-texte.js?v=1"></script><script src="motor-ai.js?v=1"></script>
+</body>
+</html>

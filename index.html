@@ -622,6 +622,24 @@ button{font-family:inherit}
   .cat strong{font-size:18px}
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* Motor AI */
+.mai-sec{padding-bottom:0}
+.mai{position:relative;display:flex;align-items:flex-end;min-height:min(740px,62vw);border-radius:28px;overflow:hidden;color:#fff;background:#12100c}
+.mai img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mai::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,rgba(10,12,16,.7) 46%,rgba(10,12,16,.94))}
+.mai-text{z-index:1;padding:clamp(26px,4vw,52px)}
+.mai .kicker{color:#f3b3bd}
+.mai .h2{font-size:clamp(36px,5vw,64px);line-height:1.05;color:#fff}
+.mai-text p{margin:14px 0 24px;font-size:20px;line-height:1.5;color:#eef1f4;max-width:560px;text-wrap:balance}
+.mai-reihe{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.mai-start{font-weight:700;font-size:17px;color:#fff}
+.mai-link{min-height:52px}.mai-link:hover{transform:none}.mai:hover .mai-link{background:#a62a40}
+.mai-link::after{content:"";position:absolute;inset:0;z-index:2}
+.mai:has(.mai-link:focus-visible){outline:3px solid var(--wine);outline-offset:4px}
+.mai .btn-wine{background:var(--wine);color:#fff}
+@media (max-width:700px){.mai{min-height:580px;border-radius:22px}.mai::after{top:34%}.mai img{object-position:42% 40%}.mai-text p{font-size:18px;margin:12px 0 20px}}
+@media (max-width:600px){.stats{grid-template-columns:1.5fr 1fr 1fr}.stats div{padding:16px 12px}.stats b{font-size:23px}.stats span{font-size:13px}}
 </style>
 <link rel="stylesheet" href="/kopf.css?v=1">
 <link rel="stylesheet" href="/logo.css?v=1">
@@ -696,10 +714,24 @@ button{font-family:inherit}
       <a href="motorenwelt?art=agrar" data-i18n="lp.chip.tractor">Traktormotor</a>
     </div>
     <div class="stats">
-      <div><b id="stat-listings">–</b><span data-i18n="lp.stat.offers">aktuelle Angebote</span></div>
       <div><b>260.000</b><span data-i18n="lp.stat.visitors">Besucher pro Monat</span></div>
       <div><b>0 %</b><span data-i18n="lp.stat.fee">Provision</span></div>
       <div><b>4</b><span data-i18n="lp.stat.langs">Sprachen</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MOTOR AI ══ Das ganze Feld führt zur Landingpage (motor-ai.html) -->
+<section class="sec mai-sec" id="motor-ai">
+  <div class="wrap">
+    <div class="mai">
+      <picture><source media="(max-width:700px)" srcset="motor-ai-start-mobil.webp"><img src="motor-ai-start.webp" loading="lazy" width="1800" height="1165" alt="Weißer Mercedes-Benz W123 am Abend unter Lichterketten"></picture>
+      <div class="mai-text">
+        <div class="kicker" data-i18n="lp.mai.kicker">Neu: Motor AI</div>
+        <h2 class="h2" data-i18n="lp.mai.title">Was steckt unter der Haube?</h2>
+        <p data-i18n="lp.mai.text">Mach ein Foto. Motor AI zeigt dir den Motor in 3D.</p>
+        <div class="mai-reihe"><a class="btn btn-wine mai-link" href="motor-ai" data-i18n="lp.mai.btn">Motor AI ansehen</a><span class="mai-start" data-i18n="lp.mai.soon">Kommt 2027</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -932,31 +964,16 @@ button{font-family:inherit}
 <script src="supabase.js"></script>
 <script src="i18n.js?v=2"></script>
 <script src="i18n-tr.js?v=1"></script>
-<script src="i18n-2027.js?v=4"></script>
+<script src="i18n-2027.js?v=5"></script>
 <script src="motor-faq-2027.js?v=1" defer></script>
 <script src="auth-header.js"></script>
 <script src="mobile.js" defer></script>
 <script>
-/* ══ Startseite 2027 – Logik (keine Inserate, nur Live-Zahl und Inhalte) ══ */
+/* ══ Startseite 2027 – Logik (keine Inserate, nur Inhalte) ══ */
 (function () {
   "use strict";
   var T = function (k, v) { return window.T27 ? window.T27(k, v) : k; };
   var $ = function (id) { return document.getElementById(id); };
-
-  /* Live-Zahl der freigegebenen Inserate */
-  var angebote = null;
-  function zahl(n) {
-    var l = window.T27 ? window.T27.lang() : "de";
-    var loc = { de: "de-DE", en: "en-GB", fr: "fr-FR", tr: "tr-TR" }[l] || "de-DE";
-    try { return Number(n).toLocaleString(loc); } catch (e) { return String(n); }
-  }
-  function zeigeAngebote() { if (angebote != null && $("stat-listings")) $("stat-listings").textContent = zahl(angebote); }
-  function ladeAngebote() {
-    if (typeof supabaseClient === "undefined") return;
-    supabaseClient.from("listings").select("id", { count: "exact", head: true }).eq("status", "Freigegeben")
-      .then(function (r) { if (!r.error && typeof r.count === "number") { angebote = r.count; zeigeAngebote(); } })
-      .catch(function () {});
-  }
 
   /* Motorflüsterer-Vorgeschmack */
   var KI_LINKS = { 1: "motorenwelt", 2: "motorenwelt?q=N57D30A", 3: "nachhaltigkeit" };
@@ -995,7 +1012,7 @@ button{font-family:inherit}
     $("mdt-link").setAttribute("href", "motorenwelt?q=" + encodeURIComponent(mdt.q));
   }
 
-  function alles() { zeigeKi(); zeigeMdt(); zeigeAngebote(); }
+  function alles() { zeigeKi(); zeigeMdt(); }
   document.addEventListener("t27:changed", alles);
 
   /* Handy-Menü (ohne mobile.js) und Abmelden */
@@ -1012,7 +1029,6 @@ button{font-family:inherit}
   });
 
   alles();
-  ladeAngebote();
 })();
 </script>
 
