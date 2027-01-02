@@ -56,7 +56,9 @@ const MOTOR_AI_TEXTE = {
     "testKurz": "Ausprobieren",
     "titel": "Motor AI: Motor per Foto erkennen und in 3D ansehen | 1A Motor",
     "aus": "Motor aus",
-    "t1m": "Was steckt|unter der|Haube?"
+    "t1m": "Was steckt|unter der|Haube?",
+    "scroll": "Scroll dich durch",
+    "weiter": "Weiter zur Startseite"
   },
   "en": {
     "t1": "What's under|the hood?",
@@ -114,7 +116,9 @@ const MOTOR_AI_TEXTE = {
     "testKurz": "Try it",
     "titel": "Motor AI: identify an engine by photo and see it in 3D | 1A Motor",
     "aus": "Switch off",
-    "t1m": "What's under|the hood?"
+    "t1m": "What's under|the hood?",
+    "scroll": "Scroll through",
+    "weiter": "Continue to the homepage"
   },
   "fr": {
     "t1": "Qu'y a-t-il sous|le capot ?",
@@ -172,7 +176,9 @@ const MOTOR_AI_TEXTE = {
     "testKurz": "Essayer",
     "titel": "Motor AI : reconnaître un moteur en photo et le voir en 3D | 1A Motor",
     "aus": "Couper",
-    "t1m": "Qu'y a-t-il|sous le|capot ?"
+    "t1m": "Qu'y a-t-il|sous le|capot ?",
+    "scroll": "Fais défiler",
+    "weiter": "Continuer vers l'accueil"
   },
   "tr": {
     "t1": "Kaputun altında|ne var?",
@@ -230,6 +236,8 @@ const MOTOR_AI_TEXTE = {
     "testKurz": "Dene",
     "titel": "Motor AI: motoru fotoğrafla tanı ve 3D gör | 1A Motor",
     "aus": "Durdur",
-    "t1m": "Kaputun|altında|ne var?"
+    "t1m": "Kaputun|altında|ne var?",
+    "scroll": "Aşağı kaydır",
+    "weiter": "Ana sayfaya geç"
   }
 };

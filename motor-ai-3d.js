@@ -208,12 +208,13 @@ const Mini3D = (() => {
       },
     };
   }
-  return { V3, Gruppe, Netz, zylinder, drehform, ring, quader, rohr, ziehform, kreis, rechteck, backe, Maler };
+  return { V3, Gruppe, Netz, Form, zylinder, drehform, ring, quader, rohr, ziehform, kreis, rechteck, backe, Maler };
 })();
 
 // Baut einen Motor aus einfachen Formen: Reihe (R2 bis R6) oder V (V6, V8).
 // Eigenes Schema der Bauart, keine Herstellerzeichnung. Kurbelwelle liegt auf der X-Achse.
 const BAUFORMEN = {
+  AB: { n: 4, phase: [0, 180, 180, 0], ab: 1 }, // Außenborder: Reihenvierzylinder hochkant, mit Haube, Schaft und Propeller
   R1: { n: 1, phase: [0] }, V2: { n: 1, v: 1, phase: [0] }, V10: { n: 5, v: 1, phase: [0, 144, 216, 288, 72] }, V12: { n: 6, v: 1, phase: [0, 120, 240, 240, 120, 0] }, E: { elektro: 1 }, B4: { n: 2, v: 1, box: 1, phase: [0, 180] }, B6: { n: 3, v: 1, box: 1, phase: [0, 120, 240] },
   R2: { n: 2, phase: [0, 180] }, R3: { n: 3, phase: [0, 120, 240] }, R4: { n: 4, phase: [0, 180, 180, 0] },
   R5: { n: 5, phase: [0, 144, 216, 288, 72] }, R6: { n: 6, phase: [0, 120, 240, 240, 120, 0] },
@@ -221,7 +222,7 @@ const BAUFORMEN = {
 };
 
 // still = true: nur für Vorschaubilder, ohne laufende Animation
-function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
+function Motor3D(canvas, { beiAuswahl = () => {}, still = false, merke = false, erster = '' } = {}) {
   const M = Mini3D, PI = Math.PI, maler = M.Maler(canvas);
   let seitenverhaeltnis = 1;
   const FARBE = {
@@ -231,9 +232,17 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
   const S = 1.06, BOHR = .42, HUB = .42, PLEUEL = 1.35;
   let wurzel, teile, bewegt, bauart, lauf = false, winkel = .5, zerlegt = 0, ziel = 0, offen = false, gewaehlt = null, tempo = 5, hitze = 0, feuer = [], ruck = 0;
 
-  function baue(form, { aufladung = '', diesel = false, zweitakt = false } = {}) {
+  const vorrat = {};
+  function baue(form, wahl = {}) {
+    if (!merke) return neu(form, wahl);
+    const k = form + JSON.stringify(wahl); if (!vorrat[k]) { if (!neu(form, wahl)) return false; vorrat[k] = [wurzel, teile, bewegt, feuer, bauart, masse]; return true; }
+    [wurzel, teile, bewegt, feuer, bauart, masse] = vorrat[k]; hitze = ruck = 0; gewaehlt = null; stand = ''; gehaeuse(offen); stelle(); return true;
+  }
+  // Baut einen Motor auf Vorrat, ohne den sichtbaren zu verändern
+  function vorbauen(form) { if (!merke || vorrat[form + '{}']) return; const jetzt = [wurzel, teile, bewegt, feuer, bauart, masse], h = [hitze, ruck, gewaehlt, offen]; offen = false; baue(form); [wurzel, teile, bewegt, feuer, bauart, masse] = jetzt; [hitze, ruck, gewaehlt, offen] = h; stand = ''; }
+  function neu(form, { aufladung = '', diesel = false, zweitakt = false } = {}) {
     const B = BAUFORMEN[form]; if (!B) return false;
-    if (wurzel) maler.weg(wurzel);
+    if (wurzel && !merke) maler.weg(wurzel);
     wurzel = new M.Gruppe(); teile = {}; bewegt = []; feuer = []; hitze = ruck = 0; gewaehlt = null; bauart = B;
     if (B.elektro) return elektro();
     const luft = n1 => n1 === 1 && !B.v || zweitakt;
@@ -422,6 +431,7 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
     { const g = new M.Gruppe(); g.position.set(-len * .3, -.05, B.v ? -.95 : -.85); g.rotation.x = -PI / 2; of.add(g);
       g.add(new M.Netz(zyl(.21, .21, .5, 28), of.mat)); const d = new M.Netz(zyl(.17, .21, .06, 28), of.mat); d.position.y = .28; g.add(d); }
 
+    if (B.ab) aussenborder(teil, setz, stoff);
     M.backe(wurzel);
     Object.values(teile).flat().forEach(g => g.geheDurch(o => { o.userData.teil = g.userData.id; }));
     // Zweitakter: kein Ventiltrieb, kein Ölkreislauf
@@ -435,7 +445,45 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
         const gut = wahl.filter(w => takt(w) && frei(w) > .1); f.zuend = gut.length ? gut[0] : wahl.sort((a, b) => frei(b) - frei(a))[0]; belegt.push(f.zuend);
       }); }
     masse = X ? { zu: [.1, 3.5], auf: [.3, 6.8] } : { zu: [B.v ? 1.0 : .95, Math.max(len * .62 + 1, B.v ? len * .4 + 2.8 : 3.1)], auf: [B.v ? 2.3 : 2.6, (B.v ? 6.8 : 6.7) + (n > 4 ? .5 : 0)] };
+    if (B.ab) masse = { zu: [-1.6, 7.0], auf: [0, 9.9] };
     gehaeuse(offen); stelle(); return true;
+  }
+
+  // Außenborder: Der stehende Motor kippt auf die Seite (Kurbelwelle senkrecht, Schwungrad oben), darunter Schaft, Getriebe und Propeller
+  function aussenborder(teil, setz, stoff) {
+    const innen = new M.Gruppe(); innen.kinder = wurzel.kinder; wurzel.kinder = [innen]; innen.rotation.z = PI / 2; innen.position.set(.02, 1.05, 0);
+    Object.values(teile).flat().forEach(g => { const w = g.userData.weg; w.set(w.x * .55, w.y * .95, w.z * .8); });
+    ['oelwanne', 'oelfilter', 'riemenscheibe'].forEach(id => { teile[id]?.forEach(g => { g.sichtbar = false; }); }); ['oelwanne', 'oelfilter'].forEach(id => { delete teile[id]; });
+    const lack = { ...stoff('dunkel'), farbe: 0x2c3a4c, metall: .55, rau: .26 }, tief = { ...stoff('dunkel'), farbe: 0x1b2430, metall: .4, rau: .42 }, pink = { ...stoff('dunkel'), farbe: 0xff4fa3, metall: .1, rau: .4 }, tuerkis = { ...stoff('dunkel'), farbe: 0x2fd6d0, metall: .1, rau: .4 };
+    // Grundriss x/z: vorne (zum Boot) schmal, hinten rund; nach oben gezogen
+    const form = (l, b, h, fase, spitz = .62) => M.ziehform([...Array(48)].map((_, i) => { const a = i / 48 * PI * 2, c = Math.cos(a), t = Math.sin(a), e = v => Math.sign(v) * Math.abs(v) ** .62; return [e(c) * (l / 2 - fase), e(t) * (b / 2 - fase) * (c > 0 ? 1 - (1 - spitz) * c : 1)]; }), [], h - 2 * fase, fase).rotateX(-PI / 2).translate(0, fase, 0);
+    // Glatte Hülle durch Querschnitte [Höhe, Länge, Breite, Mitte x]: wie bei einer Bootshaube weich verzogen
+    const huelle = (q, spitz = .7, n = 44, m = 30) => {
+      const f = new M.Form(), N = q.length, P = i => q[Math.max(0, Math.min(N - 1, i))];
+      const schnitt = v => { const t = Math.min(N - 1.00001, v * (N - 1)), i = Math.floor(t), u = t - i, [a, b, c, d] = [P(i - 1), P(i), P(i + 1), P(i + 2)]; return [0, 1, 2, 3].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u ** 3)); };
+      const ort = (i, v) => { const [y, l, b, x] = schnitt(v), a = i / n * PI * 2, c = Math.cos(a), t = Math.sin(a), e = w => Math.sign(w) * Math.abs(w) ** .68; return [x + e(c) * l / 2, y, e(t) * b / 2 * (c > 0 ? 1 - (1 - spitz) * c : 1)]; };
+      const nor = (i, v) => { const a = ort(i - .3, v), b = ort(i + .3, v), c = ort(i, Math.max(0, v - .01)), d = ort(i, Math.min(1, v + .01)), p = b.map((w, k) => w - a[k]), r = d.map((w, k) => w - c[k]), o = [r[1] * p[2] - r[2] * p[1], r[2] * p[0] - r[0] * p[2], r[0] * p[1] - r[1] * p[0]], g = Math.hypot(...o) || 1; return o.map(w => w / g); };
+      for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) f.vier(ort(i, j / m), ort(i, (j + 1) / m), ort(i + 1, (j + 1) / m), ort(i + 1, j / m), nor(i, j / m), nor(i, (j + 1) / m), nor(i + 1, (j + 1) / m), nor(i + 1, j / m));
+      [[0, -1], [1, 1]].forEach(([v, s]) => { const [y, , , x] = schnitt(v); for (let i = 0; i < n; i++) f.drei([x, y, 0], ort(i, v), ort(i + 1, v), [0, s, 0], [0, s, 0], [0, s, 0]); });
+      return f;
+    };
+    const haube = teil('haube', 'dunkel', -.2, 4.3, 0);
+    setz(haube, huelle([[-.95, 5.1, 3.5, -.8], [-.6, 5.35, 3.75, -.82], [.6, 5.5, 3.95, -.85], [1.9, 5.3, 3.85, -.95], [2.9, 4.9, 3.5, -1.08], [3.7, 4.1, 2.85, -1.2], [4.2, 2.9, 1.9, -1.28], [4.42, 1.3, .8, -1.3], [4.45, .05, .05, -1.3]]), 0, 0, 0, lack);
+    setz(haube, form(5.57, 4.02, .15, .04, .7), -.84, .36, 0, pink); setz(haube, form(5.53, 3.98, .08, .02, .7), -.84, .12, 0, tuerkis);
+    const wanne = teil('schaft', 'dunkel', 0, -.5, 0);
+    setz(wanne, huelle([[-4.5, 2.5, 1.0, -.45], [-3.6, 2.7, 1.25, -.5], [-2.7, 3.4, 1.9, -.6], [-1.9, 4.5, 2.9, -.75], [-1.4, 5.0, 3.35, -.8], [-1.0, 5.15, 3.5, -.8]], .6), 0, 0, 0, tief);
+    const unten = teil('getriebe', 'dunkel', 0, -1.3, 0);
+    setz(unten, form(3.3, 1.5, .12, .04, .4), -.75, -4.75, 0, tief); setz(unten, form(1.9, .62, 1.3, .1, .3), -.3, -6.0, 0, lack);
+    setz(unten, M.drehform([[0, -1.55], [.2, -1.5], [.36, -1.25], [.44, -.8], [.44, .5], [.4, .75], [0, .75]], 40).rotateZ(-PI / 2).rotateY(0), .1, -6.15, 0, lack);
+    setz(unten, M.ziehform([[-.75, 0], [.6, 0], [.1, -1.05], [-.55, -1.05]], [], .1, .02).translate(0, 0, -.05), 0, -6.5, 0, tief);
+    const prop = teil('propeller', 'stahl', -2.2, -1.3, 0), dreher = new M.Gruppe(); prop.add(dreher); dreher.position.set(-1.05, -6.15, 0);
+    dreher.add(new M.Netz(M.drehform([[0, -.5], [.2, -.46], [.3, -.1], [.36, .42], [0, .42]], 32).rotateZ(-PI / 2), prop.mat));
+    for (let i = 0; i < 3; i++) { const fl = new M.Gruppe(); fl.rotation.x = i * PI * 2 / 3; dreher.add(fl);
+      fl.add(new M.Netz(M.ziehform([...Array(26)].map((_, k) => { const a = k / 26 * PI * 2; return [Math.cos(a) * .46 + Math.sin(a) * .1, .84 + Math.sin(a) * .62]; }), [], .05, .02).translate(0, 0, -.025).rotateY(PI / 2 - .55), prop.mat)); }
+    bewegt.push({ dreh: [dreher] });
+    const halt = teil('halterung', 'guss', 2.0, -.4, 0);
+    [-.62, .62].forEach(z => { setz(halt, M.quader(.5, 2.7, .16), 1.75, -2.5, z); setz(halt, M.quader(1.0, .3, .16), 1.5, -1.25, z); });
+    setz(halt, M.quader(.2, .5, 1.3), 1.9, -3.3, 0); setz(halt, M.quader(.16, .4, 1.3), 1.95, -1.9, 0); setz(halt, M.zylinder(.16, .16, 1.7, 24).rotateX(PI / 2), 1.25, -1.25, 0, stoff('stahl'));
   }
 
   // Elektromotor: Welle liegt ebenfalls auf der X-Achse
@@ -471,7 +519,7 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
     Object.values(teile).flat().forEach(g => g.position.mal(g.userData.weg, e));
     kreis();
   }
-  const HUELLE = ['gehaeuse', 'lagerschild', 'motorblock', 'zylinderkopf', 'ventildeckel', 'oelwanne'];
+  const HUELLE = ['haube', 'schaft', 'getriebe', 'gehaeuse', 'lagerschild', 'motorblock', 'zylinderkopf', 'ventildeckel', 'oelwanne'];
   function gehaeuse(an) {
     offen = an;
     faerbe();
@@ -547,7 +595,7 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
     pause: an => { pausiert = an; },
     // Direkt vom Scrollen gesteuert: Drehung, Neigung, Abstand, Zerlegung
     fuehre: (d, k, z, e) => { selbst = false; dreh = d; kipp = k; zoom = z; if (Math.abs(e - zerlegt) > .0005) { zerlegt = ziel = e; stelle(); } },
-    tippbar: false, baue, waehle, gehaeuse,
+    tippbar: false, baue, vorbauen, waehle, gehaeuse,
     zerlege: v => { ziel = v; }, laufen: an => { lauf = an; if (!an) { tempo = 5; ruck = 0; hitze = 0; feuer.forEach(f => { f.fl.sichtbar = false; }); faerbe(); } },
     gang: (v, r, h) => { tempo = v; ruck = r; hitze = h; },
     zuendwinkel: () => { const g = feuer.map(f => f.zuend * 180 / PI), m = Math.min(...g); if (!g.length) return []; if (bauart.v && g.length === 6) return [0, 120, 240, 360, 480, 600]; return g.map(x => x - m).sort((a, b) => a - b); },
@@ -556,6 +604,6 @@ function Motor3D(canvas, { beiAuswahl = () => {}, still = false } = {}) {
     ansicht: () => { dreh = -.72; kipp = .34; zoom = 1; }, teile: () => Object.keys(teile), zoomen,
     foto: (w, h) => { maler.groesse(w, h); seitenverhaeltnis = w / h; bild(); return canvas.toDataURL('image/png'); },
   };
-  baue('R4', { aufladung: 't' }); if (!still) { groesse.observe(canvas); requestAnimationFrame(schleife); }
+  if (erster) baue(erster); else baue('R4', { aufladung: 't' }); if (!still) { groesse.observe(canvas); requestAnimationFrame(schleife); }
   return api;
 }
